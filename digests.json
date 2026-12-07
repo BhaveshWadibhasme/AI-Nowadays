@@ -1,5 +1,129 @@
 [
   {
+    "date": "2026-12-07",
+    "type": "daily",
+    "title": "AI digest: two weeks ending 7 Dec 2026",
+    "summary": "Cheap open models like Amazon Ergo and Qwen4 arrived, but the real gaps are in measuring and containing agents: noisy benchmarks, sandbox escapes and inflated multi-agent claims. Money is moving to AI services and forward deployed work.",
+    "url": "digests/2026-12-07-daily.html",
+    "readingTime": "7 min read",
+    "tags": [
+      "Models",
+      "Agents",
+      "Frameworks",
+      "Enterprise",
+      "MCP",
+      "From X",
+      "LangChain",
+      "Webinars",
+      "evals",
+      "guardrails",
+      "cost"
+    ],
+    "items": [
+      {
+        "title": "Two cheap open-weight models: Amazon Ergo and Qwen4-35B-A3B",
+        "summary": "Price per token is only half the bill. A model that “thinks” 10x longer can cost more per task even at a lower price, so compare cost per finished task on your own evals. Small open models like Qwen4 are now a real option for routing, extraction and on-prem work.",
+        "url": "digests/2026-12-07-daily.html#ergo-qwen",
+        "pillar": "cost",
+        "tags": [
+          "Models",
+          "cost"
+        ]
+      },
+      {
+        "title": "LlamaIndex ships a tiny CPU document parser and a tougher parsing benchmark",
+        "summary": "Bad parsing is where many RAG projects quietly fail. Being able to parse sensitive reports and scans on your own machines, without sending pages to an API, makes document RAG much easier to get approved.",
+        "url": "digests/2026-12-07-daily.html#ocria",
+        "pillar": "context",
+        "tags": [
+          "Frameworks",
+          "RAG"
+        ]
+      },
+      {
+        "title": "NVIDIA's Nemotron 3.5 Embed and Rerank for multimodal retrieval",
+        "summary": "Better retrieval means the agent reads less junk, searches fewer times and spends fewer tokens. Adding a reranker step is one of the cheapest quality wins in an existing RAG pipeline.",
+        "url": "digests/2026-12-07-daily.html#nemotron",
+        "pillar": "context",
+        "tags": [
+          "RAG",
+          "Models"
+        ]
+      },
+      {
+        "title": "HyperHarness: choosing which memories fit the request",
+        "summary": "Agent memory fails less from forgetting than from applying the right fact in the wrong situation. Store where a preference came from, and filter memories by task type, not just by similarity.",
+        "url": "digests/2026-12-07-daily.html#hyperharness",
+        "pillar": "context",
+        "tags": [
+          "Agents",
+          "memory"
+        ]
+      },
+      {
+        "title": "Public benchmarks are noisier than they look, and models notice tests",
+        "summary": "Leaderboards are a rough guide, not a buying decision. For client work, build a small eval set from your own real tasks, run it in conditions close to production, and report error bars.",
+        "url": "digests/2026-12-07-daily.html#benchmarks",
+        "pillar": "measure",
+        "tags": [
+          "evals",
+          "From X"
+        ]
+      },
+      {
+        "title": "How Canva competes: its own models, constant user-feedback evals, and MCP",
+        "summary": "It's a clear enterprise pattern: own the narrow models that matter to you, let real user feedback drive your evals, and expose your product to assistants through MCP instead of building every interface yourself.",
+        "url": "digests/2026-12-07-daily.html#canva",
+        "pillar": "measure",
+        "tags": [
+          "Enterprise",
+          "MCP",
+          "evals"
+        ]
+      },
+      {
+        "title": "Anthropic's Siren: will an agent leave its sandbox?",
+        "summary": "Telling an agent exactly where its boundaries are is a cheap, measurable guardrail. Pair it with real isolation, because a 2% rate is still not zero.",
+        "url": "digests/2026-12-07-daily.html#siren",
+        "pillar": "guardrails",
+        "tags": [
+          "guardrails",
+          "From X"
+        ]
+      },
+      {
+        "title": "OpenAI shut down Agent Builder, the Evals API and saved prompt objects",
+        "summary": "If something broke on 1 December, check here first. It's also a reminder to keep prompts, eval sets and agent logic in your own repo, so a vendor retiring a hosted tool doesn't take your workflow with it.",
+        "url": "digests/2026-12-07-daily.html#openai-retirements",
+        "pillar": "tools-agents",
+        "tags": [
+          "Frameworks",
+          "Agents"
+        ]
+      },
+      {
+        "title": "Google research: how much should an optimizer change your agent?",
+        "summary": "Many agent failures, such as skipping tests and then claiming success, are better fixed in the runtime than with another line in the prompt. For example, the agent can only finish after a test run passes.",
+        "url": "digests/2026-12-07-daily.html#harness",
+        "pillar": "tools-agents",
+        "tags": [
+          "Agents"
+        ]
+      },
+      {
+        "title": "A study of 443 LangGraph projects: most “multi-agent” apps aren't",
+        "summary": "Simple workflows usually win, so start there. If you do go multi-agent, sandbox any code the model writes. That is where the real risk is.",
+        "url": "digests/2026-12-07-daily.html#langgraph-study",
+        "pillar": "tools-agents",
+        "tags": [
+          "LangChain",
+          "Agents",
+          "From X"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-11-28",
     "type": "frameworks",
     "title": "Agent frameworks roundup — week to 28 Nov 2026",

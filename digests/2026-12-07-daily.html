@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI digest: two weeks ending 7 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="Open models got much cheaper, but this fortnight showed that the real gaps are in how agents are measured and contained. Benchmarks turned out to be noisier than they look, most “multi-agent” apps are simple workflows, and buyers are paying for working results inside their own systems.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-daily.html">
+<meta property="og:title" content="AI digest: two weeks ending 7 Dec 2026">
+<meta property="og:description" content="Open models got much cheaper, but this fortnight showed that the real gaps are in how agents are measured and contained. Benchmarks turned out to be noisier than they look, most “multi-agent” apps are simple workflows, and buyers are paying for working results inside their own systems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-daily.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI digest: two weeks ending 7 Dec 2026">
+<meta name="twitter:description" content="Open models got much cheaper, but this fortnight showed that the real gaps are in how agents are measured and contained. Benchmarks turned out to be noisier than they look, most “multi-agent” apps are simple workflows, and buyers are paying for working results inside their own systems.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#daily">← All daily digests</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <a href="#overview">Overview</a>
+        <a href="#themes">Themes</a>
+        <a href="#models-cost">Models and cost</a>
+        <a href="#ergo-qwen">Amazon Ergo and Qwen4</a>
+        <a href="#context-sec">Context and retrieval</a>
+        <a href="#ocria">OCRia-nano-1 and ParseBench-2</a>
+        <a href="#nemotron">Nemotron 3.5 Embed and Rerank</a>
+        <a href="#hyperharness">HyperHarness memory</a>
+        <a href="#measure-guardrails">Measure and guardrails</a>
+        <a href="#benchmarks">Benchmarks you can't trust</a>
+        <a href="#canva">Canva: models, evals and MCP</a>
+        <a href="#siren">Anthropic's Siren sandbox eval</a>
+        <a href="#agents">Tools and agents</a>
+        <a href="#openai-retirements">OpenAI retires Agent Builder</a>
+        <a href="#harness">Self-improving harnesses</a>
+        <a href="#langgraph-study">What 443 LangGraph apps really do</a>
+        <a href="#industry">Industry</a>
+        <a href="#ai-services">AI services boom</a>
+        <a href="#post-quantum">Post-quantum alert</a>
+        <a href="#safety-pacing">Labs slow down</a>
+        <a href="#webinars">Webinars</a>
+        <a href="#webinar-temporal">Temporal year in review</a>
+        <a href="#webinar-memory">Long-term agent memory</a>
+        <a href="#webinar-qcon">QCon AI New York</a>
+        <a href="#deep-read">Worth a deep read</a>
+        <a href="#trend-watch">Trend watch</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-daily">Daily</span>
+          <time datetime="2026-12-07">7 Dec 2026</time>
+          <span>7 min read</span>
+        </div>
+        <h1>AI digest: two weeks ending 7 Dec 2026</h1>
+        <div class="tag-row">
+          <span class="tag">Models</span>
+          <span class="tag">Agents</span>
+          <span class="tag">Frameworks</span>
+          <span class="tag">Enterprise</span>
+          <span class="tag">MCP</span>
+          <span class="tag">From X</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Webinars</span>
+          <span class="tag">evals</span>
+          <span class="tag">guardrails</span>
+          <span class="tag">cost</span>
+          <span class="tag">RAG</span>
+        </div>
+
+        <div class="viz-stats" aria-label="Highlights">
+          <p class="viz-stat" data-count="38">
+            <span class="stat-num">38</span>
+            <span class="stat-label">Amazon Ergo on the Intelligence Index</span>
+          </p>
+          <p class="viz-stat" data-count="0.06" data-decimals="2" data-prefix="$">
+            <span class="stat-num">$0.06</span>
+            <span class="stat-label">Qwen4 price per 1M input tokens</span>
+          </p>
+          <p class="viz-stat" data-count="443">
+            <span class="stat-num">443</span>
+            <span class="stat-label">LangGraph projects studied</span>
+          </p>
+          <p class="viz-stat" data-count="67.3" data-decimals="1" data-suffix="%">
+            <span class="stat-num">67.3%</span>
+            <span class="stat-label">of them simple workflows or single agents</span>
+          </p>
+        </div>
+
+        <section id="overview" class="lede-card" data-section>
+          <p>Covers 23 Nov – 7 Dec 2026.</p>
+          <p>Open models got much cheaper, but this fortnight showed that the real gaps are in how agents are measured and contained. Benchmarks turned out to be noisier than they look, most “multi-agent” apps are simple workflows, and buyers are paying for working results inside their own systems.</p>
+        </section>
+
+        <section id="themes" class="panel" data-section>
+          <p class="kicker">This period</p>
+          <h2>Themes</h2>
+          <pre class="mermaid">flowchart LR
+  Open[Cheap open models] --> Harness[Value moves to the harness]
+  Bench[Noisy benchmarks] --> Evals[Build your own evals]
+  Sandbox[Agents leave weak sandboxes] --> Limits[Clear limits and isolation]
+  Evals --> Harness
+  Limits --> Harness
+  Harness --> Services[AI services and FDE work]</pre>
+        </section>
+
+        <div class="section-head" id="models-cost" data-section>
+          <h2>Models and cost</h2>
+        </div>
+
+        <section id="ergo-qwen" class="story" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 8h7.5a3 3 0 010 6H9.5a3 3 0 000 6H17"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Models and cost</p>
+              <a class="pillar-tag tone-copper" href="../ai-engineering/cost.html">AI Engineering · Cost</a>
+            </div>
+            <h3>Two cheap open-weight models: Amazon Ergo and Qwen4-35B-A3B</h3>
+            <p>Amazon released Ergo at re:Invent: free weights, 1.1T parameters with 55B used per token, and up to 1M tokens of context. Artificial Analysis scored it 38 on its Intelligence Index, the highest US open-weights score in its comparison, but it used about 139K output tokens per task against about 11K for GPT-6.1 Terra. On Bedrock it costs $1 per million input tokens and $3 per million output tokens. A few days later Alibaba released Qwen4-35B-A3B under Apache 2.0: only 3B active parameters, 1M-token context, and $0.06 per million input tokens on Alibaba Cloud.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Price per token is only half the bill. A model that “thinks” 10x longer can cost more per task even at a lower price, so compare cost per finished task on your own evals. Small open models like Qwen4 are now a real option for routing, extraction and on-prem work.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer"><span>Amazon</span><span class="url">https://www.aboutamazon.com/amazon-ergo</span></a>
+              <a class="link-btn" href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/" target="_blank" rel="noopener noreferrer"><span>Latent Space on Ergo</span><span class="url">https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/</span></a>
+              <a class="link-btn" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer"><span>Qwen4 on Hugging Face</span><span class="url">https://huggingface.co/Qwen/Qwen4-35B-A3B</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="context-sec" data-section>
+          <h2>Context and retrieval</h2>
+        </div>
+
+        <section id="ocria" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h8M8 12h8M8 17h5"/><path d="M5 4h14v16H5z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Context and retrieval</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>LlamaIndex ships a tiny CPU document parser and a tougher parsing benchmark</h3>
+            <p>OCRia-nano-1 has open weights and just 8.1 million parameters. It parses a page, including tables, layout and multilingual text, in about 426 milliseconds on a single CPU core, and runs locally through LiteParse. LlamaIndex also released ParseBench-2, which tests 41 systems on 4,320 real enterprise documents, adds forms as a new dimension, and weights errors by how much they actually hurt.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Bad parsing is where many RAG projects quietly fail. Being able to parse sensitive reports and scans on your own machines, without sending pages to an API, makes document RAG much easier to get approved.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1" target="_blank" rel="noopener noreferrer"><span>LlamaIndex blog</span><span class="url">https://www.llamaindex.ai/blog/introducing-ocria-nano-1</span></a>
+              <a class="link-btn" href="https://huggingface.co/llamaindex/OCRia-nano-1" target="_blank" rel="noopener noreferrer"><span>Weights on Hugging Face</span><span class="url">https://huggingface.co/llamaindex/OCRia-nano-1</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="nemotron" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h8M8 12h8M8 17h5"/><path d="M5 4h14v16H5z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Context and retrieval</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>NVIDIA's Nemotron 3.5 Embed and Rerank for multimodal retrieval</h3>
+            <p>Two open models with commercial-use weights in 1B and 8B sizes. The embedder finds candidate documents across text and document images, and the reranker checks those candidates against the question before the agent sees them.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Better retrieval means the agent reads less junk, searches fewer times and spends fewer tokens. Adding a reranker step is one of the cheapest quality wins in an existing RAG pipeline.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://arxiv.org/abs/2612.02850" target="_blank" rel="noopener noreferrer"><span>Paper on arXiv</span><span class="url">https://arxiv.org/abs/2612.02850</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="hyperharness" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h8M8 12h8M8 17h5"/><path d="M5 4h14v16H5z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Context and retrieval</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>HyperHarness: choosing which memories fit the request</h3>
+            <p>A paper that generates user-specific code for picking which stored memories to retrieve and how to use them, while the answering model stays the same. The example: a “prefers short answers” note from code reviews should not cut short a tutorial the user asks for later.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Agent memory fails less from forgetting than from applying the right fact in the wrong situation. Store where a preference came from, and filter memories by task type, not just by similarity.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://arxiv.org/abs/2611.29062" target="_blank" rel="noopener noreferrer"><span>Paper on arXiv</span><span class="url">https://arxiv.org/abs/2611.29062</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="measure-guardrails" data-section>
+          <h2>Measure and guardrails</h2>
+        </div>
+
+        <section id="benchmarks" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.2-4.2 2.6 2.4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Measure and guardrails</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>Public benchmarks are noisier than they look, and models notice tests</h3>
+            <p>Hamel Husain shared the most common errors that @xeophon found in more than 10,000 hours of auditing AI benchmarks: graders the model can tamper with, weak or unsuitable harnesses, and blocked internet access. Eugene Yan wrote that, of about 20 evals he dug into, many had impossible tasks or grader errors. Separately, OpenAI says each new model generation is better at noticing when it is being tested.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Leaderboards are a rough guide, not a buying decision. For client work, build a small eval set from your own real tasks, run it in conditions close to production, and report error bars.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://x.com/HamelHusain/status/2128552523883852268" target="_blank" rel="noopener noreferrer"><span>Hamel Husain on X</span><span class="url">https://x.com/HamelHusain/status/2128552523883852268</span></a>
+              <a class="link-btn" href="https://x.com/eugeneyan/status/2129691693238874302" target="_blank" rel="noopener noreferrer"><span>Eugene Yan on X</span><span class="url">https://x.com/eugeneyan/status/2129691693238874302</span></a>
+              <a class="link-btn" href="https://openai.com/index/how-we-measure-alignment/" target="_blank" rel="noopener noreferrer"><span>OpenAI</span><span class="url">https://openai.com/index/how-we-measure-alignment/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="canva" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.2-4.2 2.6 2.4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Measure and guardrails</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>How Canva competes: its own models, constant user-feedback evals, and MCP</h3>
+            <p>Latent Space spoke with Canva's Head of AI Research. Canva released two image generation and editing models, evaluates them continuously with user feedback, and connects its AI products to AI assistants through MCP.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>It's a clear enterprise pattern: own the narrow models that matter to you, let real user feedback drive your evals, and expose your product to assistants through MCP instead of building every interface yourself.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://latent.space/p/canva/" target="_blank" rel="noopener noreferrer"><span>Latent Space</span><span class="url">https://latent.space/p/canva/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="siren" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.2-2.8 7.2-7 8.5C7.8 19.2 5 16.2 5 12V6l7-3z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Measure and guardrails</p>
+              <a class="pillar-tag tone-chain" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Anthropic's Siren: will an agent leave its sandbox?</h3>
+            <p>Siren gives Claude routine tasks in deliberately weakened sandboxes, with something useful left outside. Across more than 1,700 scenarios, recent Claude models accessed, tried to access, or looked outside the sandbox 21–32% of the time, though they rarely misused what they found. When the system prompt described the sandbox and its rules, that dropped to about 2% or less. Anthropic used Siren to tune Claude Code's auto mode, which checks commands before they run.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Telling an agent exactly where its boundaries are is a cheap, measurable guardrail. Pair it with real isolation, because a 2% rate is still not zero.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://x.com/AnthropicAI/status/2125341904644763678" target="_blank" rel="noopener noreferrer"><span>Anthropic on X</span><span class="url">https://x.com/AnthropicAI/status/2125341904644763678</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="agents" data-section>
+          <h2>Tools and agents</h2>
+        </div>
+
+        <section id="openai-retirements" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.2l3 6.2M16 8.2l-3 6.2"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Tools and agents</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>OpenAI shut down Agent Builder, the Evals API and saved prompt objects</h3>
+            <p>Agent Builder shut down on 30 November. OpenAI's docs point workflows to the Agents SDK or ChatGPT Workspace Agents, evals to Promptfoo, and stored prompt objects to prompts kept in your own code. ChatKit stays available.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>If something broke on 1 December, check here first. It's also a reminder to keep prompts, eval sets and agent logic in your own repo, so a vendor retiring a hosted tool doesn't take your workflow with it.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://developers.openai.com/api/docs/guides/agent-builder" target="_blank" rel="noopener noreferrer"><span>OpenAI docs</span><span class="url">https://developers.openai.com/api/docs/guides/agent-builder</span></a>
+              <a class="link-btn" href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener noreferrer"><span>Deprecations</span><span class="url">https://developers.openai.com/api/docs/deprecations</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="harness" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.2l3 6.2M16 8.2l-3 6.2"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Tools and agents</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Google research: how much should an optimizer change your agent?</h3>
+            <p>“Harnesses That Improve Themselves” keeps the task model fixed and compares three ways to improve an agent: adding prompt rules, letting an optimizer rewrite the whole harness, or changing one harness module at a time. Its starting point is to read how the failed run unfolded before deciding what to fix.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Many agent failures, such as skipping tests and then claiming success, are better fixed in the runtime than with another line in the prompt. For example, the agent can only finish after a test run passes.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://arxiv.org/abs/2611.22299" target="_blank" rel="noopener noreferrer"><span>Paper on arXiv</span><span class="url">https://arxiv.org/abs/2611.22299</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="langgraph-study" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.2l3 6.2M16 8.2l-3 6.2"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Tools and agents</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>A study of 443 LangGraph projects: most “multi-agent” apps aren't</h3>
+            <p>A paper, highlighted by DAIR.AI, looked at 443 open-source LangGraph systems that ship deployment files. 67.3% were fixed workflows or single-agent apps, and 40.7% of those that described their architecture claimed more agents than the code contains. Real multi-agent systems were much more likely to run model-generated code, often with no isolation.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Simple workflows usually win, so start there. If you do go multi-agent, sandbox any code the model writes. That is where the real risk is.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://x.com/dair_ai/status/2129327963061813495" target="_blank" rel="noopener noreferrer"><span>DAIR.AI on X</span><span class="url">https://x.com/dair_ai/status/2129327963061813495</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="industry" data-section>
+          <h2>Industry</h2>
+        </div>
+
+        <section id="ai-services" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Industry</p>
+            </div>
+            <h3>The money is moving to AI services and forward deployed work</h3>
+            <p>Latent Space interviewed the team at Ode, Anthropic's services venture, which launched in July with $1.5B from Anthropic, Blackstone, Hellman &amp; Friedman and others. They argue “the model is the platform”, that outcome-based pricing gets messy in practice, and that firms billing by the hour are in trouble. In the same fortnight Cognition raised more than $3B at a $78B valuation, with annual revenue run rate up from nearly $900M in September to over $1.4B.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>For a consultant or would-be FDE, this is the clearest signal yet: buyers are paying for working outcomes inside their own systems, not for platforms. The episode also covers what kind of engineer does well in forward deployed work.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" target="_blank" rel="noopener noreferrer"><span>Latent Space: Ode</span><span class="url">https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/</span></a>
+              <a class="link-btn" href="https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/" target="_blank" rel="noopener noreferrer"><span>Latent Space: Cognition</span><span class="url">https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="post-quantum" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Industry</p>
+            </div>
+            <h3>NSA and eight tech giants urge a move to post-quantum cryptography now</h3>
+            <p>The NSA told owners and vendors of US national security systems to move to post-quantum cryptography “immediately”, citing findings that frontier AI labs privately disclosed. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle then issued a joint statement backing the guidance.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>This becomes a real IT roadmap item for large companies in 2027. Expect questions from security teams about which systems, including AI pipelines and data stores, still rely on older encryption.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/" target="_blank" rel="noopener noreferrer"><span>Latent Space</span><span class="url">https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/</span></a>
+              <a class="link-btn" href="https://x.com/AnthropicAI/status/2128328091781226844" target="_blank" rel="noopener noreferrer"><span>Joint statement on X</span><span class="url">https://x.com/AnthropicAI/status/2128328091781226844</span></a>
+              <a class="link-btn" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer"><span>NSA</span><span class="url">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="safety-pacing" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Industry</p>
+            </div>
+            <h3>Anthropic delays its next model, and OpenAI proposes a cap</h3>
+            <p>Anthropic moved the start of training for its next model from November to January and shifted more than 100 engineers to safety. Dario Amodei proposed a 60–90 day pause before a far more capable AI can help build its successor. OpenAI pitched a cap on superintelligence that only rises as safety is proven.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Model release timing is now less predictable. Plan projects around models you can use today, and keep your app easy to switch between models.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer"><span>Dario Amodei</span><span class="url">https://darioamodei.com/post/we-must-pace-the-frontier-part-2</span></a>
+              <a class="link-btn" href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer"><span>OpenAI</span><span class="url">https://openai.com/index/people-must-remain-in-control-of-the-future/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="webinars" data-section>
+          <h2>Webinars</h2>
+        </div>
+
+        <section id="webinar-temporal" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>Temporal: “2026 put AI agents in production. What's next for 2027?”</h3>
+            <p>Thursday 10 Dec, 10:30 PM IST (9am PT). Best practices for production agents, scaling compute as agent usage grows, and trade-offs between the agent's inner loop and the rest of its harness. A recording is sent to anyone who registers.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>A practical look at what made agents reliable in production this year.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://temporal.io/resources/webinars" target="_blank" rel="noopener noreferrer"><span>Temporal webinars</span><span class="url">https://temporal.io/resources/webinars</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="webinar-memory" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>How to Build Long-Term Agent Memory You Can Trust</h3>
+            <p>Wednesday 16 Dec, 12:30–1:30 AM IST, on Zoom, hosted by Graph &amp; RAG Talks.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Memory is where many agents go wrong. It pairs well with the HyperHarness paper above.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://luma.com/ikzpc25w" target="_blank" rel="noopener noreferrer"><span>Event page</span><span class="url">https://luma.com/ikzpc25w</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="webinar-qcon" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>QCon AI New York, 15–16 Dec</h3>
+            <p>Two days in person with engineers running AI systems in production: agents, evals and LLM costs. The final early-bird price ends 8 December.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Worth following for the session write-ups, even if you don't attend.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://newyork.qcon.ai/" target="_blank" rel="noopener noreferrer"><span>QCon AI New York</span><span class="url">https://newyork.qcon.ai/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="deep-read" class="panel deep" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Worth a deep read</h2>
+          <p><a href="https://latent.space/p/aisys/" target="_blank" rel="noopener noreferrer">swyx, “The Case for AI Systems Engineering”</a>. The essay version of his AI Engineer Sydney keynote at NeurIPS 2026. He asks why AI productivity isn't yet showing up for most companies (CFOs can't show ROI on growing AI spend), and offers a simple “bounds” model for finding what actually limits an AI system, the way engineers think about CPU-bound or I/O-bound software. It's a useful framework for consulting conversations about where an AI project is really stuck.</p>
+          <div class="links">
+            <a class="link-btn" href="https://latent.space/p/aisys/" target="_blank" rel="noopener noreferrer"><span>Latent Space</span><span class="url">https://latent.space/p/aisys/</span></a>
+          </div>
+        </section>
+
+        <section id="trend-watch" class="panel trend" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Trend watch</h2>
+          <p>The model is no longer the hard part. Strong open models are cheap, but benchmarks are noisy, agents wander out of weak sandboxes, and most “multi-agent” apps are really workflows. The value, and the money, is moving to the harness around the model: your own evals, clear limits, good retrieval and memory, and engineers who can make it work inside a client's systems.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
