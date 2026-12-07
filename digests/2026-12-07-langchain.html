@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangChain updates: 7 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="From LangChain&#x27;s LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-langchain.html">
+<meta property="og:title" content="LangChain updates: 7 Dec 2026">
+<meta property="og:description" content="From LangChain&#x27;s LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-langchain.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LangChain updates: 7 Dec 2026">
+<meta name="twitter:description" content="From LangChain&#x27;s LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#langchain">← All LangChain updates</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+<p class="kicker">On this page</p><a href="#overview">Overview</a><a href="#platform">Product · LangSmith Agent Platform</a><a href="#engine">Product · LangSmith Engine</a><a href="#models">Research · LangChain Labs</a><a href="#deepagents">Open source · Deep Agents</a><a href="#governance">Governance · Data</a><a href="#learning">Learning · Events</a><a href="#trend-watch">Trend watch</a>
+</nav>
+<article class="digest-main">
+<div class="meta-row"><span class="chip chip-langchain">LangChain</span><time datetime="2026-12-07">7 Dec 2026</time><span>5 min read</span></div>
+<h1>LangChain updates: 7 Dec 2026</h1>
+<div class="tag-row"><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">Deep Agents</span><span class="tag">Evals</span><span class="tag">Governance</span><span class="tag">Open models</span></div>
+<section id="overview" class="lede-card" data-section>
+<p>From LangChain&#x27;s LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course. Pure booth and party promos (re:Invent booth, Las Vegas meetups, AI Summit booth, a film screening) and items already on the 23 November page are skipped.</p>
+<div class="links"><a class="link-btn" href="https://www.linkedin.com/company/langchain/posts/?feedView=all"><span>LangChain on LinkedIn</span><span class="url">https://www.linkedin.com/company/langchain/posts/?feedView=all</span></a></div>
+</section>
+<section id="platform" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Product · LangSmith Agent Platform</p>
+<h3>One agent record, agent types and OTLP-connected agents</h3>
+<p>LangChain kept explaining the new LangSmith Agent Platform. A new data model puts each agent in one record with an Owner, an ID and a Type, and its local, dev, staging and production environments sit under that same agent ID, so traces, evals, Agent Server and Engine issues are reachable in one place.</p><p>Agent types arrived because different agents need different evals: they give a data view built around the agent's work and consistent data without manual setup, starting with general-purpose and coding agents. The platform can also govern agents running elsewhere: anything that supports the OpenTelemetry Protocol (OTLP) can be registered next to in-house agents and measured the same way.</p>
+<div class="callout"><strong>Why it matters</strong><p>An agent registry with owners, types and environments is the governance layer enterprises ask for before they let many teams ship agents, including ones not built on LangChain.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534256557501435904/"><span>View LinkedIn post</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534256557501435904/</span></a><a class="link-btn" href="https://lnkd.in/g-hE-E5V"><span>Read full story: LangSmith Agent Platform</span><span class="url">https://lnkd.in/g-hE-E5V</span></a>
+</div></div></section>
+<section id="engine" class="story" data-section>
+<div class="story-icon copper" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Product · LangSmith Engine</p>
+<h3>Goals in LangSmith Engine, and per-user tracking</h3>
+<p>Goals in LangSmith Engine (public beta) tie automated agent improvement to team priorities. You describe a goal in plain language, Engine proposes metrics such as handoff rate, PR merge rate or p95 time to first token, finds recommendations that move the metric, and tracks whether fixes help after deployment.</p><p>LangSmith now also tracks the people using your agent: add a <code>user_id</code> to trace metadata to see who is behind each trace, group charts by user (for example cost per user) and open a Users page.</p>
+<div class="callout"><strong>Why it matters</strong><p>Improvement loops tied to business metrics, plus cost per user, turn agent observability into numbers a product owner or finance team can act on.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534320611414818816/"><span>View LinkedIn post: Goals</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7534320611414818816/</span></a><a class="link-btn" href="https://lnkd.in/g3SfeZzM"><span>Read full story: Goals in Engine</span><span class="url">https://lnkd.in/g3SfeZzM</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533260374293348352/"><span>View LinkedIn post: user tracking</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7533260374293348352/</span></a><a class="link-btn" href="https://lnkd.in/gbqa2vQP"><span>Read: user tracking docs</span><span class="url">https://lnkd.in/gbqa2vQP</span></a>
+</div></div></section>
+<section id="models" class="story" data-section>
+<div class="story-icon iris" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Research · LangChain Labs</p>
+<h3>A fine-tuned open model now runs the docs agent</h3>
+<p>LangChain Labs fine-tuned GLM 5.3 Flash on production traces of Chat LangChain, and it is now the main model behind the docs agent. LangChain says it scores close to GPT-6.1 Sol on their benchmark at 83% lower cost, and with real users its answers were the most grounded in the docs of the three models compared.</p><p>Separately, Sydney Runkle shared a guide on picking a model and thinking level: going from low to medium thinking gives the biggest jump in intelligence, a smaller model on a high setting can cost more per task because it uses far more output tokens, and a capable model on medium makes a good daily driver, with higher settings for async or complex work (data from Artificial Analysis).</p>
+<div class="callout"><strong>Why it matters</strong><p>Your own production traces are training data: fine-tuning a small open model on them can match a frontier model on a narrow task at a fraction of the cost.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533956834223644672/"><span>View LinkedIn post: fine-tuned docs agent</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533956834223644672/</span></a><a class="link-btn" href="https://lnkd.in/g8RTUwUk"><span>Read full story: fine-tuning on traces</span><span class="url">https://lnkd.in/g8RTUwUk</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533943346784948226/"><span>View LinkedIn post: model and thinking guide</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533943346784948226/</span></a><a class="link-btn" href="https://lnkd.in/ep-ndS9Z"><span>Read: model and thinking guide</span><span class="url">https://lnkd.in/ep-ndS9Z</span></a>
+</div></div></section>
+<section id="deepagents" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Open source · Deep Agents</p>
+<h3>Async agents, subagents, retrieval fixes and open-source blueprints</h3>
+<p>Sydney Runkle recapped &quot;Agents Are Going Async&quot;: agents are starting to work like a good chief of staff, handing background tasks to helpers while the main agent stays reachable and acts on feedback right away. Jess Weng explained subagents in a 4-minute video: a subagent takes one task, works in a fresh context window, returns only the result, and can run in parallel or in the background. She also walked through three ways retrieval goes wrong, with fixes; Deep Agents reads large files about 100 lines at a time and offloads tool results over about 20,000 tokens to a file.</p><p>The team also published five patterns from their highest-value agents for the managed-deepagents SDK, and open-sourced two internal agents built on Managed Deep Agents: Persistent Agent, an always-on Slack agent that works toward goals, follows org playbooks and lets each person connect their own Gmail, Linear or Notion, deployed with one command; and Content Studio, a design agent that makes videos, social graphics, UI images and slide decks from one Slack prompt.</p>
+<div class="callout"><strong>Why it matters</strong><p>These are ready-made reference architectures (async helpers, context isolation, file offloading) that you can reuse directly in client builds.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534778687993380864/"><span>View LinkedIn post: Agents Are Going Async</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534778687993380864/</span></a><a class="link-btn" href="https://lnkd.in/g5mGBjG2"><span>Read full story: Agents Are Going Async</span><span class="url">https://lnkd.in/g5mGBjG2</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534682429207359489/"><span>View LinkedIn post: subagents explainer</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7534682429207359489/</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533578825306308608/"><span>View LinkedIn post: retrieval fixes</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7533578825306308608/</span></a><a class="link-btn" href="https://lnkd.in/gnqEcUYq"><span>Read: retrieval fixes</span><span class="url">https://lnkd.in/gnqEcUYq</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533954734089617408/"><span>View LinkedIn post: five patterns</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533954734089617408/</span></a><a class="link-btn" href="https://langch.in/patterns"><span>Read: five agent patterns</span><span class="url">https://langch.in/patterns</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7531435557311393792/"><span>View LinkedIn post: Persistent Agent</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7531435557311393792/</span></a><a class="link-btn" href="https://lnkd.in/g5K-K8fG"><span>Persistent Agent repo and setup</span><span class="url">https://lnkd.in/g5K-K8fG</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7530691853730430976/"><span>View LinkedIn post: Content Studio</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7530691853730430976/</span></a><a class="link-btn" href="https://lnkd.in/dfRSWUXZ"><span>Read: how Content Studio was built</span><span class="url">https://lnkd.in/dfRSWUXZ</span></a><a class="link-btn" href="https://lnkd.in/gYdC67Fr"><span>Deploy Content Studio</span><span class="url">https://lnkd.in/gYdC67Fr</span></a>
+</div></div></section>
+<section id="governance" class="story" data-section>
+<div class="story-icon copper" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Governance · Data · Collaboration</p>
+<h3>ISO 42001, the agent lake and agents on the ticket board</h3>
+<p>LangChain is now certified to ISO/IEC 42001, the AI management systems standard; the audit evidence came from LangSmith agent permissions, approvals, traces and evaluations, and governance was scaled with a Security Agent built on Deep Agents.</p><p>Head of Product Sam Crowder introduced the agent lake: storage optimised for agent traces combined with compute to query, analyse and learn from them. And Harrison Chase wrote about humans and agents sharing one ticketing system, where either can create a ticket and either can do it, with examples from customer support, GTM agents and coding agents from Factory.</p>
+<div class="callout"><strong>Why it matters</strong><p>Formal AI certification backed by trace evidence, and treating traces as a data lake, are the next steps after basic observability for regulated clients.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533228671629836288/"><span>View LinkedIn post: ISO 42001</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533228671629836288/</span></a><a class="link-btn" href="https://lnkd.in/dxWhdZes"><span>Read full story: ISO 42001 with LangSmith</span><span class="url">https://lnkd.in/dxWhdZes</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7531409329900376064/"><span>View LinkedIn post: Agent Lake</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7531409329900376064/</span></a><a class="link-btn" href="https://lnkd.in/g5UDVRfK"><span>Read full story: The Agent Lake</span><span class="url">https://lnkd.in/g5UDVRfK</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7535460243036831744/"><span>View LinkedIn post: ticketing</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7535460243036831744/</span></a><a class="link-btn" href="https://lnkd.in/gSNmravX"><span>Read full story: humans and agents on tickets</span><span class="url">https://lnkd.in/gSNmravX</span></a>
+</div></div></section>
+<section id="learning" class="story" data-section>
+<div class="story-icon iris" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Learning · Events · Case studies</p>
+<h3>Evals course, Advent workshops, knowledge factory and Rillet</h3>
+<p>LangChain Academy launched a free course, &quot;Improving Agents with Evals&quot;, on building a continuous-improvement loop with Agent Evals in LangSmith. Advent workshops run 8 Dec (Agent Runtime), 9 Dec (Agent Improvement) and 10 Dec (Agent Governance); attending all three earns a 50% code for the LangChain Certified Agent Engineer exam. On Thu 10 Dec at 11am PT (12:30am IST, 11 Dec), Harrison Chase presents the &quot;knowledge factory&quot;, a system where curator agents use traces and feedback to keep institutional knowledge current.</p><p>&quot;Engineering Persistent Agents&quot; runs at the Exploratorium, San Francisco, on 8 Dec, 6–9 PM PT, with Harrison Chase, Dmytro Ivchenko (Fireworks AI), Geng Sng (Cogent Security) and Jake Broekhuizen. Case study: Rillet, an agentic ERP with 1,000+ customers, uses LangSmith as its observability layer with online evaluators in production. Sydney Runkle's AI Engineer talk on building proactive agents (memory plus intuitive UX) is on YouTube, and Interrupt27 early-bird tickets are open.</p>
+<div class="callout"><strong>Why it matters</strong><p>The evals course and the three-workshop exam discount line up with your certification path; the knowledge-factory pattern is a strong consulting talking point.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534253825621278722/"><span>View LinkedIn post: evals course</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7534253825621278722/</span></a><a class="link-btn" href="https://lnkd.in/gdA9aG2F"><span>Enroll: Improving Agents with Evals</span><span class="url">https://lnkd.in/gdA9aG2F</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533893293332398080/"><span>View LinkedIn post: Advent workshops</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533893293332398080/</span></a><a class="link-btn" href="https://lnkd.in/gVVtjaau"><span>Advent workshops</span><span class="url">https://lnkd.in/gVVtjaau</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533998654014205953/"><span>View LinkedIn post: knowledge factory</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533998654014205953/</span></a><a class="link-btn" href="https://lnkd.in/gdmTpEd2"><span>Knowledge factory, 10 Dec</span><span class="url">https://lnkd.in/gdmTpEd2</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534720053288554497/"><span>View LinkedIn post: Persistent Agents evening</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534720053288554497/</span></a><a class="link-btn" href="https://lnkd.in/gGuFBFCw"><span>Info + RSVP, 8 Dec</span><span class="url">https://lnkd.in/gGuFBFCw</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534376066317180928/"><span>View LinkedIn post: Rillet</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7534376066317180928/</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533195874034728960/"><span>View LinkedIn post: proactive agents talk</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533195874034728960/</span></a><a class="link-btn" href="https://lnkd.in/grMd2H8R"><span>Read: proactive agents blog</span><span class="url">https://lnkd.in/grMd2H8R</span></a><a class="link-btn" href="https://lnkd.in/eVrHU6QN"><span>Watch: proactive agents talk</span><span class="url">https://lnkd.in/eVrHU6QN</span></a><a class="link-btn" href="https://lnkd.in/gzXMaRig"><span>Interrupt27 tickets</span><span class="url">https://lnkd.in/gzXMaRig</span></a>
+</div></div></section>
+<section id="trend-watch" class="panel trend" data-section>
+<p class="kicker">Highlighted</p>
+<h2>Trend watch</h2>
+<p>LangChain spent these two weeks turning LangSmith into an agent operating system: a registry of agents with owners, types and environments, goal-driven improvement, per-user cost, and governance strong enough to back an ISO 42001 audit. On the build side the pattern is long-running agents that delegate to async subagents and live where teams already work (Slack, tickets), while Labs showed that fine-tuning a small open model on your own traces can rival a frontier model on a narrow job.</p>
+</section>
+</article>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>

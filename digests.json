@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-07",
+    "type": "langchain",
+    "title": "LangChain updates, 7 Dec 2026",
+    "summary": "From LangChain's LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course.",
+    "url": "digests/2026-12-07-langchain.html",
+    "readingTime": "5 min read",
+    "tags": [
+      "LangChain",
+      "LangSmith",
+      "Deep Agents",
+      "Evals",
+      "Governance",
+      "Open models"
+    ]
+  },
+  {
+    "date": "2026-12-07",
     "type": "daily",
     "title": "AI digest: two weeks ending 7 Dec 2026",
     "summary": "Cheap open models like Amazon Ergo and Qwen4 arrived, but the real gaps are in measuring and containing agents: noisy benchmarks, sandbox escapes and inflated multi-agent claims. Money is moving to AI services and forward deployed work.",
