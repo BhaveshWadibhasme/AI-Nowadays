@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-12-07",
+    "type": "google-research",
+    "title": "Google Research: research roundup, 7 Dec 2026",
+    "summary": "From Google Research's LinkedIn showcase, about 30 Nov to 5 Dec 2026. Parallel agents with fast proxy yardsticks and clean-room checks optimize real codebases (up to 2.69× TPU kernel speedups). MedGemma 2 adds native tool calling to an open health model, CellGemma predicts how cells react to medicine, Gemini 4-based solvers settled the 3D Hadwiger covering conjecture with a Lean-verified proof, plus HardwareDx, Earth AI, commitment tuning, DeepCrossAttention and GenFocal.",
+    "url": "digests/2026-12-07-google-research.html",
+    "readingTime": "6 min read",
+    "tags": [
+      "Google Research",
+      "Research",
+      "Agents",
+      "Health",
+      "Open models",
+      "Math"
+    ],
+    "pillar": "tools-agents"
+  },
+  {
+    "date": "2026-12-07",
     "type": "langchain",
     "title": "LangChain updates, 7 Dec 2026",
     "summary": "From LangChain's LinkedIn since the 23 November page: one-record agent registry and agent types in LangSmith, Goals in Engine, a fine-tuned open model behind the docs agent, async and persistent Deep Agents blueprints, ISO 42001, the agent lake, and a new evals course.",

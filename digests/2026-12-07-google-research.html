@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Research: research roundup, 7 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="From Google Research's LinkedIn showcase, about 30 Nov to 5 Dec 2026. Parallel agents with fast proxy yardsticks and clean-room checks optimize real codebases (up to 2.69× TPU kernel speedups). MedGemma 2 adds native tool calling to an open health model, CellGemma predicts how cells react to medicine, Gemini 4-based solvers settled the 3D Hadwiger covering conjecture with a Lean-verified proof, plus HardwareDx, Earth AI, commitment tuning, DeepCrossAttention and GenFocal.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-google-research.html">
+<meta property="og:title" content="Google Research: research roundup, 7 Dec 2026">
+<meta property="og:description" content="From Google Research's LinkedIn showcase, about 30 Nov to 5 Dec 2026. Parallel agents with fast proxy yardsticks and clean-room checks optimize real codebases (up to 2.69× TPU kernel speedups). MedGemma 2 adds native tool calling to an open health model, CellGemma predicts how cells react to medicine, Gemini 4-based solvers settled the 3D Hadwiger covering conjecture with a Lean-verified proof, plus HardwareDx, Earth AI, commitment tuning, DeepCrossAttention and GenFocal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-07-google-research.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Google Research: research roundup, 7 Dec 2026">
+<meta name="twitter:description" content="From Google Research's LinkedIn showcase, about 30 Nov to 5 Dec 2026. Parallel agents with fast proxy yardsticks and clean-room checks optimize real codebases (up to 2.69× TPU kernel speedups). MedGemma 2 adds native tool calling to an open health model, CellGemma predicts how cells react to medicine, Gemini 4-based solvers settled the 3D Hadwiger covering conjecture with a Lean-verified proof, plus HardwareDx, Earth AI, commitment tuning, DeepCrossAttention and GenFocal.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#google-research">← All Google Research updates</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+          <p class="kicker">On this page</p>
+          <a href="#overview">Overview</a>
+          <a href="#duodiscover">Codebase optimization</a>
+          <a href="#medgemma">MedGemma 2</a>
+          <a href="#cellgemma">CellGemma</a>
+          <a href="#hadwiger">Hadwiger conjecture</a>
+          <a href="#hardwaredx">HardwareDx</a>
+          <a href="#earth-ai">Earth AI podcast</a>
+          <a href="#commitment">Commitment tuning</a>
+          <a href="#dca">DeepCrossAttention</a>
+          <a href="#genfocal">GenFocal</a>
+          <a href="#trend-watch">Trend watch</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-google-research">Google Research</span>
+          <time datetime="2026-12-07">7 Dec 2026</time>
+          <span>6 min read</span>
+        </div>
+        <h1>Google Research: research roundup, 7 Dec 2026</h1>
+        <div class="tag-row">
+          <span class="tag">Google Research</span>
+          <span class="tag">Research</span>
+          <span class="tag">Agents</span>
+          <span class="tag">Health</span>
+          <span class="tag">Open models</span>
+          <span class="tag">Math</span>
+        </div>
+        <section id="overview" class="lede-card" data-section>
+          <p>From Google Research&#x27;s LinkedIn showcase, about 30 Nov to 5 Dec 2026. Dates on each item are approximate. Autonomous codebase optimization built on DuoDiscover uses parallel agents with fast proxy &quot;yardsticks&quot; and clean-room verification, with up to 2.69× TPU kernel speedups. MedGemma 2 brings native tool calling to an open health model built on Gemma 4, and CellGemma is an open model that predicts how human cells react to medicine. Gemini 4-based solvers helped settle the 3D Hadwiger covering conjecture with a Lean-verified proof. The posts also cover HardwareDx cluster diagnostics, a Google Earth AI podcast, commitment tuning, DeepCrossAttention and GenFocal. NeurIPS 2026 event posts are left out.</p>
+          <div class="links">
+            <a class="link-btn" href="https://www.linkedin.com/showcase/googleresearch/posts/?feedView=all"><span>Google Research on LinkedIn</span><span class="url">https://www.linkedin.com/showcase/googleresearch/posts/?feedView=all</span></a>
+          </div>
+        </section>
+
+        <section id="duodiscover" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Agents · about 5 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Autonomous codebase optimization, built on DuoDiscover</h3>
+            <p>Google Research published a deeper look at autonomous codebase optimization for real-world systems where running a full benchmark takes tens of minutes, hours, or even a day. Rather than editing blind against slow benchmarks, parallel agents co-discover high-headroom code targets alongside fast local proxy evaluators (&quot;yardsticks&quot;) that score candidates 20–50× faster. Every milestone is verified by a clean-room evaluator, and yardsticks are continuously tested for statistical fidelity so proxy drift can never slip into the final result.</p>
+            <p>Reported results: up to 2.69× speedups over Pallas reference kernels for DeepSeek-V4 TPU kernels, with the faster, lower-cost Gemini Hydrogen reaching a higher geometric-mean speedup (2.10× vs. 1.97× for Gemini Carbon) at comparable cost; candidate Borg scheduler changes that cut TPU workload interruptions by 55.1% in offline replays of production cluster traces; and a +5.0% geometric-mean speedup on the DPC4 data-prefetcher benchmark, surpassing the best human (+3.5%) and prior AI (+3.8%) designs in under a quarter of the time and a fifth of the evaluations.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Fast proxy evaluators plus a clean-room check is a pattern for any agent loop where the real evaluation is slow, and the post shows a cheaper model winning by turning cheaper tokens into more search iterations.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534768159988338688/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534768159988338688/</span></a>
+              <a class="link-btn" href="https://goo.gle/4B6Udh8"><span>Read full story</span><span class="url">https://goo.gle/4B6Udh8</span></a>
+              <a class="link-btn" href="https://goo.gle/3XtdDy8"><span>DuoDiscover paper</span><span class="url">https://goo.gle/3XtdDy8</span></a>
+              <a class="link-btn" href="https://goo.gle/4fik7Gg"><span>Earlier overview</span><span class="url">https://goo.gle/4fik7Gg</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="medgemma" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Health AI · about 4 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>MedGemma 2: open health model with native tool calling</h3>
+            <p>Google Research introduced MedGemma 2, its most capable open model for health AI developers. Built on Gemma 4, it adds native tool calling, so developers can build systems that query authorized electronic medical records, evaluate clinical scores and formulas, and cite supplied institutional guidelines or biomedical literature.</p>
+            <p>It comes as a 26B Mixture-of-Experts model for server deployments and a compact E4B model for offline edge devices. Since the first MedGemma in 2025, the post says, MedGemma has passed 10 million downloads, inspired 1,000+ community models, and been published in Nature Medicine.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Native tool calling in an open domain model means grounded, citation-backed health agents can be built and validated locally, including offline on edge devices.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534355829270052864/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7534355829270052864/</span></a>
+              <a class="link-btn" href="https://goo.gle/4zU3LuZ"><span>Read full story</span><span class="url">https://goo.gle/4zU3LuZ</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="cellgemma" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Biology · about 2 Dec</p>
+            <h3>CellGemma: open model for how cells react to medicine</h3>
+            <p>Google DeepMind and Google Research released CellGemma, an open biological foundation model built on Gemma 4 to predict how human cells react to medicine. With academic partners, its virtual screening predictions were tested in living cancer cells, identifying drug candidates that can make previously resistant tumor cells responsive to CAR T therapy. Open weights are on Hugging Face.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Another Gemma 4 derivative with open weights, aimed at speeding up early-stage drug discovery, with predictions tested in living cells.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533604397231017985/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7533604397231017985/</span></a>
+              <a class="link-btn" href="https://goo.gle/4fE3IvQ"><span>Read full story</span><span class="url">https://goo.gle/4fE3IvQ</span></a>
+              <a class="link-btn" href="https://goo.gle/4CyGfGl"><span>Open weights on Hugging Face</span><span class="url">https://goo.gle/4CyGfGl</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="hadwiger" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Math · about 1 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>3D Hadwiger covering conjecture solved after 70 years</h3>
+            <p>Google Research says it proved that 8 &quot;satellites&quot; are always enough to see all of a convex 3D planet, solving the 3D Hadwiger covering conjecture; the sharpest bound for general 3D shapes had stood at 14. Solvers on top of Gemini 4 found the concept of a &quot;shadow boundary&quot; that unlocked the proof, now about 6 pages of elementary geometry, simplified by human experts and Lean verified.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Model-driven solvers, human simplification and Lean verification together produced a checked proof: a template for trustworthy AI output in high-stakes domains.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533268799928598528/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7533268799928598528/</span></a>
+              <a class="link-btn" href="https://goo.gle/4zQhsLm"><span>Read the paper</span><span class="url">https://goo.gle/4zQhsLm</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="hardwaredx" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Infrastructure · about 3 Dec</p>
+            <h3>HardwareDx: graph-based diagnostics for AI clusters</h3>
+            <p>HardwareDx models the physical wiring topology of each server tray (over 100 interconnected parts) as a graph, combining LLM-encoded symptom logs with local Graph Attention (GATv2) and global Graph Transformer layers. It isolates faulty components across more than 50 ML clusters with over 95% precision and recall.</p>
+            <p>In live production A/B tests it cut new cluster QA delivery time by 28.3% on NVIDIA H100 GPUs and 25.1% on Google Cloud TPUs, and cut live repair downtime by 18.3% and 16.1%, respectively. There is a #NeurIPS2026 paper.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>LLM-encoded logs plus graph models beat rule-based and tabular diagnostics when one fault cascades alarms across connected hardware.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533954681778159616/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533954681778159616/</span></a>
+              <a class="link-btn" href="https://goo.gle/4B1FUdA"><span>Read full story</span><span class="url">https://goo.gle/4B1FUdA</span></a>
+              <a class="link-btn" href="https://goo.gle/4CAQN7T"><span>NeurIPS 2026 paper</span><span class="url">https://goo.gle/4CAQN7T</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="earth-ai" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Podcast · about 5 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Google Earth AI: an intelligence layer for the planet</h3>
+            <p>In the latest Google Research Podcast, Sinead Bovell speaks with Shravya Shetty and Christopher Haire about Google Earth AI. By unifying foundation models with datasets across Google Maps, Earth Engine, and Data Commons, Earth AI introduces a multi-step reasoning agent that can plan, combine signals, and simulate outcomes through natural language prompts and developer APIs. Highlights include turning coarse state-level survey data into district insights with super-resolution, and simulating scenarios for urban planners.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>A planning agent over Maps, Earth Engine and Data Commons is a concrete example of agents orchestrating many data sources behind one natural language interface.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534660283500425218/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534660283500425218/</span></a>
+              <a class="link-btn" href="https://goo.gle/4tABLuE"><span>Watch or listen</span><span class="url">https://goo.gle/4tABLuE</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="commitment" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Training · about 5 Dec</p>
+            <h3>Commitment tuning: reasoning models without annotated rationales</h3>
+            <p>Commitment tuning acts as a training-time analog of temperature. Grounded in Tsallis q-entropy, it dynamically scales gradients to help reasoning models escape cold start while resisting label noise.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>A way to train reasoning models without annotated rationales lowers the data cost of building them.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7534653086359834624/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7534653086359834624/</span></a>
+              <a class="link-btn" href="https://goo.gle/496j8p5"><span>Read full story</span><span class="url">https://goo.gle/496j8p5</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="dca" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Architecture · about 30 Nov</p>
+              <a class="pillar-tag tone-copper" href="../ai-engineering/cost.html">AI Engineering · Cost</a>
+            </div>
+            <h3>DeepCrossAttention: smarter residual connections</h3>
+            <p>Residual connections prevent vanishing gradients, but signals can dilute as depth scales, forcing models to recompute them. DeepCrossAttention reframes skip connections as dynamic routing, matching quality up to 5× faster with under 0.2% overhead.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Matching quality up to 5× faster for under 0.2% overhead is a training-efficiency gain that could lower the cost of building models.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7530698918465232897/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7530698918465232897/</span></a>
+              <a class="link-btn" href="https://goo.gle/4kxb9bG"><span>Read full story</span><span class="url">https://goo.gle/4kxb9bG</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="genfocal" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h2l2-5 3 10 3-7 2 2h4"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Climate · about 1 Dec</p>
+            <h3>GenFocal on the cover of Nature Machine Intelligence</h3>
+            <p>Featured on the October cover of Nature Machine Intelligence, GenFocal uses probabilistic ML to turn coarse climate projections into fine-scale weather for infrastructure planning and climate resilience. The code is available.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Probabilistic downscaling turns coarse projections into local detail that planners can use, and the code is open.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7533251733721006080/"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7533251733721006080/</span></a>
+              <a class="link-btn" href="https://goo.gle/4f4RNqG"><span>Read full story and code</span><span class="url">https://goo.gle/4f4RNqG</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="trend-watch" class="panel trend" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Trend watch</h2>
+          <p>Agents that verify their own work run through this round. DuoDiscover pairs parallel agents with fast proxy yardsticks and a clean-room evaluator so proxy drift never reaches the final result, and the Hadwiger proof went from Gemini 4-based solvers to human simplification to Lean verification. Open Gemma 4 derivatives keep spreading into science: MedGemma 2 adds native tool calling for grounded health systems, in server and offline edge sizes, and CellGemma predicts how human cells react to medicine. Efficiency shows up at every layer, from cheaper models winning by running more search iterations, to DeepCrossAttention matching quality up to 5× faster, to HardwareDx cutting cluster QA time and repair downtime.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
