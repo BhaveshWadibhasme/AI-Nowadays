@@ -1,5 +1,75 @@
 [
   {
+    "date": "2026-12-11",
+    "type": "weekly",
+    "title": "Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate",
+    "summary": "CNX and E.ON Italia showed that the reusable asset is a governed data and security foundation, not any single assistant. A University of Michigan and GM study found every audited agent failure came from how the agent gathered and combined correct tool outputs. Gartner adds that 35% of I&O organisations are still stuck in pilots because their operating model has not changed.",
+    "url": "digests/2026-12-11-weekly.html",
+    "readingTime": "8 min read",
+    "tags": [
+      "Energy",
+      "Governed AI Foundation",
+      "Agentic RAG",
+      "Semantic Layer",
+      "Agent Evaluation",
+      "Orchestration Failures",
+      "Operating Model"
+    ],
+    "items": [
+      {
+        "title": "CNX Resources: Dwight, a governed enterprise AI foundation on Amazon Bedrock",
+        "summary": "CNX built a shared governed foundation on Amazon Bedrock and put its assistant Dwight on top. 160 people use it across 76 use cases, and CNX estimates about 99 hours saved per pilot user a year. A test harness of 89 cases in 13 suites judges the full tool trace.",
+        "url": "digests/2026-12-11-weekly.html#cnx-dwight",
+        "pillar": "tools-agents",
+        "tags": [
+          "Energy",
+          "Natural gas",
+          "Governed AI Foundation",
+          "Multi-agent",
+          "MCP"
+        ]
+      },
+      {
+        "title": "E.ON Italia: Genie turns weeks of reporting into minutes for sales leaders and energy traders",
+        "summary": "On a governed AI Data Hub refreshed every 15 minutes, reports that took weeks now arrive in minutes. Genie users grew from 25 to 62, and Databricks reports data science development is more than 80% more efficient with Genie Code.",
+        "url": "digests/2026-12-11-weekly.html#eon-italia",
+        "pillar": "context",
+        "tags": [
+          "Energy",
+          "Utilities",
+          "Semantic Layer",
+          "Text-to-SQL",
+          "Genie"
+        ]
+      },
+      {
+        "title": "Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support",
+        "summary": "A University of Michigan and GM harness grades tool-using agents against a script-computed reference. Correctness ranged from 39% to 100% across six models, and in an audit of 72 attempts all 15 failures came from orchestration.",
+        "url": "digests/2026-12-11-weekly.html#orchestration",
+        "pillar": "measure",
+        "tags": [
+          "Manufacturing",
+          "Agent Evaluation",
+          "Orchestration Failures",
+          "Tool Use",
+          "Cost"
+        ]
+      },
+      {
+        "title": "Gartner: 35% of organisations remain locked in the AI pilot phase",
+        "summary": "Gartner surveyed 298 I&O and AI strategy leaders. 35% of organisations restrict AI to a few production areas, and 31% name the inability to show measurable value or ROI as the main barrier to scaling. Gartner recommends governance for autonomous systems, value metrics beyond ROI, and redesigned operating models.",
+        "url": "digests/2026-12-11-weekly.html#gartner-pilots",
+        "pillar": "guardrails",
+        "tags": [
+          "Analyst research",
+          "Operating Model",
+          "Governance",
+          "Value metrics"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-07",
     "type": "google-research",
     "title": "Google Research: research roundup, 7 Dec 2026",

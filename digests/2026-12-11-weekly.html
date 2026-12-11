@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate · AI Nowdays</title>
+<meta name="description" content="CNX and E.ON Italia showed that the reusable asset is a governed data and security foundation, not any single assistant. A University of Michigan and GM study found every audited agent failure came from how the agent gathered and combined correct tool outputs. Gartner adds that 35% of I&amp;O organisations are still stuck in pilots because their operating model has not changed.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-11-weekly.html">
+<meta property="og:title" content="Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate">
+<meta property="og:description" content="CNX and E.ON Italia showed that the reusable asset is a governed data and security foundation, not any single assistant. A University of Michigan and GM study found every audited agent failure came from how the agent gathered and combined correct tool outputs. Gartner adds that 35% of I&amp;O organisations are still stuck in pilots because their operating model has not changed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-11-weekly.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate">
+<meta name="twitter:description" content="CNX and E.ON Italia showed that the reusable asset is a governed data and security foundation, not any single assistant. A University of Michigan and GM study found every audited agent failure came from how the agent gathered and combined correct tool outputs. Gartner adds that 35% of I&amp;O organisations are still stuck in pilots because their operating model has not changed.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<style>
+.lede-card p.kicker,
+.facet p.kicker { color: var(--teal); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.lede-card .deck { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+.thin-note { margin: 0 0 18px; }
+.thin-note p { margin: 0; }
+.thin-note a { color: inherit; }
+.stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
+.stat {
+  flex: 1 1 108px;
+  min-width: 108px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card-solid);
+}
+.stat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+.facets { display: grid; gap: 10px; margin-top: 14px; }
+.facet {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+}
+.facet .kicker { margin: 0 0 6px; }
+.facet p { margin: 0; color: var(--ink); }
+.aside-note { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+.panel ol { margin: 12px 0 0; padding-left: 1.2rem; }
+.panel ol li { margin: 0 0 8px; }
+.panel ol li:last-child { margin-bottom: 0; }
+.story .tag-row { margin: 0 0 12px; }
+@media (min-width: 720px) {
+  .facets.pair { grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#weekly">← All weekly deep-dives</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <a href="#theme">Theme</a>
+        <a href="#cnx-dwight">CNX Dwight</a>
+        <a href="#eon-italia">E.ON Italia</a>
+        <a href="#orchestration">Orchestration audit</a>
+        <a href="#gartner-pilots">Gartner pilots</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#framework-trend">Framework trend</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-weekly">Weekly deep-dive</span>
+          <time datetime="2026-12-11">11 Dec 2026</time>
+          <span>8 min read</span>
+        </div>
+        <h1>Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate</h1>
+        <div class="tag-row">
+          <span class="tag">Energy</span>
+          <span class="tag">Governed AI Foundation</span>
+          <span class="tag">Agentic RAG</span>
+          <span class="tag">Semantic Layer</span>
+          <span class="tag">Agent Evaluation</span>
+          <span class="tag">Orchestration Failures</span>
+          <span class="tag">Operating Model</span>
+        </div>
+
+        <section id="theme" class="lede-card" data-section>
+          <p class="kicker">This fortnight</p>
+          <p>CNX and E.ON Italia showed that the reusable asset is a governed data and security foundation, not any single assistant. A University of Michigan and GM study found every audited agent failure came from how the agent gathered and combined correct tool outputs. Gartner adds that 35% of I&O organisations are still stuck in pilots because their operating model has not changed.</p>
+          <p class="deck">Four pieces, all published between 27 Nov and 11 Dec 2026: CNX Resources&rsquo; Dwight, a governed enterprise AI foundation on Amazon Bedrock; E.ON Italia speeding commercial and trading decisions with Genie; a University of Michigan and GM study of orchestration failures in tool-using manufacturing agents; and Gartner&rsquo;s finding that 35% of organisations remain locked in the AI pilot phase.</p>
+        </section>
+
+        <section id="cnx-dwight" class="story" data-section data-tone="copper">
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15.5V8.2l8-4.2 8 4.2v7.3"/><path d="M4 15.5l8 4.3 8-4.3"/><path d="M12 11.2V19.8"/><circle cx="12" cy="8.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 01 · AWS Machine Learning Blog, 7 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>CNX Resources: Dwight, a governed enterprise AI foundation on Amazon Bedrock</h3>
+            <div class="tag-row">
+              <span class="tag">Energy</span>
+              <span class="tag">Natural gas</span>
+              <span class="tag">Governed AI Foundation</span>
+              <span class="tag">Multi-agent</span>
+              <span class="tag">MCP</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>160</b><span>active users across 76 use cases</span></div>
+              <div class="stat"><b>~99 h</b><span>saved per pilot user a year, CNX estimate</span></div>
+              <div class="stat"><b>~15,800 h</b><span>and $1.4M a year projected for current users</span></div>
+              <div class="stat"><b>89</b><span>test cases in 13 suites</span></div>
+              <div class="stat"><b>~800 ms</b><span>median single knowledge base search</span></div>
+              <div class="stat"><b>76 TB</b><span>of documents, plus a multi-terabyte Snowflake lake</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>CNX is a natural gas producer in Canonsburg, Pennsylvania. About 800 employees and consultants worked across a multi-terabyte Snowflake data lake and roughly 76 TB of documents: more than 100 document types in hundreds of document-management sites across about 15 departments. There was no governed way to put AI over either. The fastest way to find something was to ask someone who remembered. Staff were also pasting corporate content into consumer AI tools, and CNX did not want a sprawl of point tools, each needing its own data path and security review.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach</p>
+                <p>With AWS partner Pariveda, CNX built a shared foundation and put Dwight, its first assistant, on top. A routing agent sends document questions to an unstructured agent on Amazon Bedrock Knowledge Bases over SharePoint, and production, cost and history questions to a structured agent with read-only, scoped Snowflake access that uses the Atlan catalog for schema discovery. A large-dataset agent does the math in a Python sandbox and charts the result. Agents are built with the Strands Agents SDK on Amazon Bedrock AgentCore, with MCP servers for Knowledge Bases, Microsoft Graph, Snowflake and Atlan. The perimeter rule, &ldquo;Zero-Operator Access&rdquo;, adds no outside operator who can read CNX content, with two named exceptions: a third-party parsing API for scanned or table-heavy documents, and a third-party web search for public-looking questions. Inference reaches Bedrock over PrivateLink. Guardrails handle PII and topic controls, access uses existing Entra ID groups, and CloudTrail records model calls. A test harness of 89 cases in 13 suites has a second Bedrock model judge each case from the case definition, the prompt, the full tool trace and the response.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Results</p>
+                <p>The foundation went into production in August 2026. Dwight is rolling out in phases to about 800 employees and consultants. As of the post, 160 people use it across 76 use cases, four times the pilot group, and the median single knowledge base search returns in about 800 milliseconds. CNX estimates that its 40-user pilot group saves about 3,955 hours a year, about 99 hours per person, worth about $356,000 in employee time. Applied only to current active users, CNX projects about 15,800 hours and $1.4 million a year. These savings figures are CNX&rsquo;s own estimates and projections. CNX says it has not observed an answer excerpt credited to the wrong source document. A second workload, compressor-station anomaly detection on SageMaker AI, is moving toward production on the same foundation; its results are not measured yet.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons</p>
+                <p>(1) Review the perimeter once, then let later workloads inherit it. The anomaly workload needed no new perimeter review. (2) The team found retrieval quality mattered more than model choice. (3) Keep analytical agents read-only on systems of record. (4) Name your exceptions openly: two paths do leave the perimeter. (5) Test with the tool trace, not just the final answer. One structured-data case passes only if the agent checks the schema first, avoids <code>SELECT *</code>, and applies <code>ORDER BY</code> and <code>LIMIT 5</code>.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch</strong>
+              <p>Propose a &ldquo;govern one foundation, ship many agents&rdquo; review for one department. Inventory where staff could paste operational content into unapproved tools. Define the data boundary and its exceptions. Put document and historian or structured-data agents behind one router and one tool library with MCP servers. Reuse CNX&rsquo;s trace-based test harness as the acceptance gate. Measure users, use cases, citation correctness and hours saved, and label savings as estimates until they are measured.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer"><span>AWS blog</span><span class="url">https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="eon-italia" class="story" data-section data-tone="iris">
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/><path d="M6.5 11v2.5h11V11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 02 · Databricks customer story, 7 Dec 2026</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>E.ON Italia: Genie turns weeks of reporting into minutes for sales leaders and energy traders</h3>
+            <div class="tag-row">
+              <span class="tag">Energy</span>
+              <span class="tag">Utilities</span>
+              <span class="tag">Semantic Layer</span>
+              <span class="tag">Text-to-SQL</span>
+              <span class="tag">Genie</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>weeks → minutes</b><span>time to get a new report</span></div>
+              <div class="stat"><b>15 min</b><span>data refresh, 90+ data flows</span></div>
+              <div class="stat"><b>25 → 62</b><span>Genie users</span></div>
+              <div class="stat"><b>&gt;80%</b><span>more efficient data science development</span></div>
+              <div class="stat"><b>~1.2M</b><span>customers served</span></div>
+              <div class="stat"><b>20</b><span>projects live on the AI Data Hub</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>E.ON Italia supplies electricity, gas and energy-efficiency solutions to around 1.2 million customers. Business users relied on static reports refreshed every two weeks or monthly. A new report meant briefing an analyst, holding meetings, then development and testing, which took two weeks to a month, and at best the data was a day old. In the words of its Digital Technology and Data Enablement Director: &ldquo;People didn&rsquo;t ask questions about the data, because it wasn&rsquo;t possible.&rdquo;</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach</p>
+                <p>The Databricks project started in November 2025 and went live in April 2026. More than 90 data flows land in an &ldquo;AI Data Hub&rdquo; every 15 minutes. Every query is governed in Unity Catalog, which also holds the business meaning of each dataset that Genie uses to interpret questions. Genie One lets managers and board members ask questions in Italian, German or English. A daily sales report built by Genie reaches their inbox at 6:30 PM. The energy trading team analyses imbalance volumes and prices for Italy&rsquo;s two imbalance macro zones and compares them with day-ahead prices. The trading data science team built dashboards with Genie Code. In a test of a Genie Agent built with Databricks Professional Services for next best action, the agent spotted an old heat pump in a home using too much energy and suggested a bundled offer with the margin shown, with no rules supplied by the team.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Results</p>
+                <p>Reports that took weeks now arrive in minutes. Customer data refreshes every 15 minutes instead of daily. The first 25 key Genie users have grown to 62 using Genie One and Genie Agents. The CFO, CCO and COO use Genie One, and the CEO is the most active promoter. Databricks reports that data science development in energy trading and customer value management is more than 80% more efficient with Genie Code. About 20 projects are live on the AI Data Hub, more than 10 are in development and another 20 are planned. Board members now cite Genie when they discuss numbers, and legacy BI reports have largely gone unused. These results come from a vendor customer story.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons</p>
+                <p>The semantic layer, business meaning held in Unity Catalog, and frequent governed refreshes did more than the chat interface. Adoption reached the board because leaders trusted the answers. Early hallucination worries faded as trust grew. The next best action result is a single test, not a measured rollout. The company plans to wait for company-wide data governance before opening Genie to many more employees, which shows governance sets the pace of scaling.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch</strong>
+              <p>This pairs naturally with bp&rsquo;s own Genie maintenance story, covered on <a href="2026-11-20-weekly.html">20 Nov</a>. Propose extending the same governed &ldquo;ask the data&rdquo; pattern to commercial or trading-style questions for a downstream or supply team. Use reports-to-minutes and refresh frequency as the KPIs, and treat leadership use as the proof of trust.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.databricks.com/customers/eon-italia/genie" target="_blank" rel="noopener noreferrer"><span>Databricks</span><span class="url">https://www.databricks.com/customers/eon-italia/genie</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="orchestration" class="story" data-section data-tone="research">
+          <div class="story-icon research" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="17.5" cy="6.5" r="2.2"/><circle cx="12" cy="17.5" r="2.2"/><path d="M8 8.2l2.6 7M15.6 8.2l-2.2 7M8.2 7h7"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 03 · arXiv 2611.41691, University of Michigan and GM Global R&amp;D, 30 Nov 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support</h3>
+            <div class="tag-row">
+              <span class="tag">Manufacturing</span>
+              <span class="tag">Agent Evaluation</span>
+              <span class="tag">Orchestration Failures</span>
+              <span class="tag">Tool Use</span>
+              <span class="tag">Cost</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>39%–100%</b><span>correctness across six models</span></div>
+              <div class="stat"><b>15 / 72</b><span>audited attempts failed, all in orchestration</span></div>
+              <div class="stat"><b>~16×</b><span>cost-per-task spread, $0.02 to $0.32</span></div>
+              <div class="stat"><b>25 → 60</b><span>of 60 correct for gpt-4.1, parallel tool calls off</span></div>
+              <div class="stat"><b>6</b><span>API-hosted agents from two vendors</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>LLM agents that call tools are increasingly proposed for manufacturing decision support. There is little systematic evidence on how reliably they orchestrate an existing monitoring pipeline, how they fail, and what they cost. Validating the monitoring model does not tell you whether the agent built on it is reliable.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach</p>
+                <p>The authors built a process-agnostic evaluation harness. It wraps a fixed monitoring model in a tool interface and grades answers by exact match against a reference computed from that model, so failures are attributed to the agent&rsquo;s orchestration, with no human or LLM judge. They demonstrated it on an ultrasonic metal welding pipeline that classifies tool condition (a maintenance decision) and surface condition (quality control) from multi-sensor signals. Six API-hosted agents from two vendors were benchmarked in July 2026 on batch-level tasks, such as picking the most worn cycle and finding the first non-nominal cycle. The harness, tasks and trace logs are publicly released.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Results</p>
+                <p>Correctness on the tasks ranged from 39% to 100% across models. In the base sweep, Haiku 4.5, Sonnet 4.6 and Opus 4.7 each scored 18/18, o4-mini 17/18, gpt-4.1-mini 12/18 and gpt-4.1 7/18. In a trace-level audit of 72 attempts, all 15 failures arose in orchestration, in three ways: incomplete cohort coverage; answers naming the first listed cycle after all cycles were loaded at once; and fabricated arguments to a zero-argument tool, followed by an answer despite the resulting errors. Several failures recurred across replicates, and the pattern held across a 27-prompt sensitivity sweep. Extended thinking gave no accuracy gain on tasks already solved without it. Per-task cost spanned roughly 16× across models ($0.02 to $0.32), and input tokens dominated because each turn resends the growing tool-result history. Disabling parallel tool calls raised gpt-4.1 from 25 to 60 of 60 correct, which suggests the tool interface is a major lever.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons</p>
+                <p>(1) Validating the monitoring model does not validate the agent built on it. (2) The most dangerous failure is the plausible wrong answer, such as a first-listed cycle a technician has no reason to question. It cannot be seen without a full tool-call trace. (3) Design tool interfaces so each call names its item, rather than loading everything and querying afterwards. (4) Cost is driven by the interface as well as the model. The authors note limits: one process, one pipeline, one interface, two vendors, and correctness judged against monitoring outputs rather than physical ground truth.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch</strong>
+              <p>Offer an &ldquo;orchestration audit&rdquo; for any agent that sits on top of a validated predictive model, for example coke, soft-sensor or condition-monitoring models. Wrap the model&rsquo;s outputs as tools, compute reference answers with a short deterministic script, and replay traces to classify failures. Report failure modes and cost per task next to accuracy before the agent goes to operators.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://arxiv.org/abs/2611.41691" target="_blank" rel="noopener noreferrer"><span>arXiv</span><span class="url">https://arxiv.org/abs/2611.41691</span></a>
+              <a class="link-btn" href="https://github.com/Bfujah/umw-agent-benchmark" target="_blank" rel="noopener noreferrer"><span>Benchmark repo</span><span class="url">https://github.com/Bfujah/umw-agent-benchmark</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="gartner-pilots" class="story" data-section data-tone="chain">
+          <div class="story-icon chain" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 04 · Gartner press release, 8 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Gartner: 35% of organisations remain locked in the AI pilot phase</h3>
+            <div class="tag-row">
+              <span class="tag">Analyst research</span>
+              <span class="tag">Operating Model</span>
+              <span class="tag">Governance</span>
+              <span class="tag">Value metrics</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>35%</b><span>still restrict AI to a few production areas</span></div>
+              <div class="stat"><b>31%</b><span>cite inability to show value or ROI as the main barrier</span></div>
+              <div class="stat"><b>298</b><span>senior I&amp;O and AI strategy leaders surveyed</span></div>
+              <div class="stat"><b>70%</b><span>of enterprises predicted to use agentic AI in IT ops by 2029</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>Organisations keep investing in AI and agentic systems, but many struggle to scale beyond narrowly defined use cases.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach</p>
+                <p>Gartner surveyed 298 senior technology leaders responsible for infrastructure and operations (I&amp;O) and AI strategy, from June to August 2026. The findings were presented at the Gartner I&amp;O conference in Las Vegas. Gartner recommends three actions: establish governance for autonomous systems, shift from ROI metrics to value metrics, and redesign operating models for the agentic era.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Results</p>
+                <p>35% of organisations restrict AI to a few specific production areas, which Gartner reads as still being locked in the pilot phase. 31% of I&amp;O leaders cited the inability to show clear, measurable business value or ROI as the main barrier to scaling. Gartner predicts that by 2029, 70% of enterprises will deploy agentic AI as part of IT infrastructure operations, up from less than 5% in 2025.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons</p>
+                <p>&ldquo;Many firms believe they have an AI problem when they actually have an operating model problem.&rdquo; Governance designed for human decision-making cannot keep up with agents that act at machine speed, so decision rights, human-intervention points and accountability must be defined. Value such as decision speed, resilience and adaptability does not always fit ROI models.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch</strong>
+              <p>Use this as the framing slide for a department scaling review. For each pilot, ask three questions. Who owns the agent&rsquo;s decisions? When must a person intervene? Which value metrics beyond ROI, such as time to decision and resilience, will we track? Then show CNX&rsquo;s shared foundation as one way to make value repeatable across use cases.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase" target="_blank" rel="noopener noreferrer"><span>Gartner</span><span class="url">https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="playbook" class="panel deep" data-section>
+          <p class="kicker">For the fortnight</p>
+          <h2>Consulting playbook</h2>
+          <ol>
+            <li>Govern the foundation once. Set the data boundary, its named exceptions, identity and audit trail before the first assistant, so the second workload inherits them (CNX).</li>
+            <li>Put meaning in the catalog. Business definitions held in the governed catalog are what let leaders trust natural-language answers (E.ON Italia, and CNX&rsquo;s use of Atlan for schema discovery).</li>
+            <li>Keep agents read-only on systems of record, and route high-risk output to a person (CNX).</li>
+            <li>Test the trace, not just the answer. Grade tool calls and returned values, and fail a run on any critical failure (CNX&rsquo;s 89-case harness; the Michigan/GM trace audit).</li>
+            <li>Audit the orchestration layer of agents built on validated models. Watch for plausible wrong answers (Michigan/GM).</li>
+            <li>Measure value beyond ROI: time to decision, refresh frequency, adoption by leaders (Gartner, E.ON Italia). Label vendor savings estimates and projections as estimates (CNX).</li>
+          </ol>
+        </section>
+
+        <section id="framework-trend" class="panel trend" data-section>
+          <p class="kicker">Hands-on</p>
+          <h2>Framework trend</h2>
+          <p><strong>Trace-based agent evaluation with deterministic references.</strong> CNX judges each test case using the full tool trace, and the Michigan/GM harness grades exact matches against a script-computed reference. Hands-on: pick one monitoring or soft-sensor model output, a CSV of cycle-level or batch-level predictions. Expose it as two or three tools to a LangGraph agent. Write 20 to 30 batch questions whose answers a pandas script can compute exactly. Log every tool call and returned value with LangSmith. Then score exact-match accuracy and tag each failure as coverage, wrong-item or fabricated-argument. Repeat with parallel tool calls on and off, and compare cost per task. This reproduces the paper&rsquo;s method on data you control and gives a concrete artifact to show stakeholders.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
