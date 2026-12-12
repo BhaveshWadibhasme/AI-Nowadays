@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-12",
+    "type": "frameworks",
+    "title": "Agent frameworks roundup — 28 Nov to 12 Dec 2026",
+    "summary": "A busy fortnight: OpenAI is rebuilding its Agents SDK around Codex, Pydantic AI patched a high-severity browser flaw, and several frameworks tightened sandboxes in ways that can break upgrades.",
+    "url": "digests/2026-12-12-frameworks.html",
+    "readingTime": "3 min read",
+    "tags": [
+      "Pydantic AI",
+      "Microsoft Agent Framework",
+      "OpenAI Agents SDK",
+      "Google ADK",
+      "Agno",
+      "Mastra",
+      "Claude Agent SDK",
+      "CrewAI",
+      "LangChain",
+      "LangGraph",
+      "MCP",
+      "A2A",
+      "Security",
+      "Breaking changes"
+    ]
+  },
+  {
     "date": "2026-12-11",
     "type": "weekly",
     "title": "Weekly Deep-Dive: Govern the foundation once, then test how agents orchestrate",

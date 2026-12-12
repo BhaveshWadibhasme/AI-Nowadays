@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent frameworks roundup — 28 Nov to 12 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="A busy fortnight: OpenAI is rebuilding its Agents SDK around Codex, Pydantic AI patched a high-severity browser flaw, and several frameworks tightened sandboxes in ways that can break upgrades.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-12-frameworks.html">
+<meta property="og:title" content="Agent frameworks roundup — 28 Nov to 12 Dec 2026">
+<meta property="og:description" content="A busy fortnight: OpenAI is rebuilding its Agents SDK around Codex, Pydantic AI patched a high-severity browser flaw, and several frameworks tightened sandboxes in ways that can break upgrades.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-12-frameworks.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent frameworks roundup — 28 Nov to 12 Dec 2026">
+<meta name="twitter:description" content="A busy fortnight: OpenAI is rebuilding its Agents SDK around Codex, Pydantic AI patched a high-severity browser flaw, and several frameworks tightened sandboxes in ways that can break upgrades.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#frameworks">← All Frameworks issues</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <a href="#overview">Overview</a>
+        <a href="#breaking">Breaking changes</a>
+        <a href="#pydantic-security">Pydantic AI</a>
+        <a href="#maf">Microsoft Agent Framework</a>
+        <a href="#openai-agents">OpenAI Agents SDK</a>
+        <a href="#adk-breaking">Google ADK</a>
+        <a href="#agno">Agno</a>
+        <a href="#mastra">Mastra</a>
+        <a href="#claude-agent-sdk">Claude Agent SDK</a>
+        <a href="#crewai">CrewAI</a>
+        <a href="#worth-knowing">Worth knowing</a>
+        <a href="#langchain">LangChain & LangGraph</a>
+        <a href="#adk">Google ADK</a>
+        <a href="#mcp">MCP TypeScript SDK</a>
+        <a href="#a2a">A2A Python SDK</a>
+        <a href="#quiet">Quiet this fortnight</a>
+        <a href="#worth-trying">Worth trying</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-frameworks">Frameworks</span>
+          <time datetime="2026-12-12">12 Dec 2026</time>
+          <span>3 min read</span>
+          <span>28 Nov–12 Dec 2026</span>
+        </div>
+        <h1>Agent frameworks roundup — 28 Nov to 12 Dec 2026</h1>
+        <div class="tag-row">
+          <span class="tag">Pydantic AI</span>
+          <span class="tag">Microsoft Agent Framework</span>
+          <span class="tag">OpenAI Agents SDK</span>
+          <span class="tag">Google ADK</span>
+          <span class="tag">Agno</span>
+          <span class="tag">Mastra</span>
+          <span class="tag">Claude Agent SDK</span>
+          <span class="tag">CrewAI</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">LangGraph</span>
+          <span class="tag">MCP</span>
+          <span class="tag">A2A</span>
+          <span class="tag">Security</span>
+          <span class="tag">Breaking changes</span>
+        </div>
+
+        <section id="overview" class="lede-card" data-section>
+          <p>A busy fortnight: OpenAI is rebuilding its Agents SDK around Codex, Pydantic AI patched a high-severity browser flaw, and several frameworks tightened sandboxes in ways that can break upgrades.</p>
+        </section>
+
+        <section id="breaking" class="block warn" data-section>
+          <div class="block-title">
+            <div class="story-icon copper" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+            </div>
+            <h2>Breaking changes &amp; security</h2>
+          </div>
+        </section>
+
+        <section id="pydantic-security" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.2-2.8 7.2-7 8.5C7.8 19.2 5 16.2 5 12V6l7-3z"/><path d="M12 8v5M12 16h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Security · Pydantic AI</p>
+            <h3>Pydantic AI v2.80.0</h3>
+            <p>Four advisories. The high one (CVE-2026-148141) let pages opened by the harness's <code>PlaywrightBrowser</code> or <code>CDPBrowser</code> reach private-network addresses the egress policy should block. A medium one sent server-side values added in tool hooks (think credentials) to the chat frontend for MCP App tools. Upgrade now; 1.x users get a fix in v1.107.12.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0" target="_blank" rel="noopener noreferrer"><span>v2.80.0</span><span class="url">https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0</span></a>
+              <a class="link-btn" href="https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.12" target="_blank" rel="noopener noreferrer"><span>v1.107.12</span><span class="url">https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.12</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="maf" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · Microsoft Agent Framework</p>
+            <h3>Agent Framework Python 1.27.0 / .NET 1.29.0</h3>
+            <p>A hardening release with many breaking changes: shells and Docker need full paths, absolute checkpoint IDs are rejected, injected Cosmos and AI Search clients stay caller-owned, and declarative workflows checkpointed by older versions can't resume. .NET 1.29.0 drops net8.0/net9.0. Read the migration notes before bumping.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0" target="_blank" rel="noopener noreferrer"><span>python-1.27.0</span><span class="url">https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0</span></a>
+              <a class="link-btn" href="https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.29.0" target="_blank" rel="noopener noreferrer"><span>dotnet-1.29.0</span><span class="url">https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.29.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="openai-agents" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · OpenAI Agents SDK</p>
+            <h3>OpenAI Agents SDK v1 alphas</h3>
+            <p><code>from openai_agents import Agent, Runner</code> now runs the Codex agent loop; existing code moves to <code>openai_agents.classic</code>. Alpha.6 removed the default call limit, so set <code>max_turns</code> yourself or a tool loop can run up costs. The stable line (v0.27.0) has no breaking changes.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6" target="_blank" rel="noopener noreferrer"><span>v1.0.0-alpha.6</span><span class="url">https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6</span></a>
+              <a class="link-btn" href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3" target="_blank" rel="noopener noreferrer"><span>v1.0.0-alpha.3</span><span class="url">https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3</span></a>
+              <a class="link-btn" href="https://github.com/openai/openai-agents-python/releases/tag/v0.27.0" target="_blank" rel="noopener noreferrer"><span>v0.27.0</span><span class="url">https://github.com/openai/openai-agents-python/releases/tag/v0.27.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="adk-breaking" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · Google ADK</p>
+            <h3>Google ADK 2.16.0</h3>
+            <p><code>Workflow.retry_config</code> can no longer be set after construction, and the default A2A task store now drops finished tasks after an hour and scopes them per user.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/google/adk-python/releases/tag/v2.16.0" target="_blank" rel="noopener noreferrer"><span>v2.16.0</span><span class="url">https://github.com/google/adk-python/releases/tag/v2.16.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="agno" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · Agno</p>
+            <h3>Agno 3.3.0</h3>
+            <p>Product is renamed to Goal, token scopes now count in authorization by default, and a database migration is required before serving.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/agno-agi/agno/releases/tag/v3.3.0" target="_blank" rel="noopener noreferrer"><span>v3.3.0</span><span class="url">https://github.com/agno-agi/agno/releases/tag/v3.3.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="mastra" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · Mastra</p>
+            <h3>Mastra core 1.89.0</h3>
+            <p>Factory board APIs changed: <code>flow</code> and <code>sourceClosed</code> are gone, and the old review tools were removed.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.89.0" target="_blank" rel="noopener noreferrer"><span>@mastra/core@1.89.0</span><span class="url">https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.89.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="claude-agent-sdk" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l8.5 15h-17L12 3.5z"/><path d="M12 9.5v4.5M12 16.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Breaking · Claude Agent SDK</p>
+            <h3>Claude Agent SDK (TypeScript)</h3>
+            <p><code>mcpServersDelivery</code> now defaults to <code>'initialize'</code> (v0.3.333), and the MCP SDK v1 peer dependency will soon be replaced by v2 (v0.3.340).</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.333" target="_blank" rel="noopener noreferrer"><span>v0.3.333</span><span class="url">https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.333</span></a>
+              <a class="link-btn" href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.340" target="_blank" rel="noopener noreferrer"><span>v0.3.340</span><span class="url">https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.340</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="crewai" class="story warn" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.2-2.8 7.2-7 8.5C7.8 19.2 5 16.2 5 12V6l7-3z"/><path d="M12 8v5M12 16h.01"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Security · CrewAI</p>
+            <h3>CrewAI 1.15.48–1.15.50</h3>
+            <p>Dependency security bumps: transformers ≥5.17.0 and semver ≥3.1.3 (GHSA-3qgw-g8j9-rcg4).</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.50" target="_blank" rel="noopener noreferrer"><span>1.15.50</span><span class="url">https://github.com/crewAIInc/crewAI/releases/tag/1.15.50</span></a>
+              <a class="link-btn" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.48" target="_blank" rel="noopener noreferrer"><span>1.15.48</span><span class="url">https://github.com/crewAIInc/crewAI/releases/tag/1.15.48</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="worth-knowing" class="block" data-section>
+          <div class="block-title">
+            <div class="story-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            </div>
+            <h2>Worth knowing</h2>
+          </div>
+        </section>
+
+        <section id="langchain" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.2-3.4 2.4 2.1L19 7"/></svg>
+          </div>
+          <div>
+            <p class="kicker">LangChain · LangGraph</p>
+            <h3>LangChain 1.6.0 and LangGraph 1.3</h3>
+            <p>New tool search middleware finds the right tools by embedding search instead of putting every tool in the prompt. <code>ModelFallbackMiddleware</code> gains <code>fallback_on</code>. LangGraph 1.3 speeds up message streaming, and 1.3.3 deprecates v3 event streaming.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0" target="_blank" rel="noopener noreferrer"><span>langchain==1.6.0</span><span class="url">https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</span></a>
+              <a class="link-btn" href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.0" target="_blank" rel="noopener noreferrer"><span>langgraph 1.3.0</span><span class="url">https://github.com/langchain-ai/langgraph/releases/tag/1.3.0</span></a>
+              <a class="link-btn" href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.3" target="_blank" rel="noopener noreferrer"><span>langgraph 1.3.3</span><span class="url">https://github.com/langchain-ai/langgraph/releases/tag/1.3.3</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="adk" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="12" cy="16" r="2.2"/><path d="M8 9.2l2.6 4.6M16 9.2l-2.6 4.6"/></svg>
+          </div>
+          <div>
+            <p class="kicker">Google ADK</p>
+            <h3>Google ADK 2.16.0</h3>
+            <p><code>GroundingPlugin</code> checks answers against session facts, and <code>GridSearchAgentOptimizer</code> sweeps agent settings and scores them on several objectives.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/google/adk-python/releases/tag/v2.16.0" target="_blank" rel="noopener noreferrer"><span>v2.16.0</span><span class="url">https://github.com/google/adk-python/releases/tag/v2.16.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="mcp" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg>
+          </div>
+          <div>
+            <p class="kicker">MCP</p>
+            <h3>MCP TypeScript SDK 2.5.0</h3>
+            <p>OpenTelemetry support (off by default). Tool results with only <code>structuredContent</code> now get a text block; return <code>content: []</code> to keep the old behaviour.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0" target="_blank" rel="noopener noreferrer"><span>v2.5.0</span><span class="url">https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="a2a" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="12" cy="16" r="2.2"/><path d="M8 9.2l2.6 4.6M16 9.2l-2.6 4.6"/></svg>
+          </div>
+          <div>
+            <p class="kicker">A2A</p>
+            <h3>A2A Python SDK 1.4.0</h3>
+            <p>An OpenTelemetry plugin, and servers can opt in to rejecting requests that lack a required extension.</p>
+            <div class="links">
+              <a class="link-btn" href="https://github.com/a2aproject/a2a-python/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer"><span>v1.4.0</span><span class="url">https://github.com/a2aproject/a2a-python/releases/tag/v1.4.0</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="quiet" class="lede-card" data-section>
+          <p><strong>Quiet this fortnight:</strong> LlamaIndex, DSPy, smolagents, and the MCP and A2A spec repos had no releases in this window.</p>
+        </section>
+
+        <section id="worth-trying" class="panel trend" data-section>
+          <p class="kicker">Hands-on</p>
+          <h2>Worth trying</h2>
+          <p><strong>LangChain 1.6's tool search middleware.</strong> If you have agents with dozens of tools, letting the agent search for the right ones cuts prompt size and wrong-tool picks. It's an easy win to show a client.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
