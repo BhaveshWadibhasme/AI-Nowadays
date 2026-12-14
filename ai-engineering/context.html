@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Give it context · AI Engineering · AI Nowdays</title>
-<meta name="description" content="Context engineering for production AI apps: retrieval, chunking, reranking, memory, prompt assembly, and the long-context trade.">
+<meta name="description" content="A plain-language guide to giving an AI app the right information: searching your documents, splitting them well, memory, ordering, and citing sources.">
 <link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/context.html">
 <meta property="og:title" content="Give it context">
-<meta property="og:description" content="Context engineering for production AI apps: retrieval, chunking, reranking, memory, prompt assembly, and the long-context trade.">
+<meta property="og:description" content="A plain-language guide to giving an AI app the right information: searching your documents, splitting them well, memory, ordering, and citing sources.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/context.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Give it context">
-<meta name="twitter:description" content="Context engineering for production AI apps: retrieval, chunking, reranking, memory, prompt assembly, and the long-context trade.">
+<meta name="twitter:description" content="A plain-language guide to giving an AI app the right information: searching your documents, splitting them well, memory, ordering, and citing sources.">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -63,10 +63,10 @@
         <a href="#overview">Overview</a>
         <a href="#flow">In the app</a>
         <a href="#why">Why it matters</a>
-        <a href="#techniques">Core techniques</a>
-        <a href="#pitfalls">Pitfalls</a>
-        <a href="#checklist">Checklist</a>
-        <a href="#tools">Tools</a>
+        <a href="#checklist">What to do</a>
+        <a href="#techniques">Main ideas</a>
+        <a href="#pitfalls">Common mistakes</a>
+        <a href="#tools">Tools you can use</a>
         <a href="#reading">Further reading</a>
         <a href="#feed">From the feed</a>
       </nav>
@@ -86,20 +86,21 @@
         </div>
 
         <section id="overview" class="lede-card" data-section>
-          <p>Context engineering is the work of deciding what the model sees on this request: which sources, in what order, under whose permissions, and with what evidence a person can check. Most production failures that get blamed on “the model” are failures of that assembly. The model answered from the wrong document, from a stale policy, from a chunk that cut a table in half, or from a prompt so crowded that the question was the least visible thing in it.</p>
+          <p><strong>In short:</strong> context is the information you hand the AI model with each question: your documents, past chat and instructions.</p>
+          <p>Most bad answers blamed on “the model” start here. It read the wrong document, an old policy, or a piece of text cut in half.</p>
         </section>
 
         <section id="flow" class="panel" data-section>
-          <p class="kicker">In an LLM app</p>
+          <p class="kicker">In an AI app</p>
           <h2>Where context sits</h2>
           <pre class="mermaid">flowchart LR
-  Q[Question] --> Search[Search at question time]
-  Search --> Wide[Retrieve wide]
-  Wide --> Short[Rerank to a short list]
-  Short --> Order[Budget, then order]
-  Order --> Model[Model]
-  Model --> Span[Answer points at a span]</pre>
-          <p class="viz-note">Search, a short list, an ordered budget, then an answer that points at a span. The techniques below are this path.</p>
+  Q[Question] --> Search[Search your documents]
+  Search --> Wide[Pull in many matches]
+  Wide --> Short[Keep the best few]
+  Short --> Order[Set a budget, then order]
+  Order --> Model[AI model]
+  Model --> Span[Answer names its source]</pre>
+          <p class="viz-note">Search, keep a short list, fit it in order, then give an answer that names its source. The ideas below follow this path.</p>
         </section>
 
         <section id="why" class="block" data-section>
@@ -107,19 +108,32 @@
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5L3 7.5 12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg>
             </div>
-            <h2>Why it matters in production</h2>
+            <h2>Why it matters</h2>
           </div>
-          <p>A demo retrieves three PDFs the team uploaded that morning. A deployment retrieves a corpus with owners, retention rules, contradictory versions, and access control. The quality of the answer tracks that assembly more closely than it tracks the model name on the invoice. Clients describe the symptom as hallucination. Often the retrieved text never contained the fact, contained two conflicting facts, or contained the fact in a form the chunker destroyed.</p>
-          <p>You cannot evaluate your way out of a corpus you have not inventoried. Measurement, the third pillar, tells you the answer is wrong. Context is where you fix the cause. Cost, the second pillar, is why you do not paste the entire corpus into every call just because a window got larger.</p>
+          <p>In a demo, the AI reads three PDFs uploaded that morning. In real use, it reads a huge pile of documents. These have owners, old versions that contradict each other, and rules about who may see what.</p>
+          <p>People call a bad answer a “hallucination” (the AI making things up). Often the cause is simpler. The documents never held the fact, held two conflicting facts, or were chopped up badly before the AI saw them.</p>
+          <p>Measuring (pillar 3) tells you an answer is wrong. Context is where you fix the cause. Cost (pillar 2) is why you don’t paste every document into every question, even when the window is big enough.</p>
           <div class="callout">
-            <strong>Why it matters</strong>
-            <p>Before you discuss models, ask what the system is allowed to treat as true, who is allowed to see each source, and how a reviewer jumps from a sentence in the answer to the span that supports it. If nobody owns that, you are still in a demo.</p>
+            <strong>Everyday example</strong>
+            <p>Imagine an HR chatbot is asked, “How many leave days do I get?” It finds the old policy instead of the current one and quotes the wrong number. A smarter AI doesn’t fix that. Removing or marking the old policy, and making the answer point to the page it used, does.</p>
           </div>
+        </section>
+
+        <section id="checklist" class="panel" data-section>
+          <p class="kicker">Start here</p>
+          <h2>What to do</h2>
+          <ul class="check-list">
+            <li>List your sources: who owns each one, how fresh it is, and who may read it.</li>
+            <li>Split documents at headings, tables and lists, not at random lengths. Check real pieces against real questions.</li>
+            <li>Search by meaning and by exact words together. Then re-sort the top results so the best come first.</li>
+            <li>Check permissions inside the search itself, so the AI never reads text a user may not see.</li>
+            <li>Make every answer cite its source, and let it say “I don’t know” when nothing matches.</li>
+          </ul>
         </section>
 
         <div id="techniques" data-section>
           <div class="section-head">
-            <h2>Core techniques</h2>
+            <h2>The main ideas</h2>
           </div>
 
           <section class="story">
@@ -128,8 +142,9 @@
             </div>
             <div>
               <p class="kicker">Retrieval</p>
-              <h3>Search at question time</h3>
-              <p>Retrieval-augmented generation searches an index when the question arrives and places the hits in the prompt. Use it when the corpus is larger than the window, when it changes, or when different users must see different documents. Hybrid retrieval matters: lexical search such as BM25 finds product codes, clause numbers, and error strings, while embeddings find paraphrases. Neither covers both. A question rewrite step, before the search, is how you handle multi-part questions and follow-ups that say “and the other one?”.</p>
+              <h3>Search when the question arrives</h3>
+              <p>RAG (retrieval-augmented generation) means the app searches your documents when a question comes in. It then gives the best matches to the AI. Use it when you have more documents than fit in one prompt, when they change, or when different users may see different files. Combine two kinds of search.</p>
+              <p>Keyword search (such as BM25) finds exact things like product codes, clause numbers and error messages. Meaning-based search (embeddings, which turn text into numbers so similar meanings sit close together) finds rewordings. Neither does both jobs. Also rewrite the question before searching, so follow-ups like “and the other one?” still work.</p>
             </div>
           </section>
 
@@ -139,8 +154,9 @@
             </div>
             <div>
               <p class="kicker">Chunking</p>
-              <h3>Split on the document, not on a round token count</h3>
-              <p>Split on structure first: headings, tables, lists, code blocks, slides. A fixed token window with overlap is a fallback, not a design. If a procedure has six steps, a chunk that holds steps four through six and none of the condition is a wrong answer waiting to happen. Keep a stable id for the source, the section, and the version, so you can cite a span and delete it when the policy changes. Anthropic’s contextual retrieval pattern is the extra step of attaching a short explanation to each chunk before you embed it, so a paragraph that only says “this increases next year” still says what “this” is once it is out of the page.</p>
+              <h3>Split documents by their structure</h3>
+              <p>Chunking means cutting documents into pieces the search can find. Cut at headings, tables, lists, code blocks and slides first. Cutting every fixed number of words is only a fallback. Picture a six-step procedure where one piece holds steps four to six but not the condition at the start.</p>
+              <p>That is a wrong answer waiting to happen. Give each piece a stable id for its source, section and version, so you can cite it and delete it when the policy changes. Anthropic’s “contextual retrieval” adds a short note to each piece before it is indexed. That way a line like “this increases next year” still says what “this” is.</p>
             </div>
           </section>
 
@@ -150,8 +166,9 @@
             </div>
             <div>
               <p class="kicker">Reranking</p>
-              <h3>Retrieve wide, then read the short list</h3>
-              <p>First-stage retrieval should be wide and cheap. A reranker then reads the question beside a few dozen candidates and orders them by relevance to that question. This is where precision is won for high-stakes answers, and it is an extra call, so it belongs on the path where being right matters more than shaving a little latency. Cohere documents a rerank model; the pattern is the same if you host a cross-encoder yourself. Do not use the same top-k for “what is the holiday calendar?” and “does clause 14.2 survive the amendment?”.</p>
+              <h3>Fetch many, then keep the best few</h3>
+              <p>First, pull in plenty of possible matches cheaply. Then a reranker (a second model that reads the question next to each candidate and sorts them by relevance) picks the best few. This is where accuracy is won on high-stakes answers. It is an extra call, so use it where being right matters more than a little speed.</p>
+              <p>Cohere documents a rerank model, and you can host your own. Don’t use the same number of results for every question. “What is the holiday calendar?” needs fewer than “Does clause 14.2 survive the amendment?”.</p>
             </div>
           </section>
 
@@ -161,8 +178,9 @@
             </div>
             <div>
               <p class="kicker">Assembly</p>
-              <h3>Write a budget, then an order</h3>
-              <p>The context is not one blob. Instructions, tool definitions, retrieved passages, memory, and the user message compete for one window. Write the budget down: tokens for the system prompt, tokens for tools, tokens for evidence, tokens for history. Put the evidence next to the question. Do not bury the instruction or the question in the middle of a long paste. The paper <em>Lost in the Middle</em> is the reference for why position is a design choice: models do not use a long input evenly. A fact you care about should be placed, not hoped for.</p>
+              <h3>Set a budget, then choose the order</h3>
+              <p>Instructions, tool lists, retrieved text, memory and the user’s message all compete for one limited space. That space is the context window (how much text the model can read at once). Write down how much space each gets. Put the evidence next to the question.</p>
+              <p>Don’t bury the question in the middle of a long paste. The paper <em>Lost in the Middle</em> shows that models don’t use long input evenly, so position is a design choice. Place the facts you care about. Don’t hope for them.</p>
             </div>
           </section>
 
@@ -173,7 +191,8 @@
             <div>
               <p class="kicker">Memory</p>
               <h3>Three stores, three rules</h3>
-              <p>Conversation history is short-term memory. A store of confirmed preferences or past decisions is long-term memory. The corpus of policies and documents is knowledge. Mixing them is how a guess from last Tuesday becomes a fact in next Tuesday’s prompt. Write memory back only after a person or a validator has confirmed it. Retrieve memory with its own step and its own permission check. A chat transcript is not a knowledge base, and a knowledge base is not a place to store “the user seemed to prefer the blue plan”.</p>
+              <p>Chat history is short-term memory. Confirmed preferences and past decisions are long-term memory. Your policies and documents are knowledge. Keep them apart.</p>
+              <p>Otherwise a guess from last Tuesday becomes a “fact” next Tuesday. Save to memory only after a person or a check confirms it. Look memory up in its own step, with its own permission check. A chat log is not a knowledge base.</p>
             </div>
           </section>
 
@@ -183,8 +202,9 @@
             </div>
             <div>
               <p class="kicker">Long context</p>
-              <h3>A larger window is a trade</h3>
-              <p>A long context window lets you skip retrieval for a small, stable packet you have already decided is in scope: one contract, a slice of a repo, a thread. It costs more, it is slower, and the model still does not attend to every token equally. It does not solve freshness, and it does not solve permissions. You should not paste another tenant’s documents into the window because they fit. Retrieval stays the default when the corpus grows, changes, or is access-controlled. Use the long window for the packet that survived that decision. Claude’s context-window guide, and the prompt-engineering notes from both Claude and OpenAI, are the vendor pages to read before you spend the tokens on a long paste.</p>
+              <h3>A bigger window is a trade-off</h3>
+              <p>A long context window lets you skip search for a small, fixed set you have already chosen. Examples are one contract, part of a code repo or one email thread. It costs more and is slower. The model still doesn’t pay equal attention to every word.</p>
+              <p>It doesn’t fix stale data or permissions either. Never paste another customer’s documents in because they fit. Keep search as the default when documents grow, change or are access-controlled. Claude’s context-window guide and the prompt-engineering notes from Claude and OpenAI are worth reading before you paste in a lot of text.</p>
             </div>
           </section>
 
@@ -194,66 +214,52 @@
             </div>
             <div>
               <p class="kicker">Citations</p>
-              <h3>The answer has to point at a span</h3>
-              <p>If the user cannot see which source supported a claim, your experts cannot trust it and your evals cannot check it. Require the answer to carry source ids that exist in the retrieved set. Anthropic’s citations API and an ordinary instruction to quote a chunk id are two versions of the same contract. An answer with no supporting span, on a question that required evidence, is an abstention or a flagged draft. It is not a silent success. This is also how the measure pillar gets a faithfulness check: you can only score groundedness if the sources were actually in the prompt.</p>
+              <h3>Make the answer point to its source</h3>
+              <p>If users can’t see which source backed a claim, experts won’t trust it and tests can’t check it. Require each answer to carry source ids that were actually retrieved. Anthropic’s citations API and a plain instruction to quote a chunk id are two ways to do this.</p>
+              <p>If the question needed evidence and there is none, the app should say it can’t answer, or flag a draft. It should not pass quietly. This also lets the measure pillar check that answers stick to their sources (called groundedness or faithfulness).</p>
             </div>
           </section>
         </div>
 
         <section id="pitfalls" class="panel trend" data-section>
-          <p class="kicker">Watch-outs</p>
-          <h2>Common pitfalls</h2>
+          <p class="kicker">Avoid these</p>
+          <h2>Common mistakes</h2>
           <ul class="pitfall-list">
-            <li><strong>The window as a junk drawer.</strong> A larger context window is not a corpus strategy. Stuffing “everything we have” raises cost, hides the question, and still misses the document that was updated this morning.</li>
-            <li><strong>Embeddings alone.</strong> SKUs, error codes, clause numbers, and names fail fuzzy search. If the business talks in identifiers, you need a lexical path.</li>
-            <li><strong>Chunks that break the unit of meaning.</strong> Tables split down the middle, definitions separated from the term, steps separated from the condition. Inspect real chunks against real questions before you tune the embedding model.</li>
-            <li><strong>Authorization after the model has already read the text.</strong> Filtering the answer is too late. The permission check belongs in the query, so another tenant’s paragraph never enters the prompt.</li>
-            <li><strong>An index nobody owns.</strong> No recrawl, no delete path, no version. Yesterday’s answer cannot be explained, and a removed policy is still retrievable.</li>
-            <li><strong>Memory that writes guesses back.</strong> The model’s summary of the user becomes the next prompt’s fact. Confirm before you store.</li>
-            <li><strong>Uncited fluency.</strong> The prose sounds grounded because it is smooth. Without a span, you do not know whether it is.</li>
+            <li><strong>Treating the window as a junk drawer.</strong> A bigger window is not a plan for your documents. Stuffing in “everything” costs more, hides the question, and still misses the file updated this morning.</li>
+            <li><strong>Meaning-based search only.</strong> Product codes, error codes, clause numbers and names fail fuzzy search. If your business talks in identifiers, add keyword search.</li>
+            <li><strong>Pieces that break the meaning.</strong> Tables cut in half, definitions parted from the term, steps parted from the condition. Check real pieces against real questions before you tune anything else.</li>
+            <li><strong>Checking permissions too late.</strong> Filtering the answer is too late. Check in the search itself, so another customer’s text never reaches the prompt.</li>
+            <li><strong>An index nobody owns.</strong> No refresh, no delete, no versions. You can’t explain yesterday’s answer, and a removed policy can still be found.</li>
+            <li><strong>Memory that saves guesses.</strong> The AI’s summary of the user becomes the next prompt’s “fact”. Confirm before you store.</li>
+            <li><strong>Smooth answers with no source.</strong> Smooth writing sounds well-grounded. Without a source, you can’t tell.</li>
           </ul>
         </section>
 
-        <section id="checklist" class="panel" data-section>
-          <p class="kicker">Design review</p>
-          <h2>Practical checklist</h2>
-          <ul class="check-list">
-            <li>Inventory the sources: system of record, owner, freshness, and who may read each one.</li>
-            <li>For this task, decide what is retrieved, what is pinned in the prompt, and what is memory.</li>
-            <li>Chunk by document structure. Read a sample of chunks next to real questions.</li>
-            <li>Use hybrid retrieval wherever identifiers and exact phrases carry the meaning.</li>
-            <li>Rerank when the cost of a wrong passage is higher than the cost of the extra call.</li>
-            <li>Apply authorization in the retrieval query, before text reaches the model.</li>
-            <li>Require citations that resolve to ids in the retrieved set.</li>
-            <li>Write a token budget for instructions, tools, evidence, and history.</li>
-            <li>Version the index with the corpus so you can explain yesterday’s answer.</li>
-            <li>Define the abstain path for empty retrieval and for sources that contradict each other.</li>
-          </ul>
-        </section>
 
         <section id="tools" class="block" data-section>
           <div class="block-title">
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 01-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 015.6-5.6l-2.2 2.2-1.6-1.6 2.2-2.2z"/></svg>
             </div>
-            <h2>Key tools and frameworks</h2>
+            <h2>Tools you can use</h2>
           </div>
           <div class="tool-list">
             <div>
               <h3>LlamaIndex</h3>
-              <p>The framework to reach for when the problem really is a corpus: loaders, node parsers that respect structure, indexes, and query engines. Its RAG guide is the cleanest single introduction to the pattern.</p>
+              <p>Use it when your main problem is a pile of documents. It loads files, splits them by structure, builds searchable indexes and answers questions over them. Its RAG guide is the clearest single introduction to the idea.</p>
             </div>
             <div>
               <h3>LangChain and LangGraph</h3>
-              <p>LangChain is the integration layer: loaders, splitters, retrievers, and the glue into the rest of the app. LangGraph is what you want when assembly is a process you must explain: rewrite the query, retrieve, rerank, then answer, with state you can trace. LangChain’s current RAG write-up lives under Deep Agents; read it as their retrieval guide, and use LangGraph when the control flow should be explicit.</p>
+              <p>LangChain connects the parts of an app: loaders, splitters, retrievers and more. LangGraph is for when you need to explain the steps: rewrite the question, search, re-sort, then answer, with a record you can trace. LangChain’s current RAG write-up lives under Deep Agents. Read it as their search guide, and use LangGraph when you want the flow spelled out.</p>
             </div>
             <div>
               <h3>pgvector</h3>
-              <p>A common way to keep vectors beside the relational rows you already govern. Useful when the permission model already lives in Postgres and you do not want a second store with a second access story.</p>
+              <p>A common way to store vectors (the numbers that represent meaning) next to the database rows you already manage.</p>
+              <p>Handy when your permissions already live in Postgres and you don’t want a second store with a second access setup.</p>
             </div>
             <div>
               <h3>A reranker</h3>
-              <p>Cohere’s rerank docs are a clear description of the second-stage call. The component matters more than the vendor: something that scores query-and-passage together after a wide first pass.</p>
+              <p>Cohere’s rerank docs describe the second-pass step clearly. The part matters more than the vendor: something that scores the question and each passage together after a wide first search.</p>
             </div>
           </div>
           <div class="links">
@@ -286,8 +292,8 @@
           <div class="section-head">
             <h2>Latest from the feed</h2>
           </div>
-          <p>Digests filed with <code>"pillar": "context"</code> appear here, newest first. The list is empty until an entry in <code>digests.json</code> carries that field.</p>
-          <noscript><p class="empty">JavaScript is off, so this list cannot read the digest manifest. The primer above still stands on its own.</p></noscript>
+          <p>Digests tagged for this pillar appear here, newest first. The list stays empty until a digest is tagged for it.</p>
+          <noscript><p class="empty">JavaScript is off, so this list can’t load. The guide above still works on its own.</p></noscript>
           <div data-pillar-list><p class="empty">Loading the feed…</p></div>
         </section>
       </article>

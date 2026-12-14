@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cut down the cost · AI Engineering · AI Nowdays</title>
-<meta name="description" content="Token and cost optimisation for production AI apps: model routing, prompt caching, distillation, batching, quantisation, and the latency trade.">
+<meta name="description" content="A plain-language guide to cutting the cost and wait of an AI app: model choice, prompt caching, smaller models, batching, and the speed trade-off.">
 <link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/cost.html">
 <meta property="og:title" content="Cut down the cost">
-<meta property="og:description" content="Token and cost optimisation for production AI apps: model routing, prompt caching, distillation, batching, quantisation, and the latency trade.">
+<meta property="og:description" content="A plain-language guide to cutting the cost and wait of an AI app: model choice, prompt caching, smaller models, batching, and the speed trade-off.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/cost.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cut down the cost">
-<meta name="twitter:description" content="Token and cost optimisation for production AI apps: model routing, prompt caching, distillation, batching, quantisation, and the latency trade.">
+<meta name="twitter:description" content="A plain-language guide to cutting the cost and wait of an AI app: model choice, prompt caching, smaller models, batching, and the speed trade-off.">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -63,10 +63,10 @@
         <a href="#overview">Overview</a>
         <a href="#flow">In the app</a>
         <a href="#why">Why it matters</a>
-        <a href="#techniques">Core techniques</a>
-        <a href="#pitfalls">Pitfalls</a>
-        <a href="#checklist">Checklist</a>
-        <a href="#tools">Tools</a>
+        <a href="#checklist">What to do</a>
+        <a href="#techniques">Main ideas</a>
+        <a href="#pitfalls">Common mistakes</a>
+        <a href="#tools">Tools you can use</a>
         <a href="#reading">Further reading</a>
         <a href="#feed">From the feed</a>
       </nav>
@@ -80,24 +80,25 @@
         <div class="tag-row">
           <span class="tag">Routing</span>
           <span class="tag">Caching</span>
-          <span class="tag">Distillation</span>
+          <span class="tag">Small models</span>
           <span class="tag">Batching</span>
           <span class="tag">Quantisation</span>
         </div>
 
         <section id="overview" class="lede-card" data-section>
-          <p>Cost work starts after you know which call is expensive, and it stops when the cheaper path still passes the eval. The levers are familiar: send the turn to a smaller model, cache the part of the prompt that does not change, batch the work that can wait, and, if you host the weights, serve them in a lower precision. Latency sits on the same dial. A saving that makes the interactive path unusable is not a saving the client will keep.</p>
+          <p><strong>In short:</strong> cost work means making each AI answer cheaper and faster without making it worse.</p>
+          <p>Start by finding which call is expensive. Stop when the cheaper way still passes your tests. Speed sits on the same dial. A saving that makes the app too slow to use won’t last.</p>
         </section>
 
         <section id="flow" class="panel" data-section>
-          <p class="kicker">In an LLM app</p>
+          <p class="kicker">In an AI app</p>
           <h2>Where cost sits</h2>
           <pre class="mermaid">flowchart LR
-  Call[Name the call that dominates] --> Route[A sufficient model]
-  Route --> Cache[Stable prefix, variable suffix]
-  Cache --> Batch[Interactive path or batch]
-  Batch --> Budget[Budget per surface]</pre>
-          <p class="viz-note">Name the expensive call, route it, cache the stable prefix, and write a budget per surface.</p>
+  Call[Find the call that costs the most] --> Route[Use a model that is good enough]
+  Route --> Cache[Reuse the repeated part of the prompt]
+  Cache --> Batch[Live answer or batch]
+  Batch --> Budget[Set a budget per feature]</pre>
+          <p class="viz-note">Find the costly call, pick a good-enough model, reuse the repeated part, and set a budget for each feature.</p>
         </section>
 
         <section id="why" class="block" data-section>
@@ -105,19 +106,33 @@
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 8h7.5a3 3 0 010 6H9"/></svg>
             </div>
-            <h2>Why it matters in production</h2>
+            <h2>Why it matters</h2>
           </div>
-          <p>Pilots are priced like a handful of enthusiastic users. Production is priced like every ticket, every retry, and every tool round-trip. The bill concentrates in a few shapes: a long system prompt resent on every turn, a reasoning model used to classify a yes-or-no, a retrieval blob that grew because nobody set a budget, an agent loop with no step cap. Context engineering decides what is worth sending. This pillar decides how you pay for it, and how long the user waits.</p>
-          <p>Consultants get called when finance sees the invoice, or when the team has already “optimised” by swapping in a smaller model and quality fell on the one slice the client cares about. Both conversations go better if you can point at tokens in, tokens out, cache behaviour, and the eval that guards the change.</p>
+          <p>A pilot is priced like a few keen users. Production is priced like every ticket, every retry and every tool call. (Models charge by the token, a small piece of text.)</p>
+          <p>The bill piles up in a few places. One is a long instruction block resent on every turn. Another is a heavy reasoning model used for a yes-or-no question. Others are retrieved text that grew because nobody set a limit, and an agent loop with no step cap.</p>
+          <p>Context (pillar 1) decides what is worth sending. This pillar decides what you pay for it and how long the user waits.</p>
+          <p>Consultants get called when finance sees the invoice. They are also called when a team switched to a smaller model and quality fell on the one slice the client cares about. Both talks go better with numbers: tokens in, tokens out, cache hits, and the test that guards the change.</p>
           <div class="callout">
-            <strong>Why it matters</strong>
-            <p>Ask which request sits on the user path, what it costs today, and what latency the surface can tolerate. Then ask which workload can wait an hour. Those two lists are the design. A single “make it cheaper” goal, with no slice and no budget, produces a cheaper demo and an angrier production.</p>
+            <strong>Everyday example</strong>
+            <p>Imagine a support bot that resends a very long instruction block with every message, and uses the biggest model just to sort tickets into “billing” or “technical”. Put the fixed instructions first so they can be reused, and let a small model do the sorting. The bill drops, and a test confirms the answers are still good.</p>
           </div>
+        </section>
+
+        <section id="checklist" class="panel" data-section>
+          <p class="kicker">Start here</p>
+          <h2>What to do</h2>
+          <ul class="check-list">
+            <li>Log the model, tokens in and out, speed and feature for every call. Find the one call that costs the most.</li>
+            <li>Split work into “a user is waiting” and “can wait an hour or a night”. Send the second kind through batch.</li>
+            <li>Use the smallest model that passes your tests. Pass the request to a stronger model only when it fails.</li>
+            <li>Put the fixed part of the prompt first and the changing part last, so caching works.</li>
+            <li>Set limits for every feature: maximum steps, output length, spend and wait time.</li>
+          </ul>
         </section>
 
         <div id="techniques" data-section>
           <div class="section-head">
-            <h2>Core techniques</h2>
+            <h2>The main ideas</h2>
           </div>
 
           <section class="story">
@@ -126,8 +141,8 @@
             </div>
             <div>
               <p class="kicker">Measure first</p>
-              <h3>Name the call that dominates</h3>
-              <p>Log model name, input tokens, output tokens, cache hit or miss, latency, feature, and tenant. Optimise the call that dominates the bill or the wait, not the one that is easiest to rewrite. A routing layer in front of a prompt you have never measured just hides the spend. This is the same trace the measure pillar wants; cost is one of the fields on it, not a separate dashboard you build later.</p>
+              <h3>Find the call that costs the most</h3>
+              <p>Log the model name, input tokens, output tokens, whether the cache was used, speed, feature and customer. Fix the call that dominates the bill or the wait, not the one that is easiest to rewrite. A routing layer on a prompt you have never measured just hides the spend. This is the same record the measure pillar needs. Cost is one field on it, not a separate dashboard for later.</p>
             </div>
           </section>
 
@@ -137,8 +152,9 @@
             </div>
             <div>
               <p class="kicker">Routing</p>
-              <h3>A sufficient model, not a famous one</h3>
-              <p>Classify the turn and send it to a model that can do that turn. Extraction, routing, and short classification often belong on a small model or even a rule. Open-ended drafting and hard judgment stay on a stronger model. Keep a fallback: if the cheap model fails schema validation or abstains, escalate. Write the routing rules down so support can explain why two users saw different behaviour. OpenAI’s model selection guide and Claude’s model overview are the vendor pages for choosing among their own models; the pattern is the same if you mix providers.</p>
+              <h3>A model that is good enough, not a famous one</h3>
+              <p>Sort each request and send it to a model that can handle it. Pulling out data, picking a category and short classification often suit a small model or even a plain rule. Open-ended writing and hard judgment stay on a stronger model. Keep a fallback: if the cheap model fails the format check or declines, pass the request up.</p>
+              <p>Write the rules down so support can explain why two users saw different behaviour. OpenAI’s model selection guide and Claude’s model overview help you choose among their models. The idea is the same if you mix providers.</p>
             </div>
           </section>
 
@@ -148,8 +164,9 @@
             </div>
             <div>
               <p class="kicker">Prompt caching</p>
-              <h3>Stable prefix, variable suffix</h3>
-              <p>Prompt caching, as OpenAI and Anthropic document it, reuses a repeated prefix of the prompt so a later request with the same beginning does less work. Design the prompt so the stable part comes first: system instructions, tool definitions, a large document that does not change within the session. Put the user message, the timestamp, and anything personal at the end. A clock or a request id inside the system prompt will quietly destroy the hit. Prompt caching is not a response cache. It does not reuse the answer. It reuses the work of reading the prefix.</p>
+              <h3>Fixed part first, changing part last</h3>
+              <p>Prompt caching (as OpenAI and Anthropic document it) reuses the repeated start of a prompt. A new request with the same beginning then does less work. Put the part that never changes first: instructions, tool descriptions, a big document that stays the same during the session. Put the user’s message, the time and anything personal at the end.</p>
+              <p>A clock or request id inside the instructions quietly kills the savings. Prompt caching does not store answers. It saves the work of re-reading the start.</p>
             </div>
           </section>
 
@@ -159,8 +176,9 @@
             </div>
             <div>
               <p class="kicker">Answer caches</p>
-              <h3>Cache the response only inside a scope</h3>
-              <p>An exact cache is reasonable for identical requests: same model, same prompt, same tools, and a question that is not personal. A semantic cache, which serves a previous answer for a nearby embedding, is where teams get hurt. Two questions can sit next to each other in vector space and differ by a name, a number, or a permission. If you cache across users, the cache key has to include the authorization scope, or you will leak one customer’s answer to another. Expire anything that depends on a corpus you reindex.</p>
+              <h3>Reuse answers only inside a safe scope</h3>
+              <p>An exact cache is fine for identical requests. That means the same model, prompt and tools, and a question that isn’t personal. A semantic cache (it returns an old answer for a similar-looking question) is where teams get hurt.</p>
+              <p>Two questions can look alike and differ by a name, a number or a permission. If you cache across users, include the user’s access rights in the cache key, or you may show one customer another’s answer. Expire cached answers when you re-index your documents.</p>
             </div>
           </section>
 
@@ -170,8 +188,9 @@
             </div>
             <div>
               <p class="kicker">Smaller models</p>
-              <h3>Distil a narrow task, then re-check it</h3>
-              <p>Once a strong model has defined the behaviour on a narrow task, a smaller model fine-tuned on those examples can take that task over. OpenAI documents this under supervised fine-tuning, including distillation from a larger model. The narrow task needs its own eval. Distillation does not transfer open-ended judgment, and a small model that was “pretty close” on the demo set will miss the slice you forgot to label. Use the strong model as the teacher and as the escalation path, not as something you turn off on day one.</p>
+              <h3>Teach a small model one narrow job, then re-test</h3>
+              <p>Distillation means a strong model shows the right behaviour on a narrow task. A smaller model is then fine-tuned (trained further) on those examples to take the task over. OpenAI documents this under supervised fine-tuning. The narrow task needs its own test.</p>
+              <p>Distillation doesn’t pass on open-ended judgment, and a small model that looked “pretty close” will miss the slice you forgot to label. Keep the strong model as the teacher and as the fallback. Don’t switch it off on day one.</p>
             </div>
           </section>
 
@@ -181,8 +200,8 @@
             </div>
             <div>
               <p class="kicker">Batch and defer</p>
-              <h3>Interactive prices are for interactive work</h3>
-              <p>Evals, backfills, nightly enrichment, and bulk re-scoring do not belong on the synchronous user path. OpenAI’s Batch API and Flex processing, and Claude’s batch processing, are the documented ways to submit work that can wait. Use them for the measure pillar’s offline runs as well as for data jobs. Do not point a user-facing button at a batch queue and call it latency optimisation.</p>
+              <h3>Live prices are for live work</h3>
+              <p>Tests, backfills, nightly enrichment and bulk re-scoring don’t belong on the path where a user is waiting. OpenAI’s Batch API and Flex processing, and Claude’s batch processing, are the documented ways to send work that can wait. Use them for the measure pillar’s offline test runs too. Don’t point a user-facing button at a batch queue and call it a speed-up.</p>
             </div>
           </section>
 
@@ -192,8 +211,9 @@
             </div>
             <div>
               <p class="kicker">Quantisation</p>
-              <h3>When you host the weights</h3>
-              <p>If you serve your own model, reduced precision is how you fit it and how you raise throughput. vLLM and Hugging Face document the methods, including int8 and int4-style quantisation. Treat the quantised model as a different model. Run the same golden set you trust for the full-precision one, and read the slices, not the average. A model that was already borderline on groundedness will fail those slices first. Quantisation is not a lever on a hosted API where you do not hold the weights; there you route, cache, and shorten.</p>
+              <h3>When you run the model yourself</h3>
+              <p>If you host your own model, quantisation lets it fit on less hardware and handle more requests. It means storing the model’s numbers at lower precision, so the model is smaller and faster. vLLM and Hugging Face document the methods, including int8 and int4-style quantisation. Treat the smaller build as a different model. Re-run the same test set you trust and read the slices, not just the average.</p>
+              <p>A model that was already shaky on sticking to sources will fail those slices first. This doesn’t apply to a hosted API where you don’t hold the model. There you route, cache and shorten.</p>
             </div>
           </section>
 
@@ -203,66 +223,52 @@
             </div>
             <div>
               <p class="kicker">Latency</p>
-              <h3>Write a budget per surface</h3>
-              <p>Streaming, a lower max output, fewer tool rounds, a smaller model, and a cache hit all move wait and spend, often in opposite directions. Chat has a latency budget. An overnight reconciliation does not. OpenAI’s latency guide is the practical list for API calls: what you can shorten without changing the product. Cost work that makes the interactive path slower than the budget is a failed optimisation, even if the invoice dropped. Speculative decoding and other serving tricks, when you self-host, belong in the same review: they are latency tools, and they still need the eval.</p>
+              <h3>Set a speed budget for each feature</h3>
+              <p>Latency means the wait for an answer. Streaming, a shorter maximum output, fewer tool rounds, a smaller model and a cache hit all change wait time and spend. Often they pull in opposite directions. Chat needs fast answers. An overnight reconciliation does not.</p>
+              <p>OpenAI’s latency guide lists what you can shorten without changing the product. If cost work makes the live path slower than its budget, it failed, even if the invoice dropped. If you self-host, serving tricks such as speculative decoding (a small model guesses ahead and the big one checks) are speed tools. They still need the test.</p>
             </div>
           </section>
         </div>
 
         <section id="pitfalls" class="panel trend" data-section>
-          <p class="kicker">Watch-outs</p>
-          <h2>Common pitfalls</h2>
+          <p class="kicker">Avoid these</p>
+          <h2>Common mistakes</h2>
           <ul class="pitfall-list">
-            <li><strong>Optimising before the trace exists.</strong> You will tune the prompt you can see and miss the retry loop that runs five times.</li>
-            <li><strong>A timestamp in the cached prefix.</strong> The prefix is no longer stable, the hit rate collapses, and the dashboard still says caching is “on”.</li>
-            <li><strong>A semantic cache with no tenant in the key.</strong> Nearby questions are not the same question, and they are not the same user’s data.</li>
-            <li><strong>Distilling without a slice eval.</strong> The small model matches the teacher on the happy path and fails on the refusal, the number, or the rare product.</li>
-            <li><strong>Quantising a model that was already close to the line.</strong> The average score moves a little. The slice the client will demo moves a lot.</li>
-            <li><strong>Batch endpoints on the user path.</strong> The API will accept the call. The product will feel broken.</li>
-            <li><strong>Routing you cannot explain.</strong> If support cannot say why this ticket used the cheap model, the router is an incident waiting for a screenshot.</li>
+            <li><strong>Optimising before you can see the calls.</strong> You will tune the prompt you can see and miss the retry loop that runs five times.</li>
+            <li><strong>A timestamp in the cached start.</strong> The start is no longer stable, the hit rate collapses, and the dashboard still says caching is “on”.</li>
+            <li><strong>A semantic cache with no customer in the key.</strong> Similar questions are not the same question, and they are not the same user’s data.</li>
+            <li><strong>Training a small model with no per-slice test.</strong> It matches the teacher on easy cases and fails on the refusal, the number or the rare product.</li>
+            <li><strong>Shrinking a model that was already borderline.</strong> The average score moves a little. The slice the client will demo moves a lot.</li>
+            <li><strong>Batch on the user path.</strong> The API will accept the call. The product will feel broken.</li>
+            <li><strong>Routing you can’t explain.</strong> If support can’t say why this ticket used the cheap model, the router is an incident waiting for a screenshot.</li>
           </ul>
         </section>
 
-        <section id="checklist" class="panel" data-section>
-          <p class="kicker">Design review</p>
-          <h2>Practical checklist</h2>
-          <ul class="check-list">
-            <li>Log tokens, model, latency, feature, and tenant for every model call.</li>
-            <li>Separate the user path from work that can wait an hour or a night.</li>
-            <li>Write a latency budget per surface before you chase a cheaper model.</li>
-            <li>Put stable instructions and tools first if you rely on prompt caching. Keep clocks and user text at the end.</li>
-            <li>Key any answer cache by authorization scope, and expire it when the corpus changes.</li>
-            <li>Route by task. Escalate when the cheap model fails the schema or abstains.</li>
-            <li>Distil only a named task, and gate the swap on that task’s eval.</li>
-            <li>Send evals, backfills, and re-scores through a batch or deferred tier.</li>
-            <li>If you self-host, re-run the golden set on the quantised build and read the slices.</li>
-            <li>Cap steps, output tokens, and spend on any loop. An uncapped agent is an uncapped invoice.</li>
-          </ul>
-        </section>
 
         <section id="tools" class="block" data-section>
           <div class="block-title">
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16v10H4z"/><path d="M8 8V6h8v2"/></svg>
             </div>
-            <h2>Key tools and frameworks</h2>
+            <h2>Tools you can use</h2>
           </div>
           <div class="tool-list">
             <div>
               <h3>Provider controls</h3>
-              <p>Prompt caching, batch, flex, and model choice are features of the API, not of your framework. Read the OpenAI and Claude guides before you wrap them. A framework that hides the prefix will also hide the cache hit.</p>
+              <p>Prompt caching, batch, flex and model choice are features of the model provider’s API, not of your framework. Read the OpenAI and Claude guides before you wrap them. A framework that hides the start of the prompt will also hide the cache hit.</p>
             </div>
             <div>
               <h3>vLLM</h3>
-              <p>The usual open serving stack when you host weights. Its quantisation docs are the checklist for reduced-precision serving, and the server is where cache-aware batching of concurrent requests actually happens.</p>
+              <p>The usual open-source tool for serving a model you host. Its quantisation docs are your checklist for lower-precision serving. It is also where batching of many requests at once actually happens.</p>
             </div>
             <div>
               <h3>Hugging Face</h3>
-              <p>Transformers documents quantisation of the model object itself. Text Generation Inference documents quantisation from the serving side. Use whichever matches where you run the weights, and keep the eval harness pointed at the build you deploy.</p>
+              <p>Transformers documents quantisation of the model itself. Text Generation Inference documents it from the serving side. Use whichever matches where you run the model, and point your tests at the build you actually deploy.</p>
             </div>
             <div>
               <h3>LangSmith, or any trace store</h3>
-              <p>You cannot route or cache with intent until a trace shows the expensive call. LangSmith is the LangChain-native place those fields live. The requirement is the fields, not the vendor. See the measure primer for how the trace earns its keep.</p>
+              <p>You can’t route or cache with intent until a trace shows the expensive call.</p>
+              <p>LangSmith is the LangChain-native place to keep those fields. What matters is having the fields, not the vendor. See the measure page for how traces earn their keep.</p>
             </div>
           </div>
           <div class="links">
@@ -277,7 +283,7 @@
         <section id="reading" class="panel deep" data-section>
           <p class="kicker">Sources</p>
           <h2>Further reading</h2>
-          <p>Vendor guides for the mechanisms. Prices change; the docs are the place to read the current terms.</p>
+          <p>Vendor guides for how each feature works. Prices change, so read the docs for current terms.</p>
           <div class="links">
             <a class="link-btn" href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener noreferrer"><span>OpenAI — Prompt caching</span><span class="url">developers.openai.com</span></a>
             <a class="link-btn" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer"><span>Claude docs — Prompt caching</span><span class="url">platform.claude.com</span></a>
@@ -295,8 +301,8 @@
           <div class="section-head">
             <h2>Latest from the feed</h2>
           </div>
-          <p>Digests filed with <code>"pillar": "cost"</code> appear here, newest first. The list is empty until an entry in <code>digests.json</code> carries that field.</p>
-          <noscript><p class="empty">JavaScript is off, so this list cannot read the digest manifest. The primer above still stands on its own.</p></noscript>
+          <p>Digests tagged for this pillar appear here, newest first. The list stays empty until a digest is tagged for it.</p>
+          <noscript><p class="empty">JavaScript is off, so this list can’t load. The guide above still works on its own.</p></noscript>
           <div data-pillar-list><p class="empty">Loading the feed…</p></div>
         </section>
       </article>

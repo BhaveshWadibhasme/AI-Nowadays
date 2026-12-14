@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tools + agents · AI Engineering · AI Nowdays</title>
-<meta name="description" content="Tools and agents for production AI apps: function calling, MCP, agent loops, multi-agent orchestration, and when a workflow is the better design.">
+<meta name="description" content="A plain-language guide to AI tools and agents: tool calls, MCP, agent loops, when to split into several agents, and when a fixed workflow is the better design.">
 <link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/tools-agents.html">
 <meta property="og:title" content="Tools + agents">
-<meta property="og:description" content="Tools and agents for production AI apps: function calling, MCP, agent loops, multi-agent orchestration, and when a workflow is the better design.">
+<meta property="og:description" content="A plain-language guide to AI tools and agents: tool calls, MCP, agent loops, when to split into several agents, and when a fixed workflow is the better design.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/ai-engineering/tools-agents.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tools + agents">
-<meta name="twitter:description" content="Tools and agents for production AI apps: function calling, MCP, agent loops, multi-agent orchestration, and when a workflow is the better design.">
+<meta name="twitter:description" content="A plain-language guide to AI tools and agents: tool calls, MCP, agent loops, when to split into several agents, and when a fixed workflow is the better design.">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -63,10 +63,10 @@
         <a href="#overview">Overview</a>
         <a href="#flow">In the app</a>
         <a href="#why">Why it matters</a>
-        <a href="#techniques">Core techniques</a>
-        <a href="#pitfalls">Pitfalls</a>
-        <a href="#checklist">Checklist</a>
-        <a href="#tools">Tools</a>
+        <a href="#checklist">What to do</a>
+        <a href="#techniques">Main ideas</a>
+        <a href="#pitfalls">Common mistakes</a>
+        <a href="#tools">Tools you can use</a>
         <a href="#reading">Further reading</a>
         <a href="#feed">From the feed</a>
       </nav>
@@ -86,21 +86,22 @@
         </div>
 
         <section id="overview" class="lede-card" data-section>
-          <p>A tool call is a structured request. Your code performs it and returns the result. An agent is a loop that lets the model choose the next tool until it stops, inside a harness you wrote: state, permissions, a budget, a trace, and a stop. Most business processes are not that loop. They are a workflow you can draw. The skill is knowing which one you are building, and refusing the other when a client asks for “an agent” by name.</p>
+          <p><strong>In short:</strong> a tool call is the model asking your code to do something, in a fixed format. An agent is a loop where the model keeps choosing the next tool until it decides to stop.</p>
+          <p>An agent runs inside a harness, the code you write around it: state, permissions, a budget, a trace and a stop rule. Most business processes are not that loop. They are a workflow you can draw. The skill is knowing which one you are building.</p>
         </section>
 
         <section id="flow" class="panel" data-section>
-          <p class="kicker">In an LLM app</p>
+          <p class="kicker">In an AI app</p>
           <h2>Where tools and agents sit</h2>
           <pre class="mermaid">flowchart LR
-  Job[Job] --> Choice{Fixed workflow enough?}
-  Choice -->|Yes| Flow[Fixed workflow]
-  Choice -->|No| Loop[Agent loop]
-  Loop --> Schema[Schema and description]
-  Schema --> Tool[Tool or MCP]
-  Tool --> Propose[Loop proposes]
-  Propose --> Harness[Harness commits]</pre>
-          <p class="viz-note">Use a fixed workflow when you can draw it. When you do loop, the harness commits.</p>
+  Job[Job] --> Choice{Can you draw the steps?}
+  Choice -->|Yes| Flow[Use a fixed workflow]
+  Choice -->|No| Loop[Use an agent loop]
+  Loop --> Schema[Clear tool descriptions]
+  Schema --> Tool[Tool or MCP connector]
+  Tool --> Propose[The agent proposes an action]
+  Propose --> Harness[Your code carries it out]</pre>
+          <p class="viz-note">Use a fixed workflow when you can draw the steps. When you do use a loop, your code makes the final call.</p>
         </section>
 
         <section id="why" class="block" data-section>
@@ -108,19 +109,32 @@
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.2l3 6.2M16 8.2l-3 6.2"/></svg>
             </div>
-            <h2>Why it matters in production</h2>
+            <h2>Why it matters</h2>
           </div>
-          <p>Tools are where a language model touches a system of record. That is the step that sends the email, files the ticket, or reads a balance. The four pillars before this one exist so that step is narrow: the model saw only what it should, the loop cannot spend without a cap, you can tell when a change made it worse, and a side effect waits for a check. Skip those and an agent demo becomes an incident with a transcript.</p>
-          <p>The other failure is architectural. A team reaches for a multi-agent crew to do five steps they could have written down. The crew is slower, harder to eval, and impossible to explain when it skips a step. Forward-deployed work is mostly the opposite move: turn an “agent” request into a graph you can test node by node, and keep a real loop only where the next action depends on something you could not know up front.</p>
+          <p>Tools are where the AI touches a real system: sending the email, filing the ticket, reading a balance. The four earlier pillars exist to keep that step narrow. The model sees only what it should. The loop can’t overspend. You can tell when a change made it worse. Risky actions wait for a check. Skip them and an agent demo turns into an incident with a transcript.</p>
+          <p>The other mistake is over-building. A team reaches for a crew of several agents to do five steps they could have written down. The crew is slower, harder to test and impossible to explain when it skips a step.</p>
+          <p>Forward-deployed work is mostly the opposite move. Turn an “agent” request into a graph you can test step by step. Keep a real loop only where the next action depends on something you can’t know up front.</p>
           <div class="callout">
-            <strong>Why it matters</strong>
-            <p>Ask which steps are known before the user speaks, and which steps depend on a result you will only have after a tool returns. Draw the first set. Put a loop, with a budget, only on the second. If you cannot draw it, you are not ready to pick a framework.</p>
+            <strong>Everyday example</strong>
+            <p>Imagine a client asks for an “agent” to handle expense reports. The steps are known: read the receipt, check the policy, flag exceptions, send for approval. That is a workflow. A loop is only worth it for something like “find out why this invoice doesn’t match”, where each step depends on what the last one found.</p>
           </div>
+        </section>
+
+        <section id="checklist" class="panel" data-section>
+          <p class="kicker">Start here</p>
+          <h2>What to do</h2>
+          <ul class="check-list">
+            <li>Draw the steps you already know before the user speaks. Those are a workflow.</li>
+            <li>Use an agent loop only for decisions that depend on a tool result you can’t predict.</li>
+            <li>Give each tool a clear format, a one-job description and limited permissions.</li>
+            <li>Cap steps, tokens, spend and time on every loop, and trace every call.</li>
+            <li>Require approval before send, pay, delete, file or publish, and make those actions safe to retry.</li>
+          </ul>
         </section>
 
         <div id="techniques" data-section>
           <div class="section-head">
-            <h2>Core techniques</h2>
+            <h2>The main ideas</h2>
           </div>
 
           <section class="story">
@@ -129,8 +143,9 @@
             </div>
             <div>
               <p class="kicker">Tool calling</p>
-              <h3>The contract is the schema and the description</h3>
-              <p>Function calling, as OpenAI and Claude document it, is the model emitting a structured call that your process executes. The schema is the contract: names, types, enums, and which fields are required. The description is how the model chooses among tools. Vague descriptions produce wrong calls. Overlapping tools produce arbitrary calls. Too many tools in one prompt produce a model that picks one it half-remembers. Anthropic’s note on writing tools for agents is the piece to give the engineer who is about to add twelve functions. Validate arguments in your code before anything with a side effect runs. That check is the guardrails pillar, applied at the only moment it counts.</p>
+              <h3>The format and the description are the contract</h3>
+              <p>Function calling (as OpenAI and Claude document it) means the model outputs a structured call. Your program then runs it. The schema (the list of names, types, allowed values and required fields) is the contract. The description is how the model chooses between tools. Vague descriptions cause wrong calls.</p>
+              <p>Overlapping tools cause random calls. Too many tools in one prompt makes the model pick one it half-remembers. Anthropic’s note on writing tools for agents is the one to give an engineer who is about to add twelve functions. Check inputs in your code before anything with a side effect runs. That is the guardrails pillar, applied at the one moment it counts.</p>
             </div>
           </section>
 
@@ -140,8 +155,9 @@
             </div>
             <div>
               <p class="kicker">MCP</p>
-              <h3>One way to expose tools, not a reason to trust them</h3>
-              <p>The Model Context Protocol is an open protocol for exposing tools and resources to a host. It earns its place when the same capability must work across more than one agent client: an IDE, a desktop app, a product you are building. It does not make a tool safe, and it does not review the server for you. A server you did not read is still code, often holding credentials. Pin versions, run it where you can see its egress, and give it the same least privilege you would give any other integration. “It speaks MCP” is a compatibility statement. It is not a security review.</p>
+              <h3>One way to share tools, not a reason to trust them</h3>
+              <p>The Model Context Protocol (MCP) is an open standard. It gives AI apps access to tools and data. It pays off when the same tool must work in more than one app: an IDE, a desktop app, a product you are building. It doesn’t make a tool safe, and it doesn’t review the server for you.</p>
+              <p>A server you haven’t read is still code, often holding credentials. Pin versions, run it where you can see what it connects to, and give it least privilege like any other integration. “It speaks MCP” means it is compatible. It doesn’t mean it has been security-reviewed.</p>
             </div>
           </section>
 
@@ -152,7 +168,8 @@
             <div>
               <p class="kicker">The harness</p>
               <h3>The loop is the small part</h3>
-              <p>The harness is the software around the model: state, the allowed tools, retries, timeouts, token and money budgets, tracing, and the condition that stops the loop. LangGraph is the explicit version. You draw the control flow, and the model fills specific nodes. That is usually what you want on a client site, because you can point at a node and say what it is allowed to do. A free loop, where the model picks any tool until it feels done, is justified when the path depends on intermediate results you cannot script. Give it a maximum number of steps, a maximum spend, and a trace of every call. An unbounded loop is an unbounded incident.</p>
+              <p>The harness is the software around the model. It holds state, allowed tools, retries, timeouts, token and money limits, tracing, and the rule that stops the loop. LangGraph is the explicit option. You draw the flow, and the model fills specific steps.</p>
+              <p>That is usually right on a client site, because you can point at a step and say what it may do. A free loop, where the model picks any tool until it feels done, is justified when the path depends on results you can’t script. Give it a maximum number of steps, a maximum spend and a trace of every call. An unlimited loop is an unlimited incident.</p>
             </div>
           </section>
 
@@ -162,8 +179,9 @@
             </div>
             <div>
               <p class="kicker">Multi-agent</p>
-              <h3>Split roles to enforce a boundary</h3>
-              <p>Separate agents when you need a fresh context or a real split of tools and permissions. A reviewer who should not see the drafter’s scratchpad is a reason. A researcher whose only tool is search, and a publisher whose tool can send, is a reason. A crew of agents that share the same tools and the same goal is usually a slower way to write one prompt. CrewAI is organised around role-based crews. LangGraph can host the same split as nodes with different tool sets. Use the split to enforce a boundary you can name. An org chart made of prompts is not a boundary.</p>
+              <h3>Split roles only to enforce a boundary</h3>
+              <p>Use separate agents when you need a fresh context or a real split of tools and permissions. A reviewer who shouldn’t see the drafter’s scratchpad is a reason. A researcher whose only tool is search, and a publisher whose tool can send, is a reason. A crew of agents that share the same tools and goal is usually a slower way to write one prompt.</p>
+              <p>CrewAI is built around role-based crews. LangGraph can host the same split as steps with different tool sets. Use the split to enforce a boundary you can name. An org chart made of prompts is not a boundary.</p>
             </div>
           </section>
 
@@ -174,7 +192,8 @@
             <div>
               <p class="kicker">Workflows</p>
               <h3>When not to use an agent</h3>
-              <p>Classification, extraction, a single retrieval plus an answer, a form, and a business process with known branches are pipelines. Write them as a workflow: a graph you control, with a model inside the nodes that need language. They are cheaper, they are easier to evaluate node by node, and when they fail you can say which step failed. Anthropic’s “Building effective agents” draws this line between workflows and agents, and LangGraph’s workflows-and-agents page is the matching engineering note. Reach for an agent loop only after you can say which decision cannot be written down in advance. If you can write it down, write it down.</p>
+              <p>Sorting, pulling out data, one search plus an answer, a form, and a business process with known branches are pipelines. Build them as workflows: a flow you control, with a model inside the steps that need language. They are cheaper, easier to test step by step, and you can say which step failed.</p>
+              <p>Anthropic’s “Building effective agents” draws the line between workflows and agents, and LangGraph’s workflows-and-agents page is the matching engineering note. Reach for an agent loop only after you can say which decision can’t be written down in advance. If you can write it down, write it down.</p>
             </div>
           </section>
 
@@ -184,18 +203,19 @@
             </div>
             <div>
               <p class="kicker">Side effects</p>
-              <h3>The loop proposes, the harness commits</h3>
-              <p>Reads can sit inside the loop. Writes wait. The harness turns a proposed action into a real one only after the guardrail checks: schema, permission, and, for send, pay, delete, file, or publish, an approval. Make the tool idempotent where a retry would double the effect. Log the call, the arguments, and the result onto the same trace the measure pillar scores. A framework that commits inside the model process, where your approval cannot intercept, is the wrong framework for that action.</p>
+              <h3>The loop proposes, your code commits</h3>
+              <p>Reads can sit inside the loop. Writes wait. Your code turns a proposed action into a real one only after the guardrail checks. These are format, permission and, for send, pay, delete, file or publish, an approval.</p>
+              <p>Make the tool idempotent (safe to repeat) wherever a retry would double the effect. Log the call, its inputs and the result onto the same trace the measure pillar scores. A framework that commits inside the model process, where your approval can’t step in, is the wrong framework for that action.</p>
             </div>
           </section>
         </div>
 
         <section id="pitfalls" class="panel trend" data-section>
-          <p class="kicker">Watch-outs</p>
-          <h2>Common pitfalls</h2>
+          <p class="kicker">Avoid these</p>
+          <h2>Common mistakes</h2>
           <ul class="pitfall-list">
-            <li><strong>Agent as the default architecture.</strong> The client said the word. The work was a five-step process. You now have a loop you cannot eval.</li>
-            <li><strong>Tools with overlapping descriptions.</strong> The model picks one. You cannot say why. Support cannot either.</li>
+            <li><strong>Agent as the default design.</strong> The client said the word. The work was a five-step process. Now you have a loop you can’t test.</li>
+            <li><strong>Tools with overlapping descriptions.</strong> The model picks one. You can’t say why. Support can’t either.</li>
             <li><strong>A dozen tools in one prompt.</strong> Choice quality drops as the menu grows. Split the menu by step.</li>
             <li><strong>No step cap, no spend cap, no timeout.</strong> The loop is a while-true with a credit card.</li>
             <li><strong>Side effects inside the loop.</strong> A retry sends the email twice. Approval never had a place to stand.</li>
@@ -204,46 +224,31 @@
           </ul>
         </section>
 
-        <section id="checklist" class="panel" data-section>
-          <p class="kicker">Design review</p>
-          <h2>Practical checklist</h2>
-          <ul class="check-list">
-            <li>List the steps you can draw before the user speaks. Those are a workflow.</li>
-            <li>Name the decision that depends on a tool result you cannot predict. That is the only candidate for a loop.</li>
-            <li>Give each tool a schema, a one-job description, and a permission scope.</li>
-            <li>Remove overlapping tools. Split read from write.</li>
-            <li>Validate arguments in your code before a side effect.</li>
-            <li>Cap steps, tokens, spend, and wall-clock time on every loop.</li>
-            <li>Trace every call: name, arguments, result, latency, and the model that chose it.</li>
-            <li>Put approval in front of send, pay, delete, file, and publish.</li>
-            <li>Make side-effecting tools idempotent under retry.</li>
-            <li>If you adopt MCP, review the server, pin it, and scope its credentials. Do not treat the protocol as a review.</li>
-          </ul>
-        </section>
 
         <section id="tools" class="block" data-section>
           <div class="block-title">
             <div class="story-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 01-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 015.6-5.6l-2.2 2.2-1.6-1.6 2.2-2.2z"/></svg>
             </div>
-            <h2>Key tools and frameworks</h2>
+            <h2>Tools you can use</h2>
           </div>
           <div class="tool-list">
             <div>
               <h3>LangGraph</h3>
-              <p>Explicit graphs: nodes, edges, and state you can draw for a client. This is the default harness when the delivery has to be explained and tested. The workflows-and-agents page is the short version of “put the model in a node, keep the control flow in the graph”.</p>
+              <p>Explicit graphs: steps, connections and state you can draw for a client. This is the default harness when the work has to be explained and tested. The workflows-and-agents page is the short version of “put the model in a step, keep the flow in the graph”.</p>
             </div>
             <div>
               <h3>LangChain</h3>
-              <p>The integration layer around model calls and tools. Use it for the adapters. Do not let it become an excuse to skip the graph. If the control flow is implicit, you will not be able to point at the step that failed.</p>
+              <p>The connecting layer around model calls and tools. Use it for the adapters. Don’t let it become an excuse to skip the graph. If the flow is hidden, you can’t point at the step that failed.</p>
             </div>
             <div>
               <h3>CrewAI</h3>
-              <p>Role-based crews: agents with goals and tools, orchestrated as a group. Reach for it when a real role split is the design, and be ready to justify why those roles do not collapse into one graph with two nodes.</p>
+              <p>Role-based crews: agents with goals and tools, run as a group.</p>
+              <p>Reach for it when a real role split is the design, and be ready to say why those roles don’t collapse into one graph with two steps.</p>
             </div>
             <div>
               <h3>MCP</h3>
-              <p>The protocol to use when a tool must be portable across hosts. Read the introduction, then review the specific server you are about to run. Portability and trust are different questions.</p>
+              <p>The standard to use when a tool must work across different apps. Read the introduction, then review the specific server you are about to run. Portability and trust are different questions.</p>
             </div>
           </div>
           <div class="links">
@@ -258,7 +263,7 @@
         <section id="reading" class="panel deep" data-section>
           <p class="kicker">Sources</p>
           <h2>Further reading</h2>
-          <p>The two Anthropic engineering posts are the ones to read before a framework debate. The API guides are the contract for the call itself.</p>
+          <p>Read the two Anthropic engineering posts before a framework debate. The API guides describe the call itself.</p>
           <div class="links">
             <a class="link-btn" href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer"><span>Anthropic — Building effective agents</span><span class="url">anthropic.com/research</span></a>
             <a class="link-btn" href="https://www.anthropic.com/research/writing-tools-for-agents" target="_blank" rel="noopener noreferrer"><span>Anthropic — Writing tools for agents</span><span class="url">anthropic.com/research</span></a>
@@ -272,8 +277,8 @@
           <div class="section-head">
             <h2>Latest from the feed</h2>
           </div>
-          <p>Digests filed with <code>"pillar": "tools-agents"</code> appear here, newest first. The list is empty until an entry in <code>digests.json</code> carries that field.</p>
-          <noscript><p class="empty">JavaScript is off, so this list cannot read the digest manifest. The primer above still stands on its own.</p></noscript>
+          <p>Digests tagged for this pillar appear here, newest first. The list stays empty until a digest is tagged for it.</p>
+          <noscript><p class="empty">JavaScript is off, so this list can’t load. The guide above still works on its own.</p></noscript>
           <div data-pillar-list><p class="empty">Loading the feed…</p></div>
         </section>
       </article>
