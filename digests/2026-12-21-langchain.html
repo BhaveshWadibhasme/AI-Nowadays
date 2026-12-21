@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangChain updates: 21 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="From LangChain&#x27;s LinkedIn since the 7 December page: raven-1 (LangChain&#x27;s first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-langchain.html">
+<meta property="og:title" content="LangChain updates: 21 Dec 2026">
+<meta property="og:description" content="From LangChain&#x27;s LinkedIn since the 7 December page: raven-1 (LangChain&#x27;s first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-langchain.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LangChain updates: 21 Dec 2026">
+<meta name="twitter:description" content="From LangChain&#x27;s LinkedIn since the 7 December page: raven-1 (LangChain&#x27;s first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#langchain">← All LangChain updates</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+<p class="kicker">On this page</p><a href="#overview">Overview</a><a href="#raven-1">Model · raven-1</a><a href="#managed-agents">Product · Persistent Agents</a><a href="#engine-chat">Product · Engine &amp; MCP</a><a href="#harness-cost">Open source · Routing &amp; Tools</a><a href="#deep-agents">Research · Deep Agents</a><a href="#report-talks">Industry · Report &amp; Talks</a><a href="#trend-watch">Trend watch</a>
+</nav>
+<article class="digest-main">
+<div class="meta-row"><span class="chip chip-langchain">LangChain</span><time datetime="2026-12-21">21 Dec 2026</time><span>5 min read</span></div>
+<h1>LangChain updates: 21 Dec 2026</h1>
+<div class="tag-row"><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">Persistent Agents</span><span class="tag">Evals</span><span class="tag">Deep Agents</span><span class="tag">Cost</span></div>
+<section id="overview" class="lede-card" data-section>
+<p>From LangChain&#x27;s LinkedIn since the 7 December page: raven-1 (LangChain&#x27;s first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report. Pure event, merch and screening promos (holiday merch, Dune screening, NYC visits) and items already on the 7 December page are skipped.</p>
+<div class="links"><a class="link-btn" href="https://www.linkedin.com/company/langchain/posts/?feedView=all"><span>LangChain on LinkedIn</span><span class="url">https://www.linkedin.com/company/langchain/posts/?feedView=all</span></a></div>
+</section>
+<section id="raven-1" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg></div>
+<div>
+<p class="kicker">Model · LangChain Labs</p>
+<h3>raven-1: LangChain's first model evaluates 5M-token agent runs at 1/450th the cost</h3>
+<p>LangChain launched <strong>raven-1</strong>, its first model—a purpose-built "trajectory model" made to read full agent sessions up to 5 million tokens long. Teams can ask plain questions like "Was the user frustrated?" or "Did the agent get stuck in a loop?", and each answer links directly to the exact messages and tool calls behind it.</p>
+<p>Most teams only check a tiny slice of production traffic because running a frontier LLM judge over long traces is slow and costly. On LangChain's internal benchmark, raven-1 hits <strong>90% of Claude Opus 5.5's evaluation accuracy at roughly 1/450th the cost</strong>. It is free through the end of the year in LangSmith Online Evaluators and on OpenRouter as <code>langchain/raven-1</code>. A live deep-dive webinar with Harrison Chase, Eugene Yurtsev, and Nick Hollon runs Tuesday, 22 Dec at 10:00 AM PT (11:30 PM IST).</p>
+<div class="callout"><strong>Why it matters</strong><p>When full-trace grading gets 450x cheaper, you can check every production run instead of spot-checking a tiny sample—catching silent failure loops before users churn.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/posts/meet-raven-1-our-new-trajectory-model-ugcPost-7539022296657674240-K0xv/"><span>View LinkedIn post: raven-1 launch</span><span class="url">https://www.linkedin.com/posts/meet-raven-1-our-new-trajectory-model-ugcPost-7539022296657674240-K0xv/</span></a><a class="link-btn" href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"><span>Read full story: raven-1</span><span class="url">https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories</span></a><a class="link-btn" href="https://www.linkedin.com/posts/evaluating-agent-trajectories-with-raven-share-7539448557158768640-daSN/"><span>View LinkedIn post: raven-1 webinar</span><span class="url">https://www.linkedin.com/posts/evaluating-agent-trajectories-with-raven-share-7539448557158768640-daSN/</span></a><a class="link-btn" href="https://events.langchain.com/webinar/evaluating-agent-trajectories-with-raven-1/"><span>Register: raven-1 webinar (22 Dec)</span><span class="url">https://events.langchain.com/webinar/evaluating-agent-trajectories-with-raven-1/</span></a>
+</div></div></section>
+<section id="managed-agents" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div>
+<div>
+<p class="kicker">Product · Persistent Agents</p>
+<h3>LangSmith Managed Agents, persistent agent white paper &amp; six build patterns</h3>
+<p>LangChain launched <strong>LangSmith Managed Agents</strong> so teams can prototype in LangSmith Studio using natural language—or build in Python or TypeScript—and deploy always-on persistent agents with one command. It bundles durable execution, schedules, webhooks, isolated sandboxes, user- and agent-scoped memory, Slack and email per-user OAuth, egress allowlists, kill switches, and audit logs, running on Cloud, BYOC, or self-hosted with any model (free for new LangSmith users through 31 Dec).</p>
+<p>Alongside the launch, LangChain published a <strong>Persistent Agents white paper</strong> (covering four traits: goal-oriented, always on, improving over time, and multiplayer/multi-surface) and Nathan Drezner's guide to <strong>six practical patterns</strong> with copyable code: watch mode in Slack, self-tracked goals, shared skills, an hourly heartbeat, overnight "dreaming" that turns daily notes into memory, and background subagent swarms.</p>
+<div class="callout"><strong>Why it matters</strong><p>Getting an agent prototype running takes an afternoon; running it safely around the clock usually takes months of plumbing. Managed Agents and the six patterns give teams a repeatable production blueprint.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/posts/today-were-launching-langsmith-managed-ugcPost-7536488401487831040-OffN/"><span>View LinkedIn post: Managed Agents launch</span><span class="url">https://www.linkedin.com/posts/today-were-launching-langsmith-managed-ugcPost-7536488401487831040-OffN/</span></a><a class="link-btn" href="https://www.langchain.com/blog/langsmith-managed-agents?utm_source=linkedin&amp;utm_medium=social"><span>Read full story: LangSmith Managed Agents</span><span class="url">https://www.langchain.com/blog/langsmith-managed-agents?utm_source=linkedin&amp;utm_medium=social</span></a><a class="link-btn" href="https://www.linkedin.com/posts/patterns-for-building-persistent-agents-share-7540107464969498624-ojrX/"><span>View LinkedIn post: six persistent-agent patterns</span><span class="url">https://www.linkedin.com/posts/patterns-for-building-persistent-agents-share-7540107464969498624-ojrX/</span></a><a class="link-btn" href="https://www.langchain.com/blog/patterns-for-building-persistent-agents"><span>Read full story: six patterns with code</span><span class="url">https://www.langchain.com/blog/patterns-for-building-persistent-agents</span></a><a class="link-btn" href="https://www.linkedin.com/posts/grok-bot-dots-and-muse-are-early-examples-share-7536126242539012097-ORAN/"><span>View LinkedIn post: persistent agents white paper</span><span class="url">https://www.linkedin.com/posts/grok-bot-dots-and-muse-are-early-examples-share-7536126242539012097-ORAN/</span></a><a class="link-btn" href="https://www.langchain.com/blog/building-persistent-agents"><span>Read full story: persistent agents white paper</span><span class="url">https://www.langchain.com/blog/building-persistent-agents</span></a>
+</div></div></section>
+<section id="engine-chat" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<div>
+<p class="kicker">Product · LangSmith Engine &amp; MCP</p>
+<h3>Engine in Slack, LangSmith Chat rebuilt as a persistent agent, Cogent case study &amp; MCP tracing</h3>
+<p>LangChain rebuilt its in-app <strong>LangSmith Chat</strong> assistant into a persistent agent that works toward long-term goals, schedules its own follow-ups, and collaborates with teams in Slack. You can now chat directly with <strong>Engine</strong> (LangChain's persistent agent engineer) in Slack and LangSmith to go from finding to fix in one conversation; Plus plan and Engine usage are free for new users through year-end.</p>
+<p>In a new case study, <strong>Cogent Security</strong> (50,000+ background-agent traces a week) ran Engine on a 48-hour sample and caught agents retrying tool calls with wrong inputs in nearly 1 in 5 traces—then turned that finding into tests to prevent regressions. Across Cogent, Harmonic, and Listen Labs, Engine has analyzed 120M+ traces and diagnosed 40,000+ issues. LangSmith also highlighted native <strong>MCP tracing</strong> to monitor tool usage, latency, errors, and performance in one place.</p>
+<div class="callout"><strong>Why it matters</strong><p>Observability is shifting from passive dashboards to an agent engineer that spots wasted retry loops in your traces and turns them into permanent tests.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/posts/how-we-rebuilt-langsmith-chat-into-a-persistent-share-7538301240963878912-2d_n/"><span>View LinkedIn post: LangSmith Chat rebuild</span><span class="url">https://www.linkedin.com/posts/how-we-rebuilt-langsmith-chat-into-a-persistent-share-7538301240963878912-2d_n/</span></a><a class="link-btn" href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"><span>Read full story: rebuilding LangSmith Chat</span><span class="url">https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent</span></a><a class="link-btn" href="https://www.linkedin.com/posts/you-can-now-chat-with-engine-our-persistent-ugcPost-7538317594341187584-TPER/"><span>View LinkedIn post: Engine in Slack</span><span class="url">https://www.linkedin.com/posts/you-can-now-chat-with-engine-our-persistent-ugcPost-7538317594341187584-TPER/</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7536209534235709441/"><span>View LinkedIn post: Cogent + Engine</span><span class="url">https://www.linkedin.com/feed/update/urn:li:activity:7536209534235709441/</span></a><a class="link-btn" href="https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith"><span>Read full story: Cogent Security</span><span class="url">https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith</span></a><a class="link-btn" href="https://www.linkedin.com/posts/trace-your-mcps-with-langsmith-understand-ugcPost-7535765588145733632-c-uw/"><span>View LinkedIn post: MCP tracing</span><span class="url">https://www.linkedin.com/posts/trace-your-mcps-with-langsmith-understand-ugcPost-7535765588145733632-c-uw/</span></a><a class="link-btn" href="https://docs.langchain.com/langsmith/trace-with-mcp"><span>Read full story: Trace your MCPs</span><span class="url">https://docs.langchain.com/langsmith/trace-with-mcp</span></a>
+</div></div></section>
+<section id="harness-cost" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+<div>
+<p class="kicker">Open source · LangChain &amp; Cost</p>
+<h3>Tool search middleware &amp; model routing cuts harness cost by 42%</h3>
+<p>LangChain released <strong>Tool Search</strong> as built-in middleware that works with any model. Because modern agents often have far more tools than fit cleanly in a context window, tool search lets the agent find only the tools it needs for each task—already running in LangChain's own software, GTM, and design agents.</p>
+<p>Separately, LangChain shared how it cut the cost of its company agent harness by <strong>42% without losing quality</strong>. Instead of sending every step to a frontier model, it built a <strong>model router</strong> that picks the right model for each task—what Satya Nadella called building on the "second frontier of intelligence" (making better use of models, not just training bigger ones).</p>
+<div class="callout"><strong>Why it matters</strong><p>Bloated tool prompts and frontier-model overuse are two of the fastest ways agent bills spiral; dynamic tool lookup and per-task routing directly cut both.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/posts/new-middleware-just-dropped-share-7539756218098241536-R-Tn/"><span>View LinkedIn post: tool search middleware</span><span class="url">https://www.linkedin.com/posts/new-middleware-just-dropped-share-7539756218098241536-R-Tn/</span></a><a class="link-btn" href="https://docs.langchain.com/oss/python/langchain/middleware/built-in#tool-search"><span>Read full story: tool search docs</span><span class="url">https://docs.langchain.com/oss/python/langchain/middleware/built-in#tool-search</span></a><a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7538283252717924352/"><span>View LinkedIn post: 42% cost cut</span><span class="url">https://www.linkedin.com/feed/update/urn:li:activity:7538283252717924352/</span></a><a class="link-btn" href="https://www.langchain.com/blog/second-frontier-of-intelligence"><span>Read full story: second frontier of intelligence</span><span class="url">https://www.langchain.com/blog/second-frontier-of-intelligence</span></a>
+</div></div></section>
+<section id="deep-agents" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+<div>
+<p class="kicker">Research · Deep Agents</p>
+<h3>Deep Agents benchmarks vs. coding harnesses &amp; open-weight protein binder design</h3>
+<p>LangChain published a live <strong>Deep Agents benchmarks</strong> page comparing Deep Agents against Pi, Codex, and Claude Code. Compared with provider-native harnesses, Deep Agents often reaches a comparable score for lower cost, and LangChain plans to keep the page updated as models and harnesses evolve.</p>
+<p>In a research test inspired by Anthropic's Claude protein-binder swarm, LangChain gave <strong>open-weight models</strong> running in Deep Agents 24 hours and one AWS EC2 H100 GPU to design protein binders on their own. On small targets, open models matched Claude Mythos 5 and 5.1 on ipSAE (a computational binding score), with median designs scoring above wet-lab-confirmed binders; they trailed Claude on larger multi-subunit targets like TNF-α, though scores were still climbing at cutoff. Runs lasted 1,000+ turns, traced in LangSmith so coding agents could read traces and fix failures (none have been wet-lab tested yet).</p>
+<div class="callout"><strong>Why it matters</strong><p>Open harnesses with open-weight models are becoming cost-competitive with closed coding stacks, and 1,000-turn runs show why automated trace debugging is vital for long autonomous jobs.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/posts/we-benchmarked-deep-agents-against-pi-codex-share-7538664519355576320-B4CX/"><span>View LinkedIn post: Deep Agents benchmark</span><span class="url">https://www.linkedin.com/posts/we-benchmarked-deep-agents-against-pi-codex-share-7538664519355576320-B4CX/</span></a><a class="link-btn" href="https://docs.langchain.com/oss/python/deepagents/benchmarks"><span>Read full story: Deep Agents benchmarks</span><span class="url">https://docs.langchain.com/oss/python/deepagents/benchmarks</span></a><a class="link-btn" href="https://www.linkedin.com/posts/protein-binder-design-with-deep-agents-and-share-7538713557937377280-7Yz2/"><span>View LinkedIn post: protein binder design</span><span class="url">https://www.linkedin.com/posts/protein-binder-design-with-deep-agents-and-share-7538713557937377280-7Yz2/</span></a><a class="link-btn" href="https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models"><span>Read full story: scientific discovery with Deep Agents</span><span class="url">https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models</span></a>
+</div></div></section>
+<section id="report-talks" class="story" data-section>
+<div class="story-icon " aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+<div>
+<p class="kicker">Industry · Report &amp; Talks</p>
+<h3>2027 State of Agent Engineering report, Town podcast &amp; Orange at Interrupt London</h3>
+<p>LangChain released its <strong>2027 State of Agent Engineering</strong> report (1,100+ surveyed). Three headline findings stand out: <strong>security</strong> passed agent quality as the #1 blocker to production for the first time, <strong>76%</strong> of respondents use an off-the-shelf harness (only 24% build in-house), and <strong>LLM-as-judge</strong> is the most popular way to run evals.</p>
+<p>On the <strong>Max Agency</strong> podcast, Harrison Chase spoke with Town Co-Founder &amp; CEO Jean-Denis Greze about how Town's agents collaborate with each other and with other companies' agents, where Town spends tokens (and where it doesn't), and how to measure agent ROI. And from <strong>Interrupt London</strong>, Orange Group Chief AI Officer Usman Javid sat down with Harrison Chase to discuss Orange's agent stack and why organizations should own their intelligence.</p>
+<div class="callout"><strong>Why it matters</strong><p>Security overtaking quality as the top production blocker marks a turning point: teams now know agents can work, and the real hurdle is governing them safely at enterprise scale.</p></div>
+<div class="links">
+<a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7536856290170552320/"><span>View LinkedIn post: 2027 State of Agent Engineering</span><span class="url">https://www.linkedin.com/feed/update/urn:li:activity:7536856290170552320/</span></a><a class="link-btn" href="https://www.langchain.com/state-of-agent-engineering"><span>Read full story: 2027 State of Agent Engineering</span><span class="url">https://www.langchain.com/state-of-agent-engineering</span></a><a class="link-btn" href="https://www.linkedin.com/posts/in-the-latest-episode-of-the-max-agency-ugcPost-7539373429595193344-hsdC/"><span>View LinkedIn post: Max Agency with Town</span><span class="url">https://www.linkedin.com/posts/in-the-latest-episode-of-the-max-agency-ugcPost-7539373429595193344-hsdC/</span></a><a class="link-btn" href="https://youtube.com/watch?v=e5QtW7PJ9cY"><span>Watch: Max Agency on YouTube</span><span class="url">https://youtube.com/watch?v=e5QtW7PJ9cY</span></a><a class="link-btn" href="https://www.linkedin.com/posts/at-interrupt-london-oranges-group-chief-ugcPost-7535704553929760768-8vmz/"><span>View LinkedIn post: Orange at Interrupt London</span><span class="url">https://www.linkedin.com/posts/at-interrupt-london-oranges-group-chief-ugcPost-7535704553929760768-8vmz/</span></a><a class="link-btn" href="https://youtu.be/eCgau90RSq0"><span>Watch: Orange session</span><span class="url">https://youtu.be/eCgau90RSq0</span></a>
+</div></div></section>
+<section id="trend-watch" class="panel trend" data-section>
+<p class="kicker">Highlighted</p>
+<h2>Trend watch</h2>
+<p>LangChain went all-in on <strong>persistent agents</strong> this fortnight—shipping Managed Agents, rebuilding LangSmith Chat, and publishing a white paper plus six copyable build patterns. At the same time, it attacked the two biggest scaling walls for always-on systems: <strong>evaluation cost</strong> (raven-1 grading 5M-token runs at 1/450th the cost) and <strong>runtime cost and context bloat</strong> (42% savings from model routing plus dynamic tool search). The 2027 survey backs up the shift: 76% of teams now pick off-the-shelf harnesses, and security has passed quality as the #1 production blocker.</p>
+</section>
+</article>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>

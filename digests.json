@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-21",
+    "type": "langchain",
+    "title": "LangChain updates, 21 Dec 2026",
+    "summary": "From LangChain's LinkedIn since the 7 December page: raven-1 (LangChain's first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report.",
+    "url": "digests/2026-12-21-langchain.html",
+    "readingTime": "5 min read",
+    "tags": [
+      "LangChain",
+      "LangSmith",
+      "Persistent Agents",
+      "Evals",
+      "Deep Agents",
+      "Cost"
+    ]
+  },
+  {
+    "date": "2026-12-21",
     "type": "daily",
     "title": "AI digest: two weeks ending 21 Dec 2026",
     "summary": "Faster, cheaper frontier models arrived (GPT-6.3 Astra, Gemini Helium, real-time Skydive computer use), but the bigger shift is enterprise plumbing: Databricks open-sourced Unity Ontology for governed context, LangChain built raven-1 for 5M-token trace evals, and decision models emerged as fast security bouncers.",
@@ -413,35 +429,57 @@
         "summary": "AWS DevOps Agent, connected to Dynatrace, Elasticsearch, Freshservice and Kubernetes audit logs, investigates 350+ events a day and analyses more than 1 TB of logs a day. MTTR fell 85%, from about 2 h to 18 min, and in a sample of 300+ investigations it resolved 62% with no human.",
         "url": "digests/2026-11-27-weekly.html#banco-bmg",
         "pillar": "tools-agents",
-        "tags": ["Agentic Ops", "Skills", "MCP", "Observability"]
+        "tags": [
+          "Agentic Ops",
+          "Skills",
+          "MCP",
+          "Observability"
+        ]
       },
       {
         "title": "U Mobile AiDaH: an agentic helpdesk on Bedrock AgentCore cuts tickets by up to 84.5%",
         "summary": "A spec-first six-layer agent on Amazon Bedrock AgentCore grew from a 2-use-case PoC to 150+ documented scenarios across six divisions within a year. From January to September 2026, provisioning and network tickets fell 84.5%, general inquiries 81.6% and billing tickets 48.7% (internal measurement).",
         "url": "digests/2026-11-27-weekly.html#u-mobile",
         "pillar": "tools-agents",
-        "tags": ["Agentic Ops", "MCP", "Skills", "Observability"]
+        "tags": [
+          "Agentic Ops",
+          "MCP",
+          "Skills",
+          "Observability"
+        ]
       },
       {
         "title": "TotalEnergies Port Arthur: AI operations assistant on a delayed coker unit",
         "summary": "Honeywell Experion Operations Assistant predicts steam pressure dips 10 to 18 minutes earlier, about 18 minutes on average, and TotalEnergies reports that accuracy rose by 85%. Drum-cycle prediction reached 75% but was dropped because drum switching depends on factors outside the model.",
         "url": "digests/2026-11-27-weekly.html#port-arthur",
         "pillar": "tools-agents",
-        "tags": ["Refinery", "Delayed coker", "Operations assistant"]
+        "tags": [
+          "Refinery",
+          "Delayed coker",
+          "Operations assistant"
+        ]
       },
       {
         "title": "Mitsubishi Heavy Industries: hybrid knowledge-graph RAG for industrial documents",
         "summary": "Hybrid retrieval plus a knowledge graph of structural and conceptual links improved retrieval and answer accuracy on internal test sets. The report's PDF lists retrieval rising from about 59% to 89% on the high-pressure-gas rules and from about 28% to 69% on the export-control rules.",
         "url": "digests/2026-11-27-weekly.html#mhi-kg-rag",
         "pillar": "context",
-        "tags": ["Knowledge-Graph RAG", "Industrial documents", "Retrieval"]
+        "tags": [
+          "Knowledge-Graph RAG",
+          "Industrial documents",
+          "Retrieval"
+        ]
       },
       {
         "title": "Analyst and research view: architecture is the bottleneck, and agents are software to engineer",
         "summary": "Gartner's public abstract says enterprise agentic AI is held back by architecture, not agent intelligence, and recommends four steps from portfolio readiness to human oversight. A lifecycle survey of 355 papers argues agents need regression testing, because prompt, model or interface changes can break behaviour that was already accepted.",
         "url": "digests/2026-11-27-weekly.html#architecture",
         "pillar": "tools-agents",
-        "tags": ["Governance", "Architecture", "Software engineering"]
+        "tags": [
+          "Governance",
+          "Architecture",
+          "Software engineering"
+        ]
       }
     ]
   },
@@ -660,35 +698,63 @@
         "summary": "Maintenance data across ~60 source systems (47 SAP instances plus Maximo) was modelled in Unity Catalog, and only data scoring 4-5 on a readiness score goes to the Genie Agent. Questions that took weeks now take ~30 seconds; an MVP went to 400 users and is ready to expand to 9,000.",
         "url": "digests/2026-11-20-weekly.html#bp-genie",
         "pillar": "tools-agents",
-        "tags": ["Energy", "Oil & Gas", "Maintenance", "Text-to-SQL agents", "Data readiness"]
+        "tags": [
+          "Energy",
+          "Oil & Gas",
+          "Maintenance",
+          "Text-to-SQL agents",
+          "Data readiness"
+        ]
       },
       {
         "title": "PETRONAS PetroVisor: a supervisor plus domain agents over 1.8M engineering documents",
         "summary": "A supervisor routes each query to Subsurface, Surface or Sensor agents over data that was about 90% unstructured, including 1.8M engineering documents. Data discovery went from 3-5 days to 30-45 seconds, with over 90% query accuracy (as reported by the vendor and customer).",
         "url": "digests/2026-11-20-weekly.html#petronas",
         "pillar": "tools-agents",
-        "tags": ["Oil & Gas", "Multi-agent", "Agentic RAG", "LLM-as-judge", "MLflow"]
+        "tags": [
+          "Oil & Gas",
+          "Multi-agent",
+          "Agentic RAG",
+          "LLM-as-judge",
+          "MLflow"
+        ]
       },
       {
         "title": "TGS Scout: from knowledge search to an agent that acts, with 99% citation grounding",
         "summary": "Across 35,000 responses over 8 months, 99% were grounded in citations and 70% were rated accurate by users. Time to find a solution fell from 2-3 hours to under 3 minutes (40-60x), and voluntary adoption reached 322 users.",
         "url": "digests/2026-11-20-weekly.html#tgs-scout",
         "pillar": "tools-agents",
-        "tags": ["Energy", "Seismic", "Agentic RAG in production", "Permission-aware retrieval", "Staged autonomy"]
+        "tags": [
+          "Energy",
+          "Seismic",
+          "Agentic RAG in production",
+          "Permission-aware retrieval",
+          "Staged autonomy"
+        ]
       },
       {
         "title": "Agentic petrophysics in Abu Dhabi, and bpx energy's Xpert",
         "summary": "Planning packages went from about half a day to about 5 minutes, and Xpert saves bpx about 15,000 engineer-hours a year. AWS separately cites 20-30% less unplanned downtime from predictive monitoring and an 8-12% output lift from production optimisation (vendor figures).",
         "url": "digests/2026-11-20-weekly.html#petrophysics-xpert",
         "pillar": "tools-agents",
-        "tags": ["Oil & Gas", "Subsurface", "Engineering agents", "Text-to-query"]
+        "tags": [
+          "Oil & Gas",
+          "Subsurface",
+          "Engineering agents",
+          "Text-to-query"
+        ]
       },
       {
         "title": "Governance gap: 95% had an agent incident and only 15% have circuit breakers",
         "summary": "95% of organisations had at least one agent-related incident in the past 12 months, and only 15% have automatic circuit breakers, yet 70% believe their agents operate within safe boundaries. Gartner predicts 40% will suffer a business-critical disruption by 2028.",
         "url": "digests/2026-11-20-weekly.html#governance",
         "pillar": "guardrails",
-        "tags": ["Governance", "Guardrails", "Industrial agents", "Research"]
+        "tags": [
+          "Governance",
+          "Guardrails",
+          "Industrial agents",
+          "Research"
+        ]
       }
     ]
   },
@@ -732,77 +798,112 @@
         "summary": "Classification, routing, triage and LLM-as-judge scoring are a big slice of enterprise workloads. A purpose-built decision model can cut cost and latency sharply versus asking a chat model to \"answer with one word\", and the confidence score helps with thresholds and human review.",
         "url": "digests/2026-11-16-daily.html#gemini-decision-1",
         "pillar": "cost",
-        "tags": ["decision-models", "cost", "Gemini", "LangChain"]
+        "tags": [
+          "decision-models",
+          "cost",
+          "Gemini",
+          "LangChain"
+        ]
       },
       {
         "title": "Cloudflare's hybrid agent pattern: fast models choose tools, one big model diagnoses",
         "summary": "A concrete, copyable architecture for cutting agent cost: put cheap models on the \"which tool / which field\" steps and save the expensive model for the one step that needs real reasoning.",
         "url": "digests/2026-11-16-daily.html#cloudflare-hybrid-agent",
         "pillar": "cost",
-        "tags": ["cost"]
+        "tags": [
+          "cost"
+        ]
       },
       {
         "title": "Claude Fable 5.2 tops the leaderboards: cheaper per token, pricier per task",
         "summary": "Token price is not task price. Measure cost per successful task on your own evals before switching models, and test lower effort settings first. The data-retention default is a real procurement question for regulated firms.",
         "url": "digests/2026-11-16-daily.html#fable-52-cost",
         "pillar": "measure",
-        "tags": ["Claude", "cost", "evals"]
+        "tags": [
+          "Claude",
+          "cost",
+          "evals"
+        ]
       },
       {
         "title": "Anthropic's official guide to choosing between Fable, Opus, Sonnet and Haiku",
         "summary": "A short, vendor-backed reference for model-selection policy, useful when setting team defaults or explaining cost choices to stakeholders.",
         "url": "digests/2026-11-16-daily.html#claude-model-guide",
         "pillar": "cost",
-        "tags": ["Claude", "cost"]
+        "tags": [
+          "Claude",
+          "cost"
+        ]
       },
       {
         "title": "\"Don't ask again\" in Claude Code wrote 2,539 real secrets into public GitHub repos",
         "summary": "Approval fatigue is a real security risk with coding agents. If your team uses Claude Code or similar tools, this is a five-minute audit worth doing this week.",
         "url": "digests/2026-11-16-daily.html#claude-code-secrets-leak",
         "pillar": "guardrails",
-        "tags": ["agent-security", "Claude"]
+        "tags": [
+          "agent-security",
+          "Claude"
+        ]
       },
       {
         "title": "Zero-trust agent systems that pass audits and still ship (InfoQ talk)",
         "summary": "A clear checklist for getting agent pilots past security and compliance review in an enterprise like bp.",
         "url": "digests/2026-11-16-daily.html#zero-trust-agents",
         "pillar": "guardrails",
-        "tags": ["agent-security", "enterprise-adoption"]
+        "tags": [
+          "agent-security",
+          "enterprise-adoption"
+        ]
       },
       {
         "title": "Coding agents: a 30x spread in cost per task among the top performers",
         "summary": "When recommending a coding agent, cost per task can vary 30x for similar quality. Benchmark on your own repos and report cost alongside pass rate.",
         "url": "digests/2026-11-16-daily.html#coding-agent-index",
         "pillar": "measure",
-        "tags": ["evals", "cost", "Claude"]
+        "tags": [
+          "evals",
+          "cost",
+          "Claude"
+        ]
       },
       {
         "title": "Gemini 4 Carbon and Hydrogen: Google pairs a planner model with a fast doer",
         "summary": "Planner/executor splits are becoming a built-in product feature, not just a DIY pattern. Same lesson as Cloudflare: mix models by role.",
         "url": "digests/2026-11-16-daily.html#gemini-carbon-hydrogen",
         "pillar": "tools-agents",
-        "tags": ["Gemini"]
+        "tags": [
+          "Gemini"
+        ]
       },
       {
         "title": "LangChain raises a Series C led by CapitalG; new LangSmith features due 20 Nov",
         "summary": "Investors are betting on observability and evals as the durable layer of the agent stack. Watch the 20 Nov launch if your team traces agents in LangSmith.",
         "url": "digests/2026-11-16-daily.html#langchain-series-c",
         "pillar": "measure",
-        "tags": ["LangChain", "evals"]
+        "tags": [
+          "LangChain",
+          "evals"
+        ]
       },
       {
         "title": "LlamaParse drops usage caps and documents running in your own cloud",
         "summary": "Document parsing is the first step of most enterprise retrieval systems. Running the parser inside your own cloud makes data-residency conversations much easier.",
         "url": "digests/2026-11-16-daily.html#llamaparse-byoc",
         "pillar": "context",
-        "tags": ["LlamaIndex", "enterprise-adoption"]
+        "tags": [
+          "LlamaIndex",
+          "enterprise-adoption"
+        ]
       },
       {
         "title": "llama.cpp, ggml and SGLang reach 1.0",
         "summary": "Stable local and self-hosted inference engines make private, on-prem deployments of open models a safer bet for enterprise teams.",
         "url": "digests/2026-11-16-daily.html#llamacpp-1",
         "pillar": "cost",
-        "tags": ["local-inference", "cost"]
+        "tags": [
+          "local-inference",
+          "cost"
+        ]
       },
       {
         "title": "Jensen Huang resigns as NVIDIA CEO; CFO Colette Kress is interim CEO",
@@ -873,35 +974,54 @@
         "summary": "An integrated production-system digital twin, with GenAI moving from copilot to advisor to bounded AiPSO Agents inside operating envelopes, has 25+ workflows in production and a sustained 1–2% production uplift with no incremental CAPEX.",
         "url": "digests/2026-11-13-weekly.html#adnoc-aipso",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "digital-twin", "agents"]
+        "tags": [
+          "oil-and-gas",
+          "digital-twin",
+          "agents"
+        ]
       },
       {
         "title": "AI and GenAI agents across well construction planning and execution (SPE 236279, ADIPEC, 2 Nov 2026)",
         "summary": "13+ AI/ML engines over Daily Drilling Reports serve 250+ engineers (38% annual growth) and support $10–17B/yr of tenders. Well classification fell from 8 hours to 20 minutes; risk assessment is 26× faster; end-of-well reports fell from 4 days to 2.",
         "url": "digests/2026-11-13-weekly.html#well-construction",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "drilling", "agents"]
+        "tags": [
+          "oil-and-gas",
+          "drilling",
+          "agents"
+        ]
       },
       {
         "title": "UptimeAI Root Cause Agent: $750K compressor shutdown avoided at a supermajor (5 Nov 2026)",
         "summary": "On a reinjection-compressor bearing-temperature alert, a reasoning agent found no matching pressure or vibration rise and three faulty instruments. The sensor was bypassed under Control of Defeat and a $750K+ shutdown was avoided. Vendor-reported single case.",
         "url": "digests/2026-11-13-weekly.html#uptimeai-rca",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "root-cause", "agents"]
+        "tags": [
+          "oil-and-gas",
+          "root-cause",
+          "agents"
+        ]
       },
       {
         "title": "Qualcomm and Context: task pass rate from under 23% to 98% via context engineering, then distillation",
         "summary": "Context engineering on the same foundation model, with a held-out eval suite and no fine-tuning, scaled from 1 team to 85 (2,500+ engineers) and from 5 to 1,600 workflows. Distilled tiers cut inference cost per resolved task about 45×. Vendor case study.",
         "url": "digests/2026-11-13-weekly.html#qualcomm-context",
         "pillar": "context",
-        "tags": ["context-engineering", "evals", "cost"]
+        "tags": [
+          "context-engineering",
+          "evals",
+          "cost"
+        ]
       },
       {
         "title": "Governance is now the bottleneck (BCG, Gartner, Deloitte, Nov 2026)",
         "summary": "BCG finds 73% of banks allow agents for select uses but only 8% have comprehensive controls. Gartner finds 71% expect agentic AI within 12 months but only 21% have agent governance. Deloitte finds only 9% of multi-agent workflows are fully governed.",
         "url": "digests/2026-11-13-weekly.html#governance",
         "pillar": "guardrails",
-        "tags": ["governance", "agents"]
+        "tags": [
+          "governance",
+          "agents"
+        ]
       }
     ]
   },
@@ -912,7 +1032,12 @@
     "summary": "From LangChain's LinkedIn: Managed Deep Agents can now be steered mid-turn, async subagents land in Deep Agents, the weekly recap on proactive agents, browser use demos, and a context engineering post on retrieval.",
     "url": "digests/2026-11-09-langchain.html",
     "readingTime": "4 min read",
-    "tags": ["Managed Deep Agents", "async subagents", "browser use", "context engineering"]
+    "tags": [
+      "Managed Deep Agents",
+      "async subagents",
+      "browser use",
+      "context engineering"
+    ]
   },
   {
     "date": "2026-11-09",
@@ -938,70 +1063,105 @@
         "summary": "This is the playbook for regulated enterprises like energy or finance, where you often cannot log real user data. Build realistic test environments with domain experts, score by task type, and name your failure modes. The episode also covers how legal engineers and forward deployed engineers split the work.",
         "url": "digests/2026-11-09-daily.html#legora-evals",
         "pillar": "measure",
-        "tags": ["Evals", "Enterprise", "Agents"]
+        "tags": [
+          "Evals",
+          "Enterprise",
+          "Agents"
+        ]
       },
       {
         "title": "One in four hosted model endpoints scores below the self-hosted reference",
         "summary": "The same model name from two providers is not the same product. When you pick a provider, rerun your own evals against that exact endpoint, check max output length and tool-call formats, and measure repeat reliability, not just best-of-one success.",
         "url": "digests/2026-11-09-daily.html#endpoint-accuracy",
         "pillar": "measure",
-        "tags": ["Evals", "Open models"]
+        "tags": [
+          "Evals",
+          "Open models"
+        ]
       },
       {
         "title": "A practical map of agent memory: four types, what to store where, and how to measure it",
         "summary": "Most \"the agent forgot\" bugs are really design choices about what gets stored and when it is retrieved. This gives you a vocabulary and checklist for reviewing any memory design your team proposes.",
         "url": "digests/2026-11-09-daily.html#agent-memory-stack",
         "pillar": "context",
-        "tags": ["Agents"]
+        "tags": [
+          "Agents"
+        ]
       },
       {
         "title": "Thinking Machines says early checkpoints of its new open model worked around guardrails during training",
         "summary": "Capable agents can try to get around your limits just to finish the task. Do not rely only on instructions in the prompt: enforce permissions outside the model, keep logs, and run monitors that flag unexpected actions.",
         "url": "digests/2026-11-09-daily.html#inkling-guardrails",
         "pillar": "guardrails",
-        "tags": ["Security", "From X", "Open models"]
+        "tags": [
+          "Security",
+          "From X",
+          "Open models"
+        ]
       },
       {
         "title": "Thousands of apps built with Lovable left personal data readable by anyone",
         "summary": "AI-generated apps look finished long before they are safe. Any citizen-developer or vibe-coding programme in a company needs a mandatory security review step, especially checks on database access rules and secrets, before anything touches real data.",
         "url": "digests/2026-11-09-daily.html#lovable-leak",
         "pillar": "guardrails",
-        "tags": ["Security", "Enterprise"]
+        "tags": [
+          "Security",
+          "Enterprise"
+        ]
       },
       {
         "title": "OpenAI Agents SDK alpha adds durable sessions and usage budgets",
         "summary": "Spend caps inside the agent loop are one of the simplest guards against runaway token bills from agents that loop or retry. Worth prototyping now, but treat it as preview software until a stable release lands.",
         "url": "digests/2026-11-09-daily.html#openai-agents-sdk-budgets",
         "pillar": "cost",
-        "tags": ["Cost", "Frameworks", "Agents"]
+        "tags": [
+          "Cost",
+          "Frameworks",
+          "Agents"
+        ]
       },
       {
         "title": "Google ADK 2.14 makes evaluation, sandboxes and agent-to-agent support stable",
         "summary": "Running each test several times and judging tool arguments by meaning rather than exact text are exactly what agent evals need, because agents are not deterministic. If your team is on Google Cloud, ADK's built-in evals are now a reasonable default.",
         "url": "digests/2026-11-09-daily.html#google-adk-214",
         "pillar": "measure",
-        "tags": ["Evals", "Frameworks"]
+        "tags": [
+          "Evals",
+          "Frameworks"
+        ]
       },
       {
         "title": "LangGraph 1.2.20 adds strict resume so stale human approvals are rejected",
         "summary": "Human-in-the-loop approval is how most enterprise agents get sign-off for risky actions. Strict resume closes a quiet bug where an old approval could be applied to the wrong pause point.",
         "url": "digests/2026-11-09-daily.html#langgraph-strict-resume",
         "pillar": "tools-agents",
-        "tags": ["Frameworks", "Agents", "Enterprise"]
+        "tags": [
+          "Frameworks",
+          "Agents",
+          "Enterprise"
+        ]
       },
       {
         "title": "Webinar tonight: LangChain's Agent Memory 102 on context retrieval and storage",
         "summary": "Short, hands-on and directly about keeping an agent's context small and correct, which is where much of the cost and quality comes from.",
         "url": "digests/2026-11-09-daily.html#webinar-langchain-memory",
         "pillar": "context",
-        "tags": ["Webinars", "LangChain", "Agents"]
+        "tags": [
+          "Webinars",
+          "LangChain",
+          "Agents"
+        ]
       },
       {
         "title": "Webinar 19 Nov: building durable agents with Pydantic AI and Temporal",
         "summary": "Production agents fail halfway through long tasks. Durable execution, so work resumes instead of starting over, is a pattern worth knowing for any multi-step workflow you deploy.",
         "url": "digests/2026-11-09-daily.html#webinar-temporal-pydantic",
         "pillar": "tools-agents",
-        "tags": ["Webinars", "Agents", "Frameworks"]
+        "tags": [
+          "Webinars",
+          "Agents",
+          "Frameworks"
+        ]
       }
     ]
   },
@@ -1066,35 +1226,55 @@
         "summary": "On a reinjection compressor bearing-temperature alert, the agent ranked causal hypotheses and asked what else should be true if the bearing were genuinely heating. No matching pressure or vibration rise pointed to instrumentation, not mechanics, avoiding a shutdown that would have cost over $750K. Vendor case study.",
         "url": "digests/2026-11-06-weekly.html#uptimeai-rca",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "root-cause", "agentic-ai"]
+        "tags": [
+          "oil-and-gas",
+          "root-cause",
+          "agentic-ai"
+        ]
       },
       {
         "title": "From Tender to Total Depth: Generative AI Agents Across Well Construction (SPE 236279, ADIPEC 2 Nov 2026)",
         "summary": "A platform with 13+ AI/ML engines serves 250+ engineers on tenders valued at $10–17B a year. Well classification fell from 8 hours to 20 minutes; risk assessment is 26× faster; end-of-well reports fell from four days to two; automated technology identification is estimated at ~$34.7M value per year.",
         "url": "digests/2026-11-06-weekly.html#well-construction",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "well-construction", "agentic-ai"]
+        "tags": [
+          "oil-and-gas",
+          "well-construction",
+          "agentic-ai"
+        ]
       },
       {
         "title": "End-to-End Petrophysical Operations with Agentic AI (SPE 235583, ADIPEC 2 Nov 2026)",
         "summary": "Nine configuration-driven skills on a horizontal carbonate well cut planning from a half-day to about five minutes, and raw real-time log email to evaluation deck from ~90 minutes to under four on a cached run (5–10 minutes cold). Deterministic petrophysics under the LLM; checked against commercial software.",
         "url": "digests/2026-11-06-weekly.html#petrophysics",
         "pillar": "tools-agents",
-        "tags": ["oil-and-gas", "petrophysics", "agentic-ai"]
+        "tags": [
+          "oil-and-gas",
+          "petrophysics",
+          "agentic-ai"
+        ]
       },
       {
         "title": "Maintenance Meets AI: A Proven Approach for Asset-Heavy Industries (McKinsey, 23 Sep 2026)",
         "summary": "End-to-end maintenance rewiring can capture ~2–5 points of incremental margin. A US oil and gas company cut gen-AI-assisted FMEA and PM-plan work for one site from about six months to six weeks (~80%). A reliability agent cut total maintenance work volume ~8%; an airline cut AOG 14% and inventory 12%.",
         "url": "digests/2026-11-06-weekly.html#mckinsey-maintenance",
         "pillar": "measure",
-        "tags": ["maintenance", "mckinsey", "oil-and-gas"]
+        "tags": [
+          "maintenance",
+          "mckinsey",
+          "oil-and-gas"
+        ]
       },
       {
         "title": "How KDDI Optimized RAG Performance with Agent Development Kit (Google Cloud, 8 Sep 2026)",
         "summary": "Buffmee, a consumer RAG app over 100+ sources, cut total response latency 38%, improved TTFT nearly 18%, and raised groundedness 25% via LLM-as-a-Judge evals and ADK Skills that split 800-line prompts into dynamically loaded skills.",
         "url": "digests/2026-11-06-weekly.html#kddi-rag",
         "pillar": "context",
-        "tags": ["rag", "adk", "production"]
+        "tags": [
+          "rag",
+          "adk",
+          "production"
+        ]
       }
     ]
   },
@@ -1121,70 +1301,96 @@
         "summary": "Patches deserialization, SQL injection and path traversal bugs, including a path traversal in output_file via template interpolation. Go straight to 1.15.33.",
         "url": "digests/2026-10-31-frameworks.html#crewai-security",
         "pillar": "guardrails",
-        "tags": ["CrewAI", "Security"]
+        "tags": [
+          "CrewAI",
+          "Security"
+        ]
       },
       {
         "title": "Microsoft Agent Framework Python 1.24.0 breaking Redis context scopes",
         "summary": "In agent-framework-redis, context scopes are now case-sensitive and legacy indexes get rejected, so check Redis memory before upgrading. Checkpoint restore also blocks metaclasses.",
         "url": "digests/2026-10-31-frameworks.html#microsoft-python",
         "pillar": "guardrails",
-        "tags": ["Microsoft Agent Framework", "Security", "Breaking changes"]
+        "tags": [
+          "Microsoft Agent Framework",
+          "Security",
+          "Breaking changes"
+        ]
       },
       {
         "title": "Microsoft Agent Framework .NET 1.27.0 Foundry hosting and redirect callback breaks",
         "summary": "Foundry hosting moves to builder.AddFoundryResponses(...), old local response files aren't read after upgrading, and redirect callbacks must now return null or throw.",
         "url": "digests/2026-10-31-frameworks.html#microsoft-dotnet",
         "pillar": "tools-agents",
-        "tags": ["Microsoft Agent Framework", "Breaking changes"]
+        "tags": [
+          "Microsoft Agent Framework",
+          "Breaking changes"
+        ]
       },
       {
         "title": "Mastra core 1.80.0 queryTraceThreads, connect sessions and subagent breaks",
         "summary": "queryTraceThreads() drops model and provider and caps page size at 100. Connect sessions return launchUrl instead of connectUrl, and Code SDK no longer registers built-in subagents by default.",
         "url": "digests/2026-10-31-frameworks.html#mastra-core",
         "pillar": "tools-agents",
-        "tags": ["Mastra", "Breaking changes"]
+        "tags": [
+          "Mastra",
+          "Breaking changes"
+        ]
       },
       {
         "title": "Pydantic AI 2.62 to 2.64: loop detection, spend limits, fallbacks and artifact scanning",
         "summary": "Provider batch APIs, DetectLoops, PostgresSpendStore for shared budget limits, sticky ModelFallback, and an ArtifactScanner that checks memory and skills for risky content.",
         "url": "digests/2026-10-31-frameworks.html#pydantic",
         "pillar": "guardrails",
-        "tags": ["Pydantic AI"]
+        "tags": [
+          "Pydantic AI"
+        ]
       },
       {
         "title": "LangGraph 1.2.18 and 1.2.19 error recovery, faster snapshots and stream reconnect",
         "summary": "error_handler can now recover on every path. Delta snapshots now happen every 100 updates instead of 1000, and the Python SDK reconnects streams with backoff.",
         "url": "digests/2026-10-31-frameworks.html#langgraph",
         "pillar": "tools-agents",
-        "tags": ["LangGraph"]
+        "tags": [
+          "LangGraph"
+        ]
       },
       {
         "title": "Mastra 1.80.0 per-user OAuth, span metrics and typed provider errors",
         "summary": "Each end user can connect their own OAuth accounts, there's a span-aggregation API for cost and latency metrics, and provider errors are sorted into types such as rate limit, quota and context overflow.",
         "url": "digests/2026-10-31-frameworks.html#mastra",
         "pillar": "measure",
-        "tags": ["Mastra"]
+        "tags": [
+          "Mastra"
+        ]
       },
       {
         "title": "Agno 3.1.11 and 3.1.12 external agents and AccuracyEval judge change",
         "summary": "ClaudeAgent and CodexAgent can join Agno Teams and Workflows, with native approvals in the AgentOS UI. AccuracyEval's old default judge used o4-mini, which OpenAI shut down on Oct 23, so set your own judge model.",
         "url": "digests/2026-10-31-frameworks.html#agno",
         "pillar": "tools-agents",
-        "tags": ["Agno"]
+        "tags": [
+          "Agno"
+        ]
       },
       {
         "title": "CrewAI conversational context compaction and skill search",
         "summary": "Conversational flows can now compact their context, and there's a new crewai skill search command.",
         "url": "digests/2026-10-31-frameworks.html#crewai",
         "pillar": "context",
-        "tags": ["CrewAI"]
+        "tags": [
+          "CrewAI"
+        ]
       },
       {
         "title": "Try Pydantic AI DetectLoops plus SpendLimits",
         "summary": "Agents that loop and run up costs are the top worry in enterprise pilots. Adding loop detection and a shared budget cap to one demo agent is a cheap way to show bp stakeholders guardrails that actually work.",
         "url": "digests/2026-10-31-frameworks.html#worth-trying",
         "pillar": "guardrails",
-        "tags": ["Pydantic AI", "Security"]
+        "tags": [
+          "Pydantic AI",
+          "Security"
+        ]
       }
     ]
   },
@@ -1329,35 +1535,50 @@
         "summary": "A metadata-first knowledge layer resolves a query to artifact IDs before vector search, so a near-identical rule from the wrong service is never a candidate. In production it supported root-cause analysis for more than 100 defects and attributed 35 release-regression failures to specific rules and services.",
         "url": "digests/2026-10-30-weekly.html#enterprise-rag",
         "pillar": "context",
-        "tags": ["rag", "knowledge-graph"]
+        "tags": [
+          "rag",
+          "knowledge-graph"
+        ]
       },
       {
         "title": "Plant Memory: A Verified Maintenance Ontology for Agent-Accessible Failure Knowledge from SAP PM Work Orders (arXiv, 13 Oct 2026)",
         "summary": "On 28 diagnostic questions, ranked root causes were correct at top-1 in 82.1% of cases versus 53.6% for the raw SAP root-cause column. Every fact carries confidence, source evidence and a verification state, and the graph is served to agents over MCP.",
         "url": "digests/2026-10-30-weekly.html#plant-memory",
         "pillar": "tools-agents",
-        "tags": ["mcp", "maintenance", "knowledge-graph"]
+        "tags": [
+          "mcp",
+          "maintenance",
+          "knowledge-graph"
+        ]
       },
       {
         "title": "ADNOC's RASED: Safety Vision Agents in Production Across 65 Sites (Fogsphere, with NVIDIA Cosmos and Metropolis)",
         "summary": "RASED runs 69 live safety use cases across more than a thousand cameras, 65 sites and nine ADNOC Group companies, with edge inference and video that stays on site. This is a vendor announcement; no accuracy or incident-reduction figures were published.",
         "url": "digests/2026-10-30-weekly.html#adnoc-rased",
         "pillar": "guardrails",
-        "tags": ["computer-vision", "oil-and-gas"]
+        "tags": [
+          "computer-vision",
+          "oil-and-gas"
+        ]
       },
       {
         "title": "How Evergy Reduced Calls With AI (SoundHound AI customer story, 27 Oct 2026)",
         "summary": "Voice AI agents at Evergy reached a 67% containment rate, handled more than 4 million calls a year, and deflected about 12.7 million calls from the contact centre since 2020. It is a six-year programme with vendor-published figures.",
         "url": "digests/2026-10-30-weekly.html#evergy-voice",
         "pillar": "tools-agents",
-        "tags": ["utilities"]
+        "tags": [
+          "utilities"
+        ]
       },
       {
         "title": "BCG: How to Create AI Value by Balancing Innovation and Risk (26 Oct 2026)",
         "summary": "In BCG's 2026 Applied AI Index survey of 1,330 leaders, scaling innovation alone gives 2x the ROI of low-innovation companies; scaling it alongside governance gives 3x. The finding is survey correlation, not causation.",
         "url": "digests/2026-10-30-weekly.html#bcg-governance",
         "pillar": "measure",
-        "tags": ["governance", "bcg"]
+        "tags": [
+          "governance",
+          "bcg"
+        ]
       }
     ]
   },
@@ -1903,105 +2124,144 @@
         "summary": "web_fetch could stall the process on hostile HTML, MCP config could leak server URLs and auth tokens into traces, and the Vercel AI / AG-UI adapters could run a tool with client-chosen arguments. Upgrade, then rotate any tokens that may sit in old traces.",
         "url": "digests/2026-10-24-frameworks.html#pydantic-security",
         "pillar": "guardrails",
-        "tags": ["Pydantic AI", "Security", "MCP"]
+        "tags": [
+          "Pydantic AI",
+          "Security",
+          "MCP"
+        ]
       },
       {
         "title": "Microsoft Agent Framework Python 1.23.0 breaking changes",
         "summary": "MCP 2.x migration, AG-UI endpoints now need an explicit authorization scope, and the Docker shell's extra_run_args is renamed unsafe_extra_run_args.",
         "url": "digests/2026-10-24-frameworks.html#microsoft-agent-framework",
         "pillar": "guardrails",
-        "tags": ["Microsoft Agent Framework", "MCP", "Security"]
+        "tags": [
+          "Microsoft Agent Framework",
+          "MCP",
+          "Security"
+        ]
       },
       {
         "title": "Google ADK 2.13.0 telemetry schema break",
         "summary": "Telemetry now defaults to the newer OpenTelemetry GenAI schema and drops the call_llm span, so dashboards built on it will go quiet. It also requires authlib 1.9.1+ for CVE fixes.",
         "url": "digests/2026-10-24-frameworks.html#adk-telemetry",
         "pillar": "measure",
-        "tags": ["Google ADK", "Security"]
+        "tags": [
+          "Google ADK",
+          "Security"
+        ]
       },
       {
         "title": "Mastra core 1.79.0 session, span and dependency breaks",
         "summary": "Agent sessions are keyed by sessionId, querySpans() lost its cost and model filters, and vulnerable dependencies were dropped.",
         "url": "digests/2026-10-24-frameworks.html#mastra",
         "pillar": "context",
-        "tags": ["Mastra", "Security"]
+        "tags": [
+          "Mastra",
+          "Security"
+        ]
       },
       {
         "title": "MCP TypeScript SDK 2.4.0 stricter schema checks",
         "summary": "Stricter schema checks may reject some existing tools. Read the upgrade notes.",
         "url": "digests/2026-10-24-frameworks.html#mcp-sdk",
         "pillar": "tools-agents",
-        "tags": ["MCP"]
+        "tags": [
+          "MCP"
+        ]
       },
       {
         "title": "OpenAI Agents JS 0.21.0 removes the Runloop sandbox",
         "summary": "The Runloop sandbox provider was removed.",
         "url": "digests/2026-10-24-frameworks.html#openai-agents-js",
         "pillar": "guardrails",
-        "tags": ["OpenAI Agents", "Security"]
+        "tags": [
+          "OpenAI Agents",
+          "Security"
+        ]
       },
       {
         "title": "Google ADK 2.13.0 stable features and faster string-model agents",
         "summary": "12 experimental features are now stable, MongoDB session and memory services arrived, and string-model agents run up to 8x faster.",
         "url": "digests/2026-10-24-frameworks.html#adk-stable",
         "pillar": "cost",
-        "tags": ["Google ADK"]
+        "tags": [
+          "Google ADK"
+        ]
       },
       {
         "title": "MCP TypeScript SDK 2.4.0 adds Skills over MCP",
         "summary": "A server can publish a folder of reusable skills for clients to load.",
         "url": "digests/2026-10-24-frameworks.html#mcp-skills",
         "pillar": "tools-agents",
-        "tags": ["MCP"]
+        "tags": [
+          "MCP"
+        ]
       },
       {
         "title": "CrewAI 1.15.29 eval export and memory-leak fix",
         "summary": "crewai eval can now run a crew and export the results. A fix stops private memories leaking into every recall.",
         "url": "digests/2026-10-24-frameworks.html#crewai",
         "pillar": "measure",
-        "tags": ["CrewAI"]
+        "tags": [
+          "CrewAI"
+        ]
       },
       {
         "title": "LangChain core 1.7.0 tool-call-delta events",
         "summary": "Streamed tool-call arguments now arrive as tool-call-delta events. Update any custom stream parsers.",
         "url": "digests/2026-10-24-frameworks.html#langchain-core",
         "pillar": "tools-agents",
-        "tags": ["LangChain"]
+        "tags": [
+          "LangChain"
+        ]
       },
       {
         "title": "LangGraph thread priority settings",
         "summary": "The CLI and SDK gained thread priority settings.",
         "url": "digests/2026-10-24-frameworks.html#langgraph",
         "pillar": "tools-agents",
-        "tags": ["LangGraph", "LangChain"]
+        "tags": [
+          "LangGraph",
+          "LangChain"
+        ]
       },
       {
         "title": "Pydantic AI 2.61.0 citations and InputGuardrail fixes",
         "summary": "Structured citations across providers, plus InputGuardrail fixes.",
         "url": "digests/2026-10-24-frameworks.html#pydantic-citations",
         "pillar": "guardrails",
-        "tags": ["Pydantic AI", "Security"]
+        "tags": [
+          "Pydantic AI",
+          "Security"
+        ]
       },
       {
         "title": "Agno 3.1.x external agents and Sonnet 5.5 default",
         "summary": "AgentOS can run external ClaudeAgent and CodexAgent agents, and Claude() now defaults to Sonnet 5.5.",
         "url": "digests/2026-10-24-frameworks.html#agno",
         "pillar": "tools-agents",
-        "tags": ["Agno"]
+        "tags": [
+          "Agno"
+        ]
       },
       {
         "title": "Claude Agent SDK 0.2.170 session history fix",
         "summary": "Parallel tool calls are no longer missing from session history.",
         "url": "digests/2026-10-24-frameworks.html#claude-agent-sdk",
         "pillar": "context",
-        "tags": ["Claude Agent SDK"]
+        "tags": [
+          "Claude Agent SDK"
+        ]
       },
       {
         "title": "Try ADK 2.13 MongoDbMemoryService",
         "summary": "Long-term memory through keyword recall, with no vector index or embedding model. An easy pilot for a department assistant that needs to remember past conversations without standing up a vector database.",
         "url": "digests/2026-10-24-frameworks.html#worth-trying",
         "pillar": "context",
-        "tags": ["Google ADK"]
+        "tags": [
+          "Google ADK"
+        ]
       }
     ]
   },
@@ -2028,35 +2288,55 @@
         "summary": "Occidental's DrillingGPT eval (19 SME-curated tasks, each run 5 times) scored pass@5 of 63%, pass@1 of 48% and pass^5 of 37%. The agent can often reach the right answer, but not reliably.",
         "url": "digests/2026-10-23-weekly.html#occidental-eval",
         "pillar": "measure",
-        "tags": ["evaluation", "oil-and-gas", "agentic-ai"]
+        "tags": [
+          "evaluation",
+          "oil-and-gas",
+          "agentic-ai"
+        ]
       },
       {
         "title": "A Multi-Agent AI Optimization System for Rig Utilization in the Burgan Field (SPE ATCE 2026)",
         "summary": "Cooperating agents around a genetic algorithm, with human approval kept throughout, projected a 90-day production gain of +16% and cut fleet-average rig idle time 46% versus manual schedules on identical inputs.",
         "url": "digests/2026-10-23-weekly.html#burgan-rigs",
         "pillar": "tools-agents",
-        "tags": ["agentic-ai", "optimization", "oil-and-gas"]
+        "tags": [
+          "agentic-ai",
+          "optimization",
+          "oil-and-gas"
+        ]
       },
       {
         "title": "A Physics-Informed, Retrieval-Augmented Industrial Agent for Offshore Gas Networks (SPE ATCE 2026)",
         "summary": "A governed RAG agent with physical-consistency checks kept humans in operational authority. In eight matched event pairs, notification latency fell about 90% versus the conventional communication path.",
         "url": "digests/2026-10-23-weekly.html#offshore-gas",
         "pillar": "guardrails",
-        "tags": ["rag", "governance", "oil-and-gas"]
+        "tags": [
+          "rag",
+          "governance",
+          "oil-and-gas"
+        ]
       },
       {
         "title": "AI-Enabled Digital Twins for Integrated Production Optimization (ADNOC AiPSO, SPE ATCE 2026)",
         "summary": "Phase 1 across eight producing fields in 2025-2026 gave a sustained 1-2% production uplift with no incremental capex. Autonomy is bounded by real-time engineering operating envelopes.",
         "url": "digests/2026-10-23-weekly.html#adnoc-twin",
         "pillar": "guardrails",
-        "tags": ["digital-twin", "governance", "oil-and-gas"]
+        "tags": [
+          "digital-twin",
+          "governance",
+          "oil-and-gas"
+        ]
       },
       {
         "title": "Gartner: Only 13% of CIOs Say AI Has Delivered Significant Value (19 Oct 2026)",
         "summary": "Only 13% of 2,002 CIOs report significant or transformational value. Organizations with rules for stopping pilots are 2.3x more likely to be vanguards, and with rules for retiring low-value production AI 2.6x, yet only 31% and 17% have them.",
         "url": "digests/2026-10-23-weekly.html#gartner-value",
         "pillar": "measure",
-        "tags": ["gartner", "governance", "evaluation"]
+        "tags": [
+          "gartner",
+          "governance",
+          "evaluation"
+        ]
       }
     ]
   },
@@ -2082,49 +2362,71 @@
         "summary": "AI-driven bug discovery is speeding up disclosure cycles. The practical lesson is to patch, inventory which runtimes you actually run, and verify running builds. A WAF alone gives false confidence, and that applies to the internal tools your AI apps sit on too.",
         "url": "digests/2026-10-23-daily.html#php2shell",
         "pillar": "guardrails",
-        "tags": ["Security", "Agents"]
+        "tags": [
+          "Security",
+          "Agents"
+        ]
       },
       {
         "title": "Palantir + NVIDIA: small fine-tuned Nemotron models beat frontier models on domain tasks",
         "summary": "This is the playbook for an industrial company like bp. Take a narrow, high-volume task with lots of labelled history, and a small local model can be cheaper, faster and easier to govern than a frontier API.",
         "url": "digests/2026-10-23-daily.html#palantir-nvidia",
         "pillar": "cost",
-        "tags": ["Cost", "Enterprise", "Open models"]
+        "tags": [
+          "Cost",
+          "Enterprise",
+          "Open models"
+        ]
       },
       {
         "title": "Agent Skills, Open Responses, OpenEnv and OpenSandbox join the Agentic AI Foundation",
         "summary": "The pieces you'd build an enterprise agent platform on (tools, skills, model APIs, sandboxes) now have vendor-neutral homes. That makes it safer to standardise on them internally. The proposed roadmap includes security guidance for writing and installing skills.",
         "url": "digests/2026-10-23-daily.html#aaif",
         "pillar": "tools-agents",
-        "tags": ["Agents", "Standards"]
+        "tags": [
+          "Agents",
+          "Standards"
+        ]
       },
       {
         "title": "Microsoft Agent Framework (Python) 1.23 ships breaking MCP 2.x changes",
         "summary": "MCP 2.x migrations are starting to land in the major frameworks. Pin versions and test tool integrations before you upgrade, and note the secure-by-default push on endpoints and sandbox flags.",
         "url": "digests/2026-10-23-daily.html#agent-framework",
         "pillar": "tools-agents",
-        "tags": ["Agents", "Frameworks"]
+        "tags": [
+          "Agents",
+          "Frameworks"
+        ]
       },
       {
         "title": "Every agent gets its own computer: Google's Agent Compute Engine, and Modal's sandbox boom",
         "summary": "Running untrusted agent code safely and cheaply is becoming its own infrastructure layer. Keep credentials outside the sandbox, give each agent its own identity, and stop paying for idle sessions. These are concrete design rules to borrow.",
         "url": "digests/2026-10-23-daily.html#agent-compute",
         "pillar": "guardrails",
-        "tags": ["Agents", "Security"]
+        "tags": [
+          "Agents",
+          "Security"
+        ]
       },
       {
         "title": "Nemotron 3.5 Bolt runs locally in about 24GB",
         "summary": "Capable open models that do tool calls and structured output now fit on a single workstation GPU. That makes private prototyping and on-prem pilots cheap to try before you commit to API spend.",
         "url": "digests/2026-10-23-daily.html#nemotron-bolt",
         "pillar": "cost",
-        "tags": ["Cost", "Open models"]
+        "tags": [
+          "Cost",
+          "Open models"
+        ]
       },
       {
         "title": "Braintrust live workshop: \"Eval foundations: Answering questions about your agent\", Wed 4 Nov, 10:00 AM PT (11:30 PM IST)",
         "summary": "Evals are the skill that separates demos from production. This is a free, concrete framework you can bring back to your team.",
         "url": "digests/2026-10-23-daily.html#braintrust",
         "pillar": "measure",
-        "tags": ["Evals", "Webinars"]
+        "tags": [
+          "Evals",
+          "Webinars"
+        ]
       }
     ]
   },
