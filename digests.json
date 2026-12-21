@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-21",
+    "type": "google-research",
+    "title": "Google Research: research roundup, 21 Dec 2026",
+    "summary": "From Google Research's LinkedIn showcase, about 10 to 19 Dec 2026. Model Specializer uses an autonomous agent to customize foundation models (improving 76% of runs), Deep Review verifies technical documents with a multi-agent harness, and Gemini-assisted teams closed two decades of open math problems (including a Lean 4-verified symmetric q-stability proof) plus a 35-year hash table randomness proof. Also covers Google Research's 2026 year in review, Outbreak Resilience with Google Earth AI, the HG008 pancreatic cancer genome benchmark, 1M+ AI eye screenings, two NeurIPS 2026 Best Papers, and EU search data privacy.",
+    "url": "digests/2026-12-21-google-research.html",
+    "readingTime": "7 min read",
+    "tags": [
+      "Google Research",
+      "Research",
+      "Agents",
+      "Math",
+      "Health",
+      "Earth AI",
+      "Privacy"
+    ],
+    "pillar": "tools-agents"
+  },
+  {
+    "date": "2026-12-21",
     "type": "langchain",
     "title": "LangChain updates, 21 Dec 2026",
     "summary": "From LangChain's LinkedIn since the 7 December page: raven-1 (LangChain's first model for 5M-token trace evals at 1/450th the cost), LangSmith Managed Agents and six persistent-agent patterns, Engine in Slack and rebuilt LangSmith Chat, tool search middleware and 42% cost cuts via model routing, Deep Agents benchmarks and protein binder design, and the 2027 State of Agent Engineering report.",

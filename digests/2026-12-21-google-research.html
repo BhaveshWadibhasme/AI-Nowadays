@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Research: research roundup, 21 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="From Google Research's LinkedIn showcase, about 10 to 19 Dec 2026. Model Specializer uses an autonomous agent to customize foundation models (improving 76% of runs), Deep Review verifies technical documents with a multi-agent harness, and Gemini-assisted teams closed two decades of open math problems (including a Lean 4-verified symmetric q-stability proof) plus a 35-year hash table randomness proof. Also covers Google Research's 2026 year in review, Outbreak Resilience with Google Earth AI, the HG008 pancreatic cancer genome benchmark, 1M+ AI eye screenings, two NeurIPS 2026 Best Papers, and EU search data privacy.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-google-research.html">
+<meta property="og:title" content="Google Research: research roundup, 21 Dec 2026">
+<meta property="og:description" content="From Google Research's LinkedIn showcase, about 10 to 19 Dec 2026. Model Specializer uses an autonomous agent to customize foundation models (improving 76% of runs), Deep Review verifies technical documents with a multi-agent harness, and Gemini-assisted teams closed two decades of open math problems (including a Lean 4-verified symmetric q-stability proof) plus a 35-year hash table randomness proof. Also covers Google Research's 2026 year in review, Outbreak Resilience with Google Earth AI, the HG008 pancreatic cancer genome benchmark, 1M+ AI eye screenings, two NeurIPS 2026 Best Papers, and EU search data privacy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-google-research.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Google Research: research roundup, 21 Dec 2026">
+<meta name="twitter:description" content="From Google Research's LinkedIn showcase, about 10 to 19 Dec 2026. Model Specializer uses an autonomous agent to customize foundation models (improving 76% of runs), Deep Review verifies technical documents with a multi-agent harness, and Gemini-assisted teams closed two decades of open math problems (including a Lean 4-verified symmetric q-stability proof) plus a 35-year hash table randomness proof. Also covers Google Research's 2026 year in review, Outbreak Resilience with Google Earth AI, the HG008 pancreatic cancer genome benchmark, 1M+ AI eye screenings, two NeurIPS 2026 Best Papers, and EU search data privacy.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#google-research">← All Google Research updates</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+          <p class="kicker">On this page</p>
+          <a href="#overview">Overview</a>
+          <a href="#model-specializer">Model Specializer</a>
+          <a href="#deep-review">Deep Review</a>
+          <a href="#math-milestones">Gemini math milestones</a>
+          <a href="#symmetric-q-stability">Symmetric q-stability</a>
+          <a href="#hash-tables">Hash tables &amp; randomness</a>
+          <a href="#eu-privacy">EU search data privacy</a>
+          <a href="#year-in-review">2026 year in review</a>
+          <a href="#outbreak-resilience">Outbreak Resilience</a>
+          <a href="#cancer-benchmark">Pancreatic cancer HG008</a>
+          <a href="#eye-screenings">1M+ AI eye screenings</a>
+          <a href="#neurips-best-papers">NeurIPS Best Papers</a>
+          <a href="#global-impact">Floods, policy &amp; AI Collaboratives</a>
+          <a href="#trend-watch">Trend watch</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-google-research">Google Research</span>
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <span>7 min read</span>
+        </div>
+        <h1>Google Research: research roundup, 21 Dec 2026</h1>
+        <div class="tag-row">
+          <span class="tag">Google Research</span>
+          <span class="tag">Research</span>
+          <span class="tag">Agents</span>
+          <span class="tag">Math</span>
+          <span class="tag">Health</span>
+          <span class="tag">Earth AI</span>
+          <span class="tag">Privacy</span>
+        </div>
+        <section id="overview" class="lede-card" data-section>
+          <p>From Google Research&#x27;s LinkedIn showcase, about 10 to 19 Dec 2026. Dates on each item are approximate. Model Specializer uses an autonomous agent to help domain experts customize foundation models, improving performance in 76% of runs. Deep Review introduces a multi-agent verification harness for technical papers and design docs. In math and computer science theory, Gemini-assisted teams resolved long-standing open problems—including a Lean 4-verified proof of the symmetric q-stability conjecture—while researchers also proved a 35-year open problem showing hash tables require randomness. The two weeks also brought Google Research&#x27;s 2026 year in review, the Outbreak Resilience initiative with Google Earth AI, the HG008 pancreatic cancer genome benchmark, 1M+ AI diabetic retinopathy screenings, two NeurIPS 2026 Best Paper Awards, EU search data privacy analysis, and global impact updates. Pure NeurIPS booth and event promos are left out.</p>
+          <div class="links">
+            <a class="link-btn" href="https://www.linkedin.com/showcase/googleresearch/posts/?feedView=all"><span>Google Research on LinkedIn</span><span class="url">https://www.linkedin.com/showcase/googleresearch/posts/?feedView=all</span></a>
+          </div>
+        </section>
+
+        <section id="model-specializer" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Agents · about 19 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Model Specializer: autonomous agent for customizing foundation models</h3>
+            <p>Google Research introduced Model Specializer, an experimental autonomous agent system built to help domain experts customize foundation models without getting stuck in manual ML prototyping bottlenecks. Across core benchmarks, the system improved performance in 76% of runs.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Turning model customization into an automated agent loop lets subject-matter experts iterate on domain-specific tasks faster, instead of waiting on bespoke ML engineering cycles for every adaptation.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7539736837721030656"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7539736837721030656</span></a>
+              <a class="link-btn" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"><span>Read full story</span><span class="url">https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="deep-review" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Verification · about 19 Dec</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>Deep Review: multi-agent verification for technical documents</h3>
+            <p>On the Google Research Podcast, host Sinéad Bovell spoke with Google Research scientist Rajesh Jayaram about Deep Review, a multi-agent harness designed to verify technical documents, surface logical gaps, and catch subtle errors before work moves forward. In early trials with authors at STOC, 15% of respondents reported Deep Review caught a major mathematical error that took over an hour to fix—including mistakes that could invalidate results.</p>
+            <p>Because it works as a harness over models rather than a single narrow model, Deep Review has also been tested on engineering design docs, legal text, and a 70-page home inspection report. Built with stateless inference for privacy, the work focuses on pushing verification reliability from 79% toward 99% and exploring iterative prover-verifier workflows.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>As AI makes drafting papers and design docs much faster, review becomes the bottleneck. A multi-agent verification harness that reliably flags serious logic errors before human review directly raises the bar for trustworthy engineering and science.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7539728613231857665"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7539728613231857665</span></a>
+              <a class="link-btn" href="https://www.youtube.com/watch?v=BvZiQMHNfzc"><span>Read full story</span><span class="url">https://www.youtube.com/watch?v=BvZiQMHNfzc</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="math-milestones" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19L20 5M7 5h12v12"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Math · about 19 Dec</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Mathematical proof discovery with Gemini</h3>
+            <p>Google Research shared a roundup of recent milestones where AI contributed to open problems across mathematics—spanning number theory, algorithmic economics, game theory, learning theory, combinatorics, and complexity.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Progress across six distinct math fields shows AI proof discovery is moving past one-off stunts into a repeatable research workflow when paired with human mathematicians and formal checkers.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7539794736405061632"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7539794736405061632</span></a>
+              <a class="link-btn" href="https://research.google/blog/mathematical-proof-discovery-with-gemini/"><span>Read full story</span><span class="url">https://research.google/blog/mathematical-proof-discovery-with-gemini/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="symmetric-q-stability" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Math · about 12 Dec</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>Symmetric q-stability conjecture solved and machine-checked in Lean 4</h3>
+            <p>Using agent systems (mainly Stellar Colosseum and Antigravity /teamwork) alongside Gemini 4 Neon models and human experts, researchers announced a complete, formally verified resolution of the symmetric q-stability conjecture for balanced Boolean functions across the full sharp range q ∈ [1/2, 9] and every correlation ρ ∈ [-1, 1].</p>
+            <p>Proving dictator optimality at both endpoints resolves over two decades of open problems in discrete harmonic analysis and information theory—including the 2005 Mossel–O&#x27;Donnell &quot;coin flipping from a cosmic source&quot; problem up to its sharp ceiling q = 9 and the sharp lower threshold q = 1/2. The entire proof and every numerical certificate are machine-checked end-to-end in Lean 4 with zero <code>sorry</code>, zero <code>native_decide</code>, and only Lean&#x27;s three standard axioms, with the codebase released openly.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Pairing multi-agent search with an open, end-to-end Lean 4 proof removes the trust gap: anyone can mechanically verify every step rather than taking an AI-generated argument on faith.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7537211000195055616"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7537211000195055616</span></a>
+              <a class="link-btn" href="https://arxiv.org/abs/2612.11578"><span>Read full story</span><span class="url">https://arxiv.org/abs/2612.11578</span></a>
+              <a class="link-btn" href="https://github.com/google-research/symmetric-q-stability-lean"><span>Lean 4 repo</span><span class="url">https://github.com/google-research/symmetric-q-stability-lean</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="hash-tables" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">CS theory · about 16 Dec</p>
+            </div>
+            <h3>35-year CS open problem solved: hash tables provably need randomness</h3>
+            <p>Researchers solved a classic 35-year open problem ranked Problem 1 on Thorup and Pătraşcu&#x27;s list of open derandomization questions in theoretical computer science (outside RP = P): hash tables provably cannot be derandomized without paying a steep price.</p>
+            <p>The paper proves that no deterministic data structure using linear memory can achieve constant-time O(1) inserts and lookups, not even amortized. If you force O(1) lookups deterministically, inserts blow up to polynomial time.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Hash tables sit underneath almost every production program. Settling this question draws a hard mathematical line on what deterministic data structures can ever achieve with linear memory.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7538688682153787396"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7538688682153787396</span></a>
+              <a class="link-btn" href="https://arxiv.org/abs/2612.15100"><span>Read full story</span><span class="url">https://arxiv.org/abs/2612.15100</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="eu-privacy" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Privacy · about 19 Dec</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Privacy risks in Europe&#x27;s search data sharing mandate</h3>
+            <p>Google Research published an evaluation of the European Commission&#x27;s search data sharing mandate, warning that it poses severe privacy risks for millions of users in Europe. The team argues that safe data sharing requires established, peer-reviewed privacy frameworks tested continuously as AI capabilities evolve.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Stronger AI makes re-identifying &quot;anonymized&quot; query logs easier than older rules assumed, so privacy frameworks for shared datasets have to be stress-tested against modern models.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7539818615689121792"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7539818615689121792</span></a>
+              <a class="link-btn" href="https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"><span>Read full story</span><span class="url">https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="year-in-review" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Roundup · about 17 Dec</p>
+            </div>
+            <h3>Google Research 2026 year in review</h3>
+            <p>Google Research and VP Yossi Matias published their 2026 year-in-review, highlighting agentic science tools (Co-Scientist and Empirical Research Assistance in Nature, plus Deep Review), a complete map of the male fruit fly brain with HHMI Janelia, and quantum milestones on Willow (contextuality on the cover of Science, 40× error reduction in magic states, and Google&#x27;s first on-premises commercial quantum computer to be sited at MIT).</p>
+            <p>On societal and enterprise impact, the recap points to Google Earth AI, Groundsource for predicting urban flash floods up to 24 hours ahead, FireSat&#x27;s first three operational satellites, MedGemma 2 (following 10M+ MedGemma downloads), AMIE in Nature and The Lancet, zero-shot TimesFM and TabFM models, agentic RAG, and developer tools /teamwork and /boost in Google Antigravity.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>A handy map of what actually graduated from research papers into operational tools in 2026—from open health models and satellites to time-series/tabular foundation models and coding agents.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7539100638832517120"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7539100638832517120</span></a>
+              <a class="link-btn" href="https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/"><span>Read full story</span><span class="url">https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="outbreak-resilience" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Health &amp; Earth AI · about 17 Dec</p>
+              <a class="pillar-tag tone-chain" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>Outbreak Resilience initiative and Google Earth AI early access</h3>
+            <p>Google launched the Outbreak Resilience initiative and expanded early access to Google Earth AI. Evaluated with partners including the World Health Organization, Cooper/Smith, and Oxford&#x27;s Pandemic Sciences Institute, the tools combine planetary data and geospatial reasoning with Gemini inside local public health workflows so teams can anticipate disease surges earlier.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Joining geospatial/environmental signals with local health records is a concrete example of grounding AI in domain-specific external context so teams can act ahead of a surge rather than after it.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7539096337360007169"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7539096337360007169</span></a>
+              <a class="link-btn" href="https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/"><span>Read full story</span><span class="url">https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="cancer-benchmark" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3c0 5 8 5 8 10s-8 5-8 10M16 3c0 5-8 5-8 10s8 5 8 10"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Health &amp; Genomics · about 12 Dec</p>
+            </div>
+            <h3>HG008: first near-complete pancreatic cancer genome benchmark</h3>
+            <p>Working with NIST and the Genome in a Bottle Consortium, Google researchers applied DeepSomatic to help build HG008, the first near-complete pancreatic cancer genome benchmark. This open benchmark resolves more than 8,000 previously inaccessible somatic mutations, including complex variations in repetitive DNA regions and sequences missing from standard reference genomes. The post also notes Google DeepMind&#x27;s new three-year postdoctoral AI fellowship hosted at the Cancer Research UK Scotland Institute.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Better open benchmarks in hard-to-read parts of tumor DNA give every cancer research lab a sharper yardstick for finding mutations and testing new therapeutic targets.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537266783322341376"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7537266783322341376</span></a>
+              <a class="link-btn" href="https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/"><span>Read full story</span><span class="url">https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="eye-screenings" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Health · about 12 Dec</p>
+            </div>
+            <h3>10 years of AI diabetic retinopathy screening: over 1 million screenings</h3>
+            <p>Marking ten years since its landmark 2016 JAMA paper on detecting diabetic retinopathy with machine learning, Google Research traced how the research evolved into a licensed AI model adapted by third-party clinical partners—now past one million screenings across India, Thailand, and Australia.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>A rare decade-long look at what it actually takes to move a medical AI paper from a benchmark result into licensed clinical deployments at scale.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7537237759464448000"><span>View on LinkedIn</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7537237759464448000</span></a>
+              <a class="link-btn" href="https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/"><span>Read full story</span><span class="url">https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="neurips-best-papers" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Awards · about 11 Dec</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>Two NeurIPS 2026 Best Paper Awards</h3>
+            <p>Google Research co-authored two NeurIPS 2026 Best Paper Award winners: <em>Active Continuous-Score Occupancy Modeling</em> (Lauren Harrell, Timm Haucke &amp; co-authors), which cuts wildlife review time by up to 3.7×, and <em>Scale-Sensitive Shattering</em> (Yishay Mansour, Shay Moran &amp; co-authors), which resolves a classic learning theory open problem to guide generative AI evaluation.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>One paper speeds up real-world conservation monitoring by nearly 4×, while the other gives generative AI evaluation stronger theoretical footing.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536212201548914688"><span>View on LinkedIn (Occupancy)</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7536212201548914688</span></a>
+              <a class="link-btn" href="https://research.google/conferences-and-events/google-at-neurips-2026-atlanta/"><span>Read full story (Atlanta)</span><span class="url">https://research.google/conferences-and-events/google-at-neurips-2026-atlanta/</span></a>
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7536184602227474432"><span>View on LinkedIn (Shattering)</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7536184602227474432</span></a>
+              <a class="link-btn" href="https://research.google/conferences-and-events/google-at-neurips-2026-paris/"><span>Read full story (Paris)</span><span class="url">https://research.google/conferences-and-events/google-at-neurips-2026-paris/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="global-impact" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Earth AI &amp; Society · about 10–12 Dec</p>
+            </div>
+            <h3>WMO flood forecasting pilot, South Africa&#x27;s Policy Compass, and AI Collaboratives</h3>
+            <p>Three field-focused updates rounded out the fortnight: Google shared lessons from a three-year flood forecasting pilot with the World Meteorological Organization (WMO) and national hydrological agencies in Czechia, Nigeria, Uruguay, and Viet Nam, detailing how partner feedback shaped its open-source tools. In Pretoria, Google Research launched a two-year living-lab partnership with The Presidency of South Africa and Stellenbosch University to co-design <em>Policy Compass</em>—using public data, traceable sources, and Google Earth AI geospatial models to help policymakers test draft policies.</p>
+            <p>Separately, Google announced two new AI Collaboratives in Health and Accessibility, building on two years of Wildfires and Food Security work (with partners such as Watch Duty, UC San Diego&#x27;s Wildfire Commons, and TomorrowNow) backed by over $100 million from Google.org.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>These programs test AI in messy operational environments—local river agencies, national policy labs, and wildfire responders—where traceability and partner feedback matter as much as model accuracy.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:share:7536196547324289024"><span>View on LinkedIn (WMO floods)</span><span class="url">https://www.linkedin.com/feed/update/urn:li:share:7536196547324289024</span></a>
+              <a class="link-btn" href="https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"><span>Read full story (WMO)</span><span class="url">https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/</span></a>
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536466220691292161"><span>View on LinkedIn (Policy Compass)</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7536466220691292161</span></a>
+              <a class="link-btn" href="https://blog.google/intl/en-africa/driving-homegrown-ai-innovation-across-south-africa/"><span>Read full story (Policy Compass)</span><span class="url">https://blog.google/intl/en-africa/driving-homegrown-ai-innovation-across-south-africa/</span></a>
+              <a class="link-btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536166256635260929"><span>View on LinkedIn (AI Collaboratives)</span><span class="url">https://www.linkedin.com/feed/update/urn:li:ugcPost:7536166256635260929</span></a>
+              <a class="link-btn" href="https://blog.google/company-news/outreach-and-initiatives/google-org/ai-collaboratives-updates/"><span>Read full story (AI Collaboratives)</span><span class="url">https://blog.google/company-news/outreach-and-initiatives/google-org/ai-collaboratives-updates/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="trend-watch" class="panel trend" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Trend watch</h2>
+          <p>Verification is becoming the real multiplier for AI-generated work. Deep Review focuses on catching major logical errors in papers and design docs before humans spend hours reviewing them, and the symmetric q-stability proof was machine-checked end-to-end in Lean 4 with zero gaps—turning agentic math from plausible drafts into guaranteed results. At the same time, agent loops are moving closer to domain experts via Model Specializer, while Google Earth AI and open health datasets (Outbreak Resilience, HG008, WMO flood pilots, Policy Compass) show a steady push to wire foundation models into public-sector and clinical workflows with traceable evidence.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
