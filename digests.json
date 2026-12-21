@@ -1,5 +1,126 @@
 [
   {
+    "date": "2026-12-21",
+    "type": "daily",
+    "title": "AI digest: two weeks ending 21 Dec 2026",
+    "summary": "Faster, cheaper frontier models arrived (GPT-6.3 Astra, Gemini Helium, real-time Skydive computer use), but the bigger shift is enterprise plumbing: Databricks open-sourced Unity Ontology for governed context, LangChain built raven-1 for 5M-token trace evals, and decision models emerged as fast security bouncers.",
+    "url": "digests/2026-12-21-daily.html",
+    "readingTime": "7 min read",
+    "tags": [
+      "Models",
+      "Agents",
+      "Frameworks",
+      "Enterprise",
+      "MCP",
+      "From X",
+      "LangChain",
+      "Webinars"
+    ],
+    "items": [
+      {
+        "title": "Databricks open-sources Unity Ontology as a shared context layer",
+        "summary": "An open, governed context layer over MCP lets you define business meaning once instead of rebuilding fragile retrieval glue for every new agent.",
+        "url": "digests/2026-12-21-daily.html#unity-ontology",
+        "pillar": "context",
+        "tags": [
+          "Enterprise",
+          "MCP"
+        ]
+      },
+      {
+        "title": "LlamaIndex ships OCRia-1.7 (90+ on ParseBench-2) and cuts LlamaParse credit prices",
+        "summary": "Stronger chart, merged-table, and handwriting extraction at lower credit pricing directly lifts RAG quality on messy enterprise documents.",
+        "url": "digests/2026-12-21-daily.html#ocria-1-7",
+        "pillar": "context",
+        "tags": [
+          "Frameworks"
+        ]
+      },
+      {
+        "title": "LangChain's raven-1 grades 5M-token agent runs at 1/450th the cost",
+        "summary": "Cheap full-trace evaluation (90% of Opus 5.5 accuracy at ~1/450th the cost) lets teams grade 100% of production agent runs instead of spot-checking tiny samples.",
+        "url": "digests/2026-12-21-daily.html#raven-1",
+        "pillar": "measure",
+        "tags": [
+          "LangChain",
+          "Agents"
+        ]
+      },
+      {
+        "title": "LlamaIndex BackOfficeBench: frontier models still struggle with multi-day office work",
+        "summary": "Even the top model completed full sequences at only 5 of 20 simulated companies—a realistic benchmark for scoping human checkpoints in enterprise workflows.",
+        "url": "digests/2026-12-21-daily.html#backofficebench",
+        "pillar": "measure",
+        "tags": [
+          "Frameworks",
+          "Enterprise"
+        ]
+      },
+      {
+        "title": "Decision models as fast agent bouncers: Gemini leads, Jev leaks, Clef costs double",
+        "summary": "Calibrated yes/no decision models verify tool calls in milliseconds instead of paying for a full frontier LLM judge on every step.",
+        "url": "digests/2026-12-21-daily.html#decision-models",
+        "pillar": "guardrails",
+        "tags": [
+          "Agents",
+          "Enterprise"
+        ]
+      },
+      {
+        "title": "Google DeepMind releases Gemini Titanium for frontier cyber defense",
+        "summary": "Purpose-built defensive models with SOTA scores on CWE-Bench v2 and WebExploitBench v1.2 are moving into practical code-patching and security pipelines.",
+        "url": "digests/2026-12-21-daily.html#gemini-titanium",
+        "pillar": "guardrails",
+        "tags": [
+          "Models",
+          "From X"
+        ]
+      },
+      {
+        "title": "Anthropic speeds up FlashProve 30x for verifiable AI inference",
+        "summary": "Cryptographic proofs that a provider ran the promised model and applied its safeguards—now up to 3,680 tokens/sec—point toward audit-ready hosted AI.",
+        "url": "digests/2026-12-21-daily.html#flashprove",
+        "pillar": "guardrails",
+        "tags": [
+          "Enterprise",
+          "From X"
+        ]
+      },
+      {
+        "title": "LangChain launches LangSmith Managed Agents for persistent background work",
+        "summary": "Built-in memory, schedules, auth, sandboxes, and crash recovery let engineers spend time on domain logic and evals instead of agent infrastructure plumbing.",
+        "url": "digests/2026-12-21-daily.html#managed-agents",
+        "pillar": "tools-agents",
+        "tags": [
+          "LangChain",
+          "Agents",
+          "Frameworks"
+        ]
+      },
+      {
+        "title": "OpenAI ships Skydive (now on Mac & Windows) and full-duplex GPT-Live-1.2",
+        "summary": "Continuous-video computer use (10x–26x faster) and full-duplex voice/video APIs unlock legacy enterprise apps that lack clean APIs.",
+        "url": "digests/2026-12-21-daily.html#skydive-live",
+        "pillar": "tools-agents",
+        "tags": [
+          "Agents",
+          "Models",
+          "From X"
+        ]
+      },
+      {
+        "title": "GPT-6.3 Astra and Gemini Helium push down cost per completed task",
+        "summary": "Routing high-volume steps to a fast workhorse like Helium and saving a persistent frontier model like Astra for hard reasoning is now the standard cost pattern.",
+        "url": "digests/2026-12-21-daily.html#astra-helium",
+        "pillar": "cost",
+        "tags": [
+          "Models",
+          "Enterprise"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-12",
     "type": "frameworks",
     "title": "Agent frameworks roundup — 28 Nov to 12 Dec 2026",

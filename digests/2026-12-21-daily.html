@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI digest: two weeks ending 21 Dec 2026 · AI Nowdays</title>
+<meta name="description" content="Faster, cheaper frontier models arrived (GPT-6.3 Astra, Gemini Helium, real-time Skydive computer use), but the bigger shift is enterprise plumbing: open context layers, million-token trajectory evals, and lightweight security bouncers.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-daily.html">
+<meta property="og:title" content="AI digest: two weeks ending 21 Dec 2026">
+<meta property="og:description" content="Faster, cheaper frontier models arrived (GPT-6.3 Astra, Gemini Helium, real-time Skydive computer use), but the bigger shift is enterprise plumbing: open context layers, million-token trajectory evals, and lightweight security bouncers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-21-daily.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI digest: two weeks ending 21 Dec 2026">
+<meta name="twitter:description" content="Faster, cheaper frontier models arrived (GPT-6.3 Astra, Gemini Helium, real-time Skydive computer use), but the bigger shift is enterprise plumbing: open context layers, million-token trajectory evals, and lightweight security bouncers.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#daily">← All daily digests</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <a href="#overview">Overview</a>
+        <a href="#themes">Themes</a>
+        <a href="#context-sec">Context and retrieval</a>
+        <a href="#unity-ontology">Databricks Unity Ontology</a>
+        <a href="#ocria-1-7">LlamaIndex OCRia-1.7</a>
+        <a href="#measure-sec">Measure and evals</a>
+        <a href="#raven-1">LangChain raven-1 evals</a>
+        <a href="#backofficebench">LlamaIndex BackOfficeBench</a>
+        <a href="#guardrails-sec">Guardrails and security</a>
+        <a href="#decision-models">Decision models as bouncers</a>
+        <a href="#gemini-titanium">Google Gemini Titanium</a>
+        <a href="#flashprove">Anthropic FlashProve 30x</a>
+        <a href="#agents-sec">Tools and agents</a>
+        <a href="#managed-agents">LangSmith Managed Agents</a>
+        <a href="#skydive-live">OpenAI Skydive &amp; GPT-Live-1.2</a>
+        <a href="#models-cost">Models and cost</a>
+        <a href="#astra-helium">GPT-6.3 Astra &amp; Gemini Helium</a>
+        <a href="#enterprise-science">Enterprise and science</a>
+        <a href="#claude-conjectures">Anthropic Claude Conjectures</a>
+        <a href="#webinars">Webinars</a>
+        <a href="#webinar-raven">LangChain raven-1 webinar</a>
+        <a href="#webinar-eks">AWS Secure AI Agents on EKS</a>
+        <a href="#webinar-watspeed">WatSPEED Pilot to Production</a>
+        <a href="#deep-read">Worth a deep read</a>
+        <a href="#trend-watch">Trend watch</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-daily">Daily</span>
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <span>7 min read</span>
+        </div>
+        <h1>AI digest: two weeks ending 21 Dec 2026</h1>
+        <div class="tag-row">
+          <span class="tag">Models</span>
+          <span class="tag">Agents</span>
+          <span class="tag">Frameworks</span>
+          <span class="tag">Enterprise</span>
+          <span class="tag">MCP</span>
+          <span class="tag">From X</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Webinars</span>
+        </div>
+
+        <div class="viz-stats" aria-label="Highlights">
+          <p class="viz-stat" data-count="5" data-suffix="M">
+            <span class="stat-num">5M</span>
+            <span class="stat-label">tokens per trace graded by raven-1</span>
+          </p>
+          <p class="viz-stat" data-count="450" data-prefix="1/" data-suffix="th">
+            <span class="stat-num">1/450th</span>
+            <span class="stat-label">eval cost vs Claude Opus 5.5</span>
+          </p>
+          <p class="viz-stat" data-count="92.6" data-decimals="1" data-suffix="%">
+            <span class="stat-num">92.6%</span>
+            <span class="stat-label">Gemini decision guardrail on JevBench</span>
+          </p>
+          <p class="viz-stat" data-count="30" data-suffix="x">
+            <span class="stat-num">30x</span>
+            <span class="stat-label">faster verifiable inference in FlashProve</span>
+          </p>
+        </div>
+
+        <section id="overview" class="lede-card" data-section>
+          <p>Covers 7 Dec – 21 Dec 2026.</p>
+          <p>This fortnight brought faster, cheaper frontier models—GPT-6.3 Astra, Gemini Helium, and real-time computer use—but the bigger shift is enterprise plumbing: open governed context layers, million-token trace evaluators, and fast security bouncers that make long-running agents safe and affordable to ship.</p>
+        </section>
+
+        <section id="themes" class="panel" data-section>
+          <p class="kicker">This period</p>
+          <h2>Themes</h2>
+          <pre class="mermaid">flowchart LR
+  Context[Open Context Layer via MCP] --> Stack[Production Agent Stack]
+  Evals[5M-Token Trace Evals] --> Stack
+  Guards[Millisecond Decision Guardrails] --> Stack
+  Harness[Managed Persistent Harnesses] --> Stack
+  Models[Cheaper Workhorse + Frontier Models] --> Stack
+  Stack --> Enterprise[Reliable Enterprise Delivery]</pre>
+        </section>
+
+        <div class="section-head" id="context-sec" data-section>
+          <h2>Context and retrieval</h2>
+        </div>
+
+        <section id="unity-ontology" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Context and retrieval</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>Databricks open-sources Unity Ontology as a shared context layer</h3>
+            <p>Databricks open-sourced Unity Ontology (previously called Genie Ontology), a governed, self-updating context layer with an "OntoRank" relevance system. Any agent can connect to it over Model Context Protocol (MCP) to query approved company definitions, relationships, and data instead of guessing from raw tables.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Most enterprise AI projects stall because agents do not understand company-specific terms, metrics, and rules. An open, governed context layer over MCP lets you define business meaning once instead of rebuilding fragile retrieval glue for every new agent.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noopener noreferrer"><span>Databricks blog</span><span class="url">https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai</span></a>
+              <a class="link-btn" href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noopener noreferrer"><span>Latent Space</span><span class="url">https://latent.space/p/databricks-unity-ontology/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="ocria-1-7" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Context and retrieval</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Context</a>
+            </div>
+            <h3>LlamaIndex ships OCRia-1.7 (90+ on ParseBench-2) and cuts LlamaParse credit prices</h3>
+            <p>LlamaIndex rolled out OCRia-1.7 across both LlamaParse tiers, crossing 90 on ParseBench-2. It is much better at pulling numbers out of charts, rebuilding tables whose columns run together, and reading handwritten notes—and LlamaParse credits now cost less.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Real enterprise files—engineering logs, inspection reports, and dense financial tables—quietly break ordinary PDF parsers. Better chart and table extraction at a lower price is one of the fastest ways to improve retrieval quality.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.llamaindex.ai/blog/introducing-ocria-1-7" target="_blank" rel="noopener noreferrer"><span>LlamaIndex blog</span><span class="url">https://www.llamaindex.ai/blog/introducing-ocria-1-7</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="measure-sec" data-section>
+          <h2>Measure and evals</h2>
+        </div>
+
+        <section id="raven-1" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Measure and evals</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>LangChain's raven-1 grades 5M-token agent runs at 1/450th the cost</h3>
+            <p>LangChain released raven-1, a specialized trajectory model built to read and evaluate agent logs up to 5 million tokens long. On LangChain's internal benchmark, it reached 90% of Claude Opus 5.5's evaluation accuracy at roughly 1/450th of the cost.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Long-running agents produce logs too huge and pricey to grade with a frontier model, so teams usually spot-check only a tiny sample. Cheap full-trace evaluation lets you check every production run and catch silent failures early.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener noreferrer"><span>How LangChain built raven-1</span><span class="url">https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories</span></a>
+              <a class="link-btn" href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer"><span>raven-1 overview</span><span class="url">https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="backofficebench" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Measure and evals</p>
+              <a class="pillar-tag tone-iris" href="../ai-engineering/measure.html">AI Engineering · Measure</a>
+            </div>
+            <h3>LlamaIndex BackOfficeBench: frontier models still struggle with multi-day office work</h3>
+            <p>LlamaIndex put 10 frontier models to work across 20 simulated companies in BackOfficeBench, testing long-horizon, document-heavy back-office roles. Even the strongest model (Gemini 4 Neon) passed 48 of 71 simulated workdays, yet finished full multi-day sequences cleanly at only 5 of the 20 companies.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Single-turn demos hide how small mistakes compound across days of real work. Share numbers like these when scoping enterprise automation with business leaders—design clear checkpoints and human approvals rather than promising hands-off autonomy.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.llamaindex.ai/blog/introducing-backofficebench" target="_blank" rel="noopener noreferrer"><span>LlamaIndex BackOfficeBench</span><span class="url">https://www.llamaindex.ai/blog/introducing-backofficebench</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="guardrails-sec" data-section>
+          <h2>Guardrails and security</h2>
+        </div>
+
+        <section id="decision-models" class="story" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Guardrails and security</p>
+              <a class="pillar-tag tone-chain" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Decision models as fast agent bouncers: Gemini leads, Jev leaks, Clef costs double</h3>
+            <p>A Latent Space benchmark tested lightweight yes/no decision models—Google's Gemini Decisions API, TypeSafe's Jev, and Cloudflare's Clef—as tool-call safety gates. Gemini led accuracy at 92.60% on JevBench; Jev was fastest and cheapest but let more attacks slip through, while Clef cost roughly twice as much.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Running a full frontier model to verify every agent tool call is slow and expensive. Calibrated decision models act like a fast bouncer, checking in milliseconds whether a tool call was genuinely requested rather than slipped in via prompt injection.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://latent.space/p/decision-models-security/" target="_blank" rel="noopener noreferrer"><span>Latent Space benchmark</span><span class="url">https://latent.space/p/decision-models-security/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="gemini-titanium" class="story" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Guardrails and security</p>
+              <a class="pillar-tag tone-chain" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Google DeepMind releases Gemini Titanium for frontier cyber defense</h3>
+            <p>Google DeepMind introduced Gemini Titanium, a cybersecurity model built for blue-team defense and red-team testing. It set new state-of-the-art scores on CWE-Bench v2 (patching code vulnerabilities) and WebExploitBench v1.2 (penetration testing).</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Automated AI attacks are speeding up, and security reviews are already a bottleneck for enterprise teams. Specialized defensive models are moving out of research labs into everyday code-patching and security-testing pipelines.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer"><span>Google blog</span><span class="url">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</span></a>
+              <a class="link-btn" href="https://x.com/GoogleDeepMind/status/2133231054593167371" target="_blank" rel="noopener noreferrer"><span>@GoogleDeepMind on X</span><span class="url">https://x.com/GoogleDeepMind/status/2133231054593167371</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="flashprove" class="story" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Guardrails and security</p>
+              <a class="pillar-tag tone-chain" href="../ai-engineering/guardrails.html">AI Engineering · Guardrails</a>
+            </div>
+            <h3>Anthropic speeds up FlashProve 30x for verifiable AI inference</h3>
+            <p>Anthropic updated FlashProve, its open-source cryptographic proof prototype that lets customers verify a provider ran the exact model it promised and applied its safety guardrails. The new version is up to 30x faster (up to 3,680 tokens/sec), supports 256k context windows, and keeps model architecture private.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Regulated companies often hesitate to rely on hosted AI APIs because they cannot prove what happened behind the endpoint. Fast cryptographic proof that safeguards were applied points toward audit-ready hosted AI.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.anthropic.com/research/progress-on-flashprove" target="_blank" rel="noopener noreferrer"><span>Anthropic Research</span><span class="url">https://www.anthropic.com/research/progress-on-flashprove</span></a>
+              <a class="link-btn" href="https://x.com/AnthropicAI/status/2133985631860846733" target="_blank" rel="noopener noreferrer"><span>@AnthropicAI on X</span><span class="url">https://x.com/AnthropicAI/status/2133985631860846733</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="agents-sec" data-section>
+          <h2>Tools and agents</h2>
+        </div>
+
+        <section id="managed-agents" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Tools and agents</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>LangChain launches LangSmith Managed Agents for persistent background work</h3>
+            <p>LangChain launched LangSmith Managed Agents, combining its open-source Deep Agents harness with LangSmith Agent Server. Teams can build in LangSmith Studio or in Python/TypeScript and deploy persistent agents with built-in memory, schedules, auth, sandboxes, crash recovery, and Slack/Gmail/webhook triggers in a single CLI command.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Most teams can build an agent demo in an afternoon, then spend months wiring up retries, auth, schedules, and sandboxes. Managed harnesses let engineers focus on domain logic and evaluations instead of infrastructure plumbing.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank" rel="noopener noreferrer"><span>LangChain blog</span><span class="url">https://www.langchain.com/blog/langsmith-managed-agents</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="skydive-live" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Tools and agents</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>OpenAI ships Skydive (now on Mac &amp; Windows) and full-duplex GPT-Live-1.2</h3>
+            <p>OpenAI rolled out Skydive for real-time computer use—10x to 26x faster than older screenshot-act-screenshot loops because the entire screen streams continuously as live video while your voice streams in alongside it—and quickly added Windows support. OpenAI also launched GPT-Live-1.2 in the API so voice agents can see, listen, and speak at the same time.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Legacy industrial and enterprise tools often lack clean APIs. Continuous-video computer use turns slow, fragile screen automation into something fast enough for real operational workflows and live field-support assistants.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer"><span>Meet Skydive</span><span class="url">https://openai.com/index/meet-skydive/</span></a>
+              <a class="link-btn" href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer"><span>GPT-Live-1.2</span><span class="url">https://openai.com/index/introducing-gpt-live-1-2/</span></a>
+              <a class="link-btn" href="https://x.com/OpenAIDevs/status/2134039628982423836" target="_blank" rel="noopener noreferrer"><span>@OpenAIDevs on X</span><span class="url">https://x.com/OpenAIDevs/status/2134039628982423836</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="models-cost" data-section>
+          <h2>Models and cost</h2>
+        </div>
+
+        <section id="astra-helium" class="story" data-section>
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 8h7.5a3 3 0 010 6H9.5a3 3 0 000 6H17"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Models and cost</p>
+              <a class="pillar-tag tone-copper" href="../ai-engineering/cost.html">AI Engineering · Cost</a>
+            </div>
+            <h3>GPT-6.3 Astra and Gemini Helium push down cost per completed task</h3>
+            <p>OpenAI released GPT-6.3 Astra ($8/$40 per million input/output tokens, native audio and video, persistent mode up to 24 hours per task, and roughly 3x lower cost per task than its predecessor). A week later, Google DeepMind launched Gemini Helium, tuned for high-volume speed and efficiency across coding, reasoning, and complex workflows.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Per-token sticker price matters less than total cost to finish a job. Routing routine, high-volume steps to a fast model like Helium and reserving a heavy persistent model like Astra for hard reasoning is now the default enterprise cost pattern.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer"><span>OpenAI GPT-6.3 Astra</span><span class="url">https://openai.com/index/introducing-gpt-6-3-astra/</span></a>
+              <a class="link-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer"><span>Google Gemini Helium</span><span class="url">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="enterprise-science" data-section>
+          <h2>Enterprise and science</h2>
+        </div>
+
+        <section id="claude-conjectures" class="story" data-section>
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-9V3"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Enterprise and science</p>
+            </div>
+            <h3>Anthropic's Claude Conjectures: 2.3M AI leads filtered to 270 hypotheses + $100M in grants</h3>
+            <p>In an 11-week research campaign across public genomic and protein datasets, Claude agents generated 2.3 million candidate leads, used secondary agents to investigate 331,000 of them, and narrowed the list to 270 testable biological conjectures. Anthropic is offering up to $100M in grant funding for scientists to test them in the lab.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>For industrial R&amp;D—energy, refining, and materials—the lesson is the funnel design: let agents sweep huge datasets cheaply, use verifier agents to aggressively prune weak ideas, and save expensive lab or engineering time for the top 0.01%.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer"><span>Claude Conjectures</span><span class="url">https://www.anthropic.com/conjectures</span></a>
+              <a class="link-btn" href="https://x.com/AnthropicAI/status/2133613460378243115" target="_blank" rel="noopener noreferrer"><span>@AnthropicAI on X</span><span class="url">https://x.com/AnthropicAI/status/2133613460378243115</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head" id="webinars" data-section>
+          <h2>Webinars</h2>
+        </div>
+
+        <section id="webinar-raven" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>LangChain live session: Evaluating Agent Trajectories with raven-1</h3>
+            <p>Tuesday 22 Dec 2026, 11:30 PM IST (10:00 AM PT / 1:00 PM ET), 45 minutes, virtual. Harrison Chase and the team behind raven-1 walk through how they built a model that grades 5-million-token agent runs at 1/450th the cost of a frontier judge.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Directly useful if you are building evaluation pipelines for multi-step production agents. Register even for the recording.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://events.langchain.com/webinar/evaluating-agent-trajectories-with-raven-1/" target="_blank" rel="noopener noreferrer"><span>Register on LangChain Events</span><span class="url">https://events.langchain.com/webinar/evaluating-agent-trajectories-with-raven-1/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="webinar-eks" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>AWS Workshop: Secure AI Agents on Amazon EKS</h3>
+            <p>Wednesday 23 Dec 2026, 11:00 PM – 1:00 AM IST (12:30–2:30 PM EST), virtual. Hands-on session covering enterprise security and isolation patterns for running AI agents on Kubernetes.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Practical reference for deploying agents inside locked-down cloud environments where security teams ask hard questions about sandboxing.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://aws-experience.com/amer/smb/e/651b6/secure-ai-agents-on-amazon-eks" target="_blank" rel="noopener noreferrer"><span>AWS Experience</span><span class="url">https://aws-experience.com/amer/smb/e/651b6/secure-ai-agents-on-amazon-eks</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="webinar-watspeed" class="story" data-section>
+          <div class="story-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h11a3 3 0 013 3V20H7a3 3 0 01-3-3V6.5z"/><path d="M8 6.5V4h9a3 3 0 013 3v11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Webinars</p>
+            </div>
+            <h3>WatSPEED Free Workshop: Putting AI Agents to Work — Pilot to Production</h3>
+            <p>Thursday 14 Jan 2027, virtual. Free workshop focused on turning enterprise AI agent prototypes into reliable, measurable production workflows.</p>
+            <div class="callout">
+              <strong>Why it matters</strong>
+              <p>Good post-holiday session to bookmark for practical rollout checklists and stakeholder alignment.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://watspeed.uwaterloo.ca/events/events_20270114_workshop--putting-agentic-ai-to-work-2027-registration-.html" target="_blank" rel="noopener noreferrer"><span>WatSPEED Registration</span><span class="url">https://watspeed.uwaterloo.ca/events/events_20270114_workshop--putting-agentic-ai-to-work-2027-registration-.html</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="deep-read" class="panel deep" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Worth a deep read</h2>
+          <p><a href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noopener noreferrer">Latent Space, “The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology”</a>. A clear, strategic breakdown of why enterprise AI advantage is shifting from raw model quality to governed business context layers exposed over MCP. It is especially useful for consulting conversations with data platform and engineering leaders deciding where to invest next.</p>
+          <div class="links">
+            <a class="link-btn" href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noopener noreferrer"><span>Latent Space</span><span class="url">https://latent.space/p/databricks-unity-ontology/</span></a>
+          </div>
+        </section>
+
+        <section id="trend-watch" class="panel trend" data-section>
+          <p class="kicker">Highlighted</p>
+          <h2>Trend watch</h2>
+          <p>Every part of the production agent stack now has a specialized, cheaper building block: open governed ontologies for context, raven-1 for million-token trace evals, decision models for millisecond guardrails, and managed harnesses for persistent execution. The strongest AI consultants in 2027 will not pitch “one giant model”—they will wire these focused pieces together cleanly around a client's real data and security rules.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
