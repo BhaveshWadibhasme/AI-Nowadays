@@ -1,5 +1,88 @@
 [
   {
+    "date": "2026-12-25",
+    "type": "weekly",
+    "title": "Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces",
+    "summary": "Across energy and enterprise production this fortnight, the agents that worked shared three traits: they stood on real plant or business structure, took on one narrow job, and improved from logged traces instead of guesswork. MOL Group cut chemical batch root-cause analysis from days to seconds, SOCAR Tech hit 91.7% accuracy on process-industry Q&A by pairing a Neo4j plant graph with hierarchical RAG, Zuora lifted open-weight incident recall from 45.3% to 93.3% using production traces and multi-turn RL, Emerson put an agent and uncertainty analysis inside refinery planning, and Deployed's audit of 100 agent stories found only 14 companies with published production results.",
+    "url": "digests/2026-12-25-weekly.html",
+    "readingTime": "9 min read",
+    "tags": [
+      "Energy",
+      "Refining",
+      "Knowledge Graph RAG",
+      "Agentic RL",
+      "Production Traces",
+      "Refinery Planning",
+      "Agent Adoption"
+    ],
+    "items": [
+      {
+        "title": "MOL Group: Genie Agents cut batch root-cause analysis from days to seconds at a €1.3B chemical plant",
+        "summary": "Engineers at MOL Group's new polyol plant spent 60–90% of their time wrangling spreadsheets. A curated batch data store on Azure Databricks with Genie Agents and a separate Knowledge Assistant over 1,000+ pages of process docs cut batch root-cause analysis from hours or days to seconds, targeting 25–40% shorter batch times.",
+        "url": "digests/2026-12-25-weekly.html#mol-group",
+        "pillar": "context",
+        "tags": [
+          "Energy",
+          "Petrochemicals",
+          "Batch Analytics",
+          "Genie",
+          "Root Cause"
+        ]
+      },
+      {
+        "title": "SOCAR Tech: GubRAG bridges plant knowledge graphs, sensor historians and hierarchical RAG to reach 91.7% accuracy",
+        "summary": "On 16,705 chemical plant documents and 300 expert-validated questions, standard RAG scored 27.0%. Adding a Neo4j graph built from existing engineering registers plus sensor historian access lifted accuracy to 68.3%, and hierarchical hybrid retrieval with a dynamic ReAct workflow reached 91.7%.",
+        "url": "digests/2026-12-25-weekly.html#socar-gubrag",
+        "pillar": "tools-agents",
+        "tags": [
+          "Oil & Gas",
+          "Process Industry",
+          "Knowledge Graph",
+          "Hierarchical RAG",
+          "arXiv"
+        ]
+      },
+      {
+        "title": "Zuora: Closing the agent optimization loop from production traces without human labels",
+        "summary": "Zuora moved its multi-turn SRE alert agent (6–9 turns, 20–30 tool calls) from Claude Sonnet 4.5 to open-weight Qwen3.6-27B using a replayable mock environment from traces, AgentCore prompt optimization, and SageMaker AI multi-turn RL — raising online P2 incident recall from 45.3% to 93.3%.",
+        "url": "digests/2026-12-25-weekly.html#zuora-rl",
+        "pillar": "cost",
+        "tags": [
+          "Agentic RL",
+          "Production Traces",
+          "Open-Weight Models",
+          "Prompt Optimization",
+          "AWS"
+        ]
+      },
+      {
+        "title": "Emerson & Repsol: Putting an AI agent and uncertainty analysis inside refinery planning",
+        "summary": "Emerson expanded AspenTech AVA into Aspen Unified PIMS and Aspen HYSYS so refinery planners can test crude purchases, disruptions, and turnarounds in plain English alongside range-based financial uncertainty analysis. AVA is already live at Repsol's La Pampilla refinery.",
+        "url": "digests/2026-12-25-weekly.html#emerson-ava",
+        "pillar": "tools-agents",
+        "tags": [
+          "Refining",
+          "Refinery Planning",
+          "AspenTech AVA",
+          "Uncertainty Analysis",
+          "Repsol"
+        ]
+      },
+      {
+        "title": "Deployed Tracker: AI Agents in Production in 2026 — The Honest Count",
+        "summary": "An audit of 100 AI agent stories from July to December 2026 found 24 companies running agents in their own operations and 14 with a published result. Every clear winner did one narrow job, while open-ended cross-company consumer agents failed 43% of the time.",
+        "url": "digests/2026-12-25-weekly.html#honest-count",
+        "pillar": "measure",
+        "tags": [
+          "Industry Audit",
+          "Production ROI",
+          "Narrow Scope",
+          "Enterprise Adoption"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "type": "google-research",
     "title": "Google Research: research roundup, 21 Dec 2026",

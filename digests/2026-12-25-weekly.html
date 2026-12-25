@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces · AI Nowdays</title>
+<meta name="description" content="MOL Group cut chemical batch root-cause analysis from days to seconds, SOCAR Tech hit 91.7% accuracy with plant-graph hierarchical RAG, Zuora lifted open-weight incident recall from 45.3% to 93.3% via trace-driven RL, Emerson brought agents and uncertainty analysis into refinery planning, and Deployed audited 100 agent stories to find 14 published production results.">
+<link rel="canonical" href="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-25-weekly.html">
+<meta property="og:title" content="Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces">
+<meta property="og:description" content="Five production and research deep-dives from 11–25 Dec 2026: MOL Group, SOCAR Tech GubRAG, Zuora trace-driven RL, Emerson &amp; Repsol refinery planning, and Deployed&rsquo;s honest count of agents in production.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bhaveshwadibhasme.github.io/AI-Nowadays/digests/2026-12-25-weekly.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces">
+<meta name="twitter:description" content="Five production and research deep-dives from 11–25 Dec 2026: MOL Group, SOCAR Tech GubRAG, Zuora trace-driven RL, Emerson &amp; Repsol refinery planning, and Deployed&rsquo;s honest count of agents in production.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../visuals.css">
+<script src="../visuals.js" defer></script>
+<style>
+.lede-card p.kicker,
+.facet p.kicker { color: var(--teal); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.lede-card .deck { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+.stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
+.stat {
+  flex: 1 1 108px;
+  min-width: 108px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card-solid);
+}
+.stat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+.facets { display: grid; gap: 10px; margin-top: 14px; }
+.facet {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+}
+.facet .kicker { margin: 0 0 6px; }
+.facet p { margin: 0; color: var(--ink); }
+.panel ol { margin: 12px 0 0; padding-left: 1.2rem; }
+.panel ol li { margin: 0 0 8px; }
+.panel ol li:last-child { margin-bottom: 0; }
+.story .tag-row { margin: 0 0 12px; }
+@media (min-width: 720px) {
+  .facets.pair { grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script src="../theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">An</span>
+      <span>
+        <span class="brand-name">AI Nowdays</span>
+        <span class="brand-sub">Bhavesh's briefing</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a class="active" href="../">Digests</a>
+      <a href="../ai-engineering/">AI Engineering</a>
+      <a href="../computer-vision.html">Computer Vision</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      <span class="theme-label">Theme</span>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="shell">
+    <p class="back"><a href="../#weekly">← All weekly deep-dives</a></p>
+    <div class="digest-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <a href="#theme">Theme</a>
+        <a href="#mol-group">MOL Group</a>
+        <a href="#socar-gubrag">SOCAR GubRAG</a>
+        <a href="#zuora-rl">Zuora Trace RL</a>
+        <a href="#emerson-ava">Emerson AVA</a>
+        <a href="#honest-count">Honest Count</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#framework-trend">Framework trend</a>
+      </nav>
+      <article class="digest-main">
+        <div class="meta-row">
+          <span class="chip chip-weekly">Weekly deep-dive</span>
+          <time datetime="2026-12-25">25 Dec 2026</time>
+          <span>9 min read</span>
+        </div>
+        <h1>Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces</h1>
+        <div class="tag-row">
+          <span class="tag">Energy</span>
+          <span class="tag">Refining</span>
+          <span class="tag">Knowledge Graph RAG</span>
+          <span class="tag">Agentic RL</span>
+          <span class="tag">Production Traces</span>
+          <span class="tag">Refinery Planning</span>
+          <span class="tag">Agent Adoption</span>
+        </div>
+
+        <section id="theme" class="lede-card" data-section>
+          <p class="kicker">This fortnight</p>
+          <p>Across energy and enterprise production this fortnight, the agents that worked shared three simple traits: they stood on real plant or business structure, took on one narrow job, and got better by replaying logged traces instead of guessing at prompts.</p>
+          <p class="deck">Five pieces from 11–25 Dec 2026: MOL Group speeding batch root-cause analysis at a €1.3B chemical plant; SOCAR Tech&rsquo;s GubRAG combining a Neo4j plant graph, sensor historian, and hierarchical RAG; Zuora closing the prompt-and-RL loop on an open-weight model from production traces; Emerson bringing AspenTech AVA and uncertainty analysis into refinery planning; and Deployed&rsquo;s honest audit of 100 enterprise agent stories.</p>
+        </section>
+
+        <section id="mol-group" class="story" data-section data-tone="copper">
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15.5V8.2l8-4.2 8 4.2v7.3"/><path d="M4 15.5l8 4.3 8-4.3"/><path d="M12 11.2V19.8"/><circle cx="12" cy="8.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 01 · Databricks customer story, Dec 2026</p>
+              <a class="pillar-tag tone-teal" href="../ai-engineering/context.html">AI Engineering · Give it context</a>
+            </div>
+            <h3>MOL Group: Genie Agents cut batch root-cause analysis from days to seconds at a €1.3B chemical plant</h3>
+            <div class="tag-row">
+              <span class="tag">Energy</span>
+              <span class="tag">Petrochemicals</span>
+              <span class="tag">Batch Analytics</span>
+              <span class="tag">Genie</span>
+              <span class="tag">Root Cause</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>€1.3B</b><span>polyol chemical complex in Central Europe</span></div>
+              <div class="stat"><b>60–90%</b><span>engineer time previously spent on data prep</span></div>
+              <div class="stat"><b>Days → sec</b><span>batch delay root-cause analysis</span></div>
+              <div class="stat"><b>25–40%</b><span>target batch time reduction</span></div>
+              <div class="stat"><b>1,000+</b><span>pages of living process docs in Knowledge Assistant</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>MOL Group, an integrated oil and gas company, built a new €1.3B polyol chemical plant — a batch technology completely new to the company, with hundreds to thousands of variables per run. Process, lab quality, and sales data sat in separate systems. Engineers pulled snapshots into Excel, spending 60–90% of their time collecting and cleaning data and reviewing only about three batches a day at a surface level.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach &amp; architecture</p>
+                <p>Instead of ripping out tools engineers already trusted (Power BI for management reporting and Seeq for process analysis), MOL placed Azure Databricks in the gaps between them. A curated batch data store links process and recipe tables (with lab quality next and sales soon) via Lakehouse Federation. Engineers use a Genie Agent with stored mapping tables and business context to plot a month of reactor runs as a Gantt chart and drill into delayed steps, then query a separate Knowledge Assistant over 1,000+ pages of process documentation to check standard operating steps.</p>
+              </div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Measured results</p>
+                <p>Tracing a delayed batch to its likely root cause dropped from hours or a full day to seconds. Engineers can now scan a full month of production at once instead of three batches a day, freeing time to test recipe and sequence fixes. MOL is targeting a 25–40% reduction in batch time and expects millions in additional revenue as throughput rises (note: the batch-time reduction and revenue gains are company targets/expectations, not yet realized financials).</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons &amp; pitfalls</p>
+                <p>(1) Place the AI layer in the gaps between trusted tools instead of forcing a full tool migration. (2) Keep structured-data and document assistants separate at first so engineers build trust in each before combining them. (3) The hardest change is organizational, not technical: linking production, lab quality, and commercial sales exposes siloed KPIs where output volume and margin pull in opposite directions.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch for bp</strong>
+              <p>Frame a similar &ldquo;sit in the gaps&rdquo; pattern on Palantir Foundry for downstream refining units (such as delayed coking cycles for shot coke, volatile matter, or HGI tracking). Connect cycle-level process tags and lab assays in a curated Foundry Ontology object set without replacing engineers&rsquo; existing dashboards, then pair a read-only cycle root-cause assistant with a separate SOP document assistant so process engineers can review a full month of runs in minutes.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://www.databricks.com/customers/mol-group/genie" target="_blank" rel="noopener noreferrer"><span>Databricks case study</span><span class="url">https://www.databricks.com/customers/mol-group/genie</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="socar-gubrag" class="story" data-section data-tone="research">
+          <div class="story-icon research" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="17.5" cy="6.5" r="2.2"/><circle cx="12" cy="17.5" r="2.2"/><path d="M8 8.2l2.6 7M15.6 8.2l-2.2 7M8.2 7h7"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 02 · arXiv 2612.36676, SOCAR Tech, 22 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>SOCAR Tech: GubRAG bridges plant knowledge graphs, sensor historians and hierarchical RAG to reach 91.7% accuracy</h3>
+            <div class="tag-row">
+              <span class="tag">Oil &amp; Gas</span>
+              <span class="tag">Process Industry</span>
+              <span class="tag">Knowledge Graph</span>
+              <span class="tag">Hierarchical RAG</span>
+              <span class="tag">arXiv</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>16,705</b><span>plant docs (P&amp;IDs, PFDs, datasheets, SOPs)</span></div>
+              <div class="stat"><b>91.7%</b><span>overall accuracy on 300-question GuBench</span></div>
+              <div class="stat"><b>+41.3 pp</b><span>gain from Neo4j plant KG + sensor historian</span></div>
+              <div class="stat"><b>+23.4 pp</b><span>extra gain from hierarchical hybrid RAG</span></div>
+              <div class="stat"><b>12.3 s</b><span>mean latency on GPT-OSS-120B (3.2 s on Qwen3-14B)</span></div>
+              <div class="stat"><b>+26.5 pp</b><span>ahead of LightRAG on 100-doc subset</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>Engineers at a large chemical processing facility needed reliable answers across 16,705 mixed technical documents — equipment datasheets, operating procedures, P&amp;IDs, PFDs, maintenance records, and isometric drawings — plus a relational sensor historian. Standard vector RAG failed badly on real engineering questions that require walking equipment hierarchies, matching process streams, or checking live/historical sensor readings, scoring only 27.0% overall and 7.7% on stream queries.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach &amp; architecture</p>
+                <p>Rather than burning hours on noisy LLM entity extraction (like GraphRAG or LightRAG), SOCAR Tech built a Neo4j knowledge graph directly from existing engineering specification registers and equipment databases — encoding five node types (Item, Asset, Stream, Pdf, ExternalMaterial) and four relationship types. The graph acts as both a structured Cypher query source and a document filter for hierarchical hybrid retrieval (searching at section level instead of fixed-size chunks), paired with customized PDF table extraction and an on-premise dynamic ReAct agent.</p>
+              </div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Measured results</p>
+                <p>On GuBench (300 expert-validated Q&amp;A pairs across five categories), GPT-OSS-120B rose from 27.0% (standard RAG) to 68.3% (KG + standard RAG) to 86.3% (static GubRAG) and 91.7% (dynamic GubRAG). The dynamic ReAct workflow beat the static pipeline by 5.4 pp overall (+11.3 pp on troubleshooting) while running 1.3&times; faster (12.3 s vs 16.1 s) because it stops once it has enough evidence. Smaller on-prem Qwen3-14B still hit 84.0% in 3.2 s. On a 100-document subset (~10,000 pages), GubRAG beat LightRAG by 26.5 pp without LightRAG&rsquo;s 8-hour LLM graph-building pass.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons &amp; pitfalls</p>
+                <p>(1) Never pay an LLM to rediscover plant relationships that already live cleanly in your engineering registers and asset databases. (2) Complex engineering tables remain a weak spot: even when extracted intact, fixed chunking breaks rows, and LLMs can still pick a neighboring cell value during generation. (3) Results are from one facility, so schema and table handling must be validated before generalizing across refineries.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch for bp</strong>
+              <p>Use SOCAR Tech&rsquo;s numbers to argue against &ldquo;drop all refinery PDFs into a vector store&rdquo; pilots. At bp, Foundry&rsquo;s Ontology already models assets, streams, and equipment relationships — treat it as GubRAG&rsquo;s pre-built graph layer, link it to historian tags and section-indexed datasheets/SOPs, and benchmark a dynamic ReAct agent against a 50-question engineer-validated test set before scaling.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://arxiv.org/abs/2612.36676" target="_blank" rel="noopener noreferrer"><span>arXiv paper</span><span class="url">https://arxiv.org/abs/2612.36676</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="zuora-rl" class="story" data-section data-tone="iris">
+          <div class="story-icon iris" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/><path d="M6.5 11v2.5h11V11"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 03 · AWS Machine Learning Blog, 22 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/cost.html">AI Engineering · Cut down the cost</a>
+            </div>
+            <h3>Zuora: Closing the agent optimization loop from production traces without human labels</h3>
+            <div class="tag-row">
+              <span class="tag">Agentic RL</span>
+              <span class="tag">Production Traces</span>
+              <span class="tag">Open-Weight Models</span>
+              <span class="tag">Prompt Optimization</span>
+              <span class="tag">AWS</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>45.3% → 93.3%</b><span>online P2 incident recall on Qwen3.6-27B</span></div>
+              <div class="stat"><b>55.6% → 95.7%</b><span>offline recall on 1,000 held-out traces</span></div>
+              <div class="stat"><b>20–30</b><span>tool calls across 6–9 turns per alert</span></div>
+              <div class="stat"><b>3,098</b><span>trace-reconstructed RL training tasks</span></div>
+              <div class="stat"><b>+70%</b><span>more numbers cited, 36% less filler text</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>Zuora&rsquo;s Customer Reliability Engineering (CRE) agent triages 80–100 telemetry alerts per day in Slack, running 6–9 turns and 20–30 read-only SQL/dashboard tool calls to return a fixed verdict (P2, P3, P4, or no incident). In production it ran on Claude Sonnet 4.5. Zuora wanted to move it to an open-weight model (Qwen3.6-27B) for customization and data control, without hiring people to label thousands of multi-turn traces — but the base Qwen model caught only 45.3% of real P2 incidents in shadow testing, and the live telemetry database changes every minute.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach &amp; architecture</p>
+                <p>Zuora built a three-step loop starting from traces already logged in Amazon Bedrock AgentCore observability: (1) reconstruct a replayable mock environment and frozen SQLite/SQL snapshot per session from ~6,000 production traces (preserving ~85% of P2 patterns); (2) run AgentCore automated system-prompt optimization against a code-based evaluator comparing verdicts to the Sonnet 4.5 reference; (3) fine-tune Qwen3.6-27B with multi-turn reinforcement learning in SageMaker AI on 3,098 S3 trace tasks using a Lambda reward function, validated offline on 1,000 held-out sessions and online via a shadow agent.</p>
+              </div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Measured results</p>
+                <p>Prompt optimization alone lifted Qwen3.6-27B P2 recall from 55.6% to 74.2% offline (45.3% to 60.0% online), pushing 30-day history checks from 30% to 99% and cutting average turns from 7.6 to 6.8 via parallel queries. Multi-turn RL alone hit 92.5% offline (89.7% online). Combining both reached 95.7% offline and 93.3% online production recall. After RL, the agent ran ~44% more metric queries, wrote ~36% less reasoning text, and cited ~70% more numbers — all inside Zuora&rsquo;s AWS data boundary.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons &amp; pitfalls</p>
+                <p>(1) Always run automated prompt optimization before training weights — it is fast, cheap, and fixes obvious workflow habits (like checking 30-day baselines). (2) RL fixes judgment gaps that prompts miss: the base model saw metric spikes but hesitated to escalate them until RL rewarded correct verdicts. (3) Using a frontier model&rsquo;s production verdicts as the reward reference avoids manual labeling, but any systematic bias in the teacher model will be inherited unless audited.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch for bp</strong>
+              <p>For any operational monitoring or anomaly-triage agent at bp (such as coker or unit health alerts), propose a &ldquo;shadow + trace replay&rdquo; path: launch first with a strong frontier model to collect clean production traces, freeze those traces into a replayable test bench, and only then optimize prompts or distill to a cheaper, private open-weight model once shadow recall clears a strict bar.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer"><span>AWS ML blog</span><span class="url">https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="emerson-ava" class="story" data-section data-tone="copper">
+          <div class="story-icon copper" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 04 · Deployed (AIM Media House), 11 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/tools-agents.html">AI Engineering · Tools + agents</a>
+            </div>
+            <h3>Emerson &amp; Repsol: Putting an AI agent and uncertainty analysis inside refinery planning</h3>
+            <div class="tag-row">
+              <span class="tag">Refining</span>
+              <span class="tag">Refinery Planning</span>
+              <span class="tag">AspenTech AVA</span>
+              <span class="tag">Uncertainty Analysis</span>
+              <span class="tag">Repsol</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>$1M / day</b><span>illustrative impact of $5/bbl margin swing at 200k bbl/d</span></div>
+              <div class="stat"><b>Live</b><span>AspenTech AVA at Repsol&rsquo;s La Pampilla refinery</span></div>
+              <div class="stat"><b>PIMS + HYSYS</b><span>planning and process simulation wired to AVA</span></div>
+              <div class="stat"><b>Range-based</b><span>financial risk view when assumptions shift</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>Refinery planners decide what crude to buy, what products to make, and how to schedule maintenance while crude prices, product spreads, and unit availability move constantly. Even a $5/barrel margin shift at a 200,000-barrel-per-day refinery equals $1 million a day. Traditional linear programming plans give a single point estimate and require specialist model runs every time a planner wants to test a disruption or turnaround scenario.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach &amp; architecture</p>
+                <p>Emerson expanded its AspenTech AVA assistant with agentic capabilities inside Aspen Unified PIMS (refinery planning) and Aspen HYSYS (process simulation). Planners ask in plain English how a crude switch, unit disruption, or scheduled shutdown affects the plan, and AVA executes steps in the planning workflow grounded in the refinery&rsquo;s own planning models. A companion uncertainty-analysis module lets planners feed ranges for key inputs to see how profitability varies before committing.</p>
+              </div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Measured results</p>
+                <p>Repsol has deployed AspenTech AVA live at its La Pampilla refinery to help operators understand and adjust process controls, while OMV uses Aspen Unified PIMS to run large multi-scenario refinery planning models faster. Emerson has not yet published quantified margin-uplift percentages for the December planning-agent release, which ships under a premium license.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons &amp; pitfalls</p>
+                <p>(1) Pairing an LLM agent with deterministic engineering models (PIMS/HYSYS) and explicit uncertainty ranges is far safer than letting an LLM guess refinery economics. (2) Vendor releases often lead with illustrative economics ($1M/day) before customer-verified uplift numbers arrive — ask for site-level backtests before committing to premium licenses.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch for bp</strong>
+              <p>Connect your downstream ML soft-sensor work (shot coke, volatile matter, HGI predictions) to the planning conversation: show how exposing ML prediction intervals as inputs into scenario/uncertainty analysis — not just single-point forecasts — helps refinery planners price operational risk during feedstock changes and turnarounds.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://aimmediahouse.com/manufacturing/emerson-puts-an-agent-inside-the-refinery-plan" target="_blank" rel="noopener noreferrer"><span>Deployed article</span><span class="url">https://aimmediahouse.com/manufacturing/emerson-puts-an-agent-inside-the-refinery-plan</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="honest-count" class="story" data-section data-tone="chain">
+          <div class="story-icon chain" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="kicker-row">
+              <p class="kicker">Case study 05 · Deployed (AIM Media House), 22 Dec 2026</p>
+              <a class="pillar-tag tone-ink" href="../ai-engineering/measure.html">AI Engineering · Measure it</a>
+            </div>
+            <h3>Deployed Tracker: AI Agents in Production in 2026 — The Honest Count</h3>
+            <div class="tag-row">
+              <span class="tag">Industry Audit</span>
+              <span class="tag">Production ROI</span>
+              <span class="tag">Narrow Scope</span>
+              <span class="tag">Enterprise Adoption</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b>100</b><span>AI agent stories audited (Jul–Dec 2026)</span></div>
+              <div class="stat"><b>24</b><span>companies running agents in own ops</span></div>
+              <div class="stat"><b>14</b><span>with a published measured result</span></div>
+              <div class="stat"><b>21.5 → 7.9 d</b><span>HD Hyundai Robotics fault resolution</span></div>
+              <div class="stat"><b>80,000+</b><span>freight quotes at C.H. Robinson (2–3 d → 2–3 min)</span></div>
+              <div class="stat"><b>43%</b><span>failure rate on shopping agents (Visa)</span></div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Problem</p>
+                <p>Enterprise AI coverage in 2026 was flooded with vendor announcements, partnerships, and small pilots, making it hard for technology leaders to tell which companies were actually running agents in their own business with measurable outcomes.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Approach &amp; audit criteria</p>
+                <p>Deployed reviewed all 100 AI-agent stories it published between 1 July and 5 December 2026. It excluded vendors selling agent platforms, open-ecosystem announcements, and small internal tests, counting only companies running agents in their own operations or for their own customers — and separately counting which ones published a concrete metric.</p>
+              </div>
+            </div>
+            <div class="facets pair">
+              <div class="facet">
+                <p class="kicker">Measured results</p>
+                <p>Only 24 of 100 stories represented real internal production deployments, and 14 published a result. Standout industrial and operational outcomes: HD Hyundai Robotics cut average robot troubleshooting time from 21.5 days to 7.9 days; C.H. Robinson delivered 80,000+ freight quotes while shrinking ocean quotes from 2–3 days to 2–3 minutes; Fiserv Clover cut fraud-hold decision times by two-thirds and false alarms by over 40%; On finished an 18-month cloud migration in 3 months; Lloyds supported specialists on 10,600+ suspected card fraud cases in 90 days at &gt;90% decision accuracy. By contrast, open-ended consumer shopping agents failed 43% of the time in a Visa benchmark and accounted for well under 1% of Black Friday purchases (Accertify), while major banks (Citi, Morgan Stanley, JPMorgan, Wells Fargo) blocked or restricted external agents.</p>
+              </div>
+              <div class="facet">
+                <p class="kicker">Lessons &amp; pitfalls</p>
+                <p>(1) Every winning deployment owned one narrow, well-bounded workflow inside one company&rsquo;s trust boundary (quoting, troubleshooting, fraud triage, migration). (2) Cross-company autonomous agents still stall on trust, liability, and verification. (3) Note that figures remain self-reported by the deploying companies or their suppliers, so treat them as directional benchmarks.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Pitch for bp</strong>
+              <p>Use this 100 → 24 → 14 funnel in stakeholder meetings to win trust as a pragmatic AI consultant: steer your department away from vague &ldquo;autonomous refinery assistant&rdquo; decks and toward one narrow, measurable job (like HD Hyundai&rsquo;s equipment fault triage or C.H. Robinson&rsquo;s quoting) with a clear before/after cycle-time baseline.</p>
+            </div>
+            <div class="links">
+              <a class="link-btn" href="https://aimmediahouse.com/retail/ai-agents-in-production-in-2026-the-honest-count" target="_blank" rel="noopener noreferrer"><span>Deployed audit</span><span class="url">https://aimmediahouse.com/retail/ai-agents-in-production-in-2026-the-honest-count</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="playbook" class="panel deep" data-section>
+          <p class="kicker">For the fortnight</p>
+          <h2>Consulting playbook</h2>
+          <ol>
+            <li><strong>Use the plant structure you already have.</strong> Build your knowledge graph or ontology from existing engineering registers and asset databases rather than paying an LLM to guess relationships from PDFs (SOCAR Tech GubRAG).</li>
+            <li><strong>Sit in the gaps between trusted tools.</strong> Engineers adopt AI faster when it connects existing data silos alongside Power BI, Seeq, or PIMS instead of forcing a full platform rip-and-replace (MOL Group, Emerson).</li>
+            <li><strong>Separate structured and unstructured assistants first.</strong> Let teams build confidence on clean tabular/historian Q&amp;A and document Q&amp;A independently before wiring them into one composite agent (MOL Group).</li>
+            <li><strong>Freeze production traces into a replayable test bench.</strong> Before tuning prompts or swapping to a smaller open-weight model, capture live traces and database snapshots so every change is scored reproducibly offline (Zuora).</li>
+            <li><strong>Optimize prompts before training weights.</strong> Automated trace-driven prompt tuning delivers big early gains cheaply; reserve multi-turn RL for decision-making and escalation gaps that instructions alone cannot fix (Zuora).</li>
+            <li><strong>Scope one narrow job with a clear clock.</strong> Across 100 real-world stories, only 14 proved value — and every winner targeted a single bounded task like fault resolution or quoting with a hard before/after metric (Deployed).</li>
+          </ol>
+        </section>
+
+        <section id="framework-trend" class="panel trend" data-section>
+          <p class="kicker">Hands-on</p>
+          <h2>Framework trend</h2>
+          <p><strong>Trace-to-mock replay environments + automated prompt optimization.</strong> Zuora&rsquo;s biggest engineering unlock was not RL itself — it was turning live multi-turn SQL/tool traces into frozen, replayable SQLite/mock snapshots so an evaluator could score prompt and model changes automatically without touching live telemetry. <strong>Hands-on weekend build:</strong> take a small CSV or SQLite dump of refinery or batch process runs (50–100 rows) and build a 3-tool read-only triage agent (e.g., query metrics, check 30-day baseline, lookup SOP rule) with LangGraph or Strands. Log 30 runs from a strong frontier model as your reference traces, freeze the tool outputs into a local replay harness, then run a smaller open-weight model (like Qwen3-14B/27B) through an automated prompt-optimizer loop (such as DSPy MIPROv2 or GEPA) against a code-based recall metric. You will see firsthand how much recall comes from trace-driven prompt tuning before you ever touch fine-tuning.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>AI Nowdays</strong>
+      <p>Daily AI intelligence for consultants &amp; FDEs.</p>
+    </div>
+    <p>Curated AI agent news · Bhavesh Wadibhasme</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(function (section) { obs.observe(section); });
+})();
+</script>
+</body>
+</html>
