@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-26",
+    "type": "frameworks",
+    "title": "Agent frameworks roundup — 12 Dec to 26 Dec 2026",
+    "summary": "A security- and protocol-heavy fortnight: Google ADK hardened YAML configs and proxies, smolagents isolated Gradio sessions with a breaking change, MCP SDKs added OAuth and server events, and OpenAI and Microsoft pushed A2A and loop budgets.",
+    "url": "digests/2026-12-26-frameworks.html",
+    "readingTime": "3 min read",
+    "tags": [
+      "Google ADK",
+      "smolagents",
+      "DSPy",
+      "MCP",
+      "OpenAI Agents SDK",
+      "LangGraph",
+      "Microsoft Agent Framework",
+      "Pydantic AI",
+      "Mastra",
+      "Agno",
+      "A2A",
+      "Security",
+      "Breaking changes"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "type": "weekly",
     "title": "Weekly Deep-Dive: Ground agents in plant structure, narrow jobs, and replayable traces",
